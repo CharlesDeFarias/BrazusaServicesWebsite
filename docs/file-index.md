@@ -39,6 +39,10 @@
 | `app/painting/page.tsx` | Painting client stub — not live |
 | `app/roofing/page.tsx` | Roofing client stub — not live |
 | `app/tiling/page.tsx` | Tiling client stub — not live |
+| `app/zyon/page.tsx` | Zyon Pro Services (Jean Farias) lead page at `/zyon` — assembles components/zyon/; temporary home until a Zyon domain is pointed at it |
+| `app/zyon/layout.tsx` | /zyon metadata (noindex until prod-ready, not in sitemap) and route-scoped fonts (Big Shoulders Display, Instrument Sans) |
+| `app/zyon/zyon.css` | /zyon route styles — blueprint grid, lamp glow, hazard tape, chalk surface, rise animations; colors only from `zy-` tokens |
+| `app/zyon/opengraph-image.tsx` | Link-preview card for /zyon built with next/og (repeats zy- hex values, commented) |
 | `app/api/quote/route.ts` | Quote form submission handler — writes to Resend + Airtable + Google Sheets in parallel |
 | `app/api/quote/route.test.ts` | Tests for quote API route |
 | `app/api/newsletter/route.ts` | Newsletter signup handler — writes to Resend + Airtable + Google Sheets in parallel |
@@ -72,6 +76,22 @@ All components are Brazusa Cleaning-specific and live under `components/clean/`.
 | `components/clean/helpers/testimonialToggle.ts` | Pure toggle function for Testimonials accordion — toggleCategory(current, clicked) |
 | `components/clean/helpers/testimonialToggle.test.ts` | Tests for testimonialToggle — open, close, switch, open-from-null |
 
+Zyon Pro Services page (`/zyon`), `zy-` tokens only:
+
+| File | Purpose |
+|---|---|
+| `components/zyon/ZyonHero.tsx` | Hero — owner-answers headline, call/quote CTAs, fact chips, big direct-line phone card |
+| `components/zyon/ZyonWordmark.tsx` | Text-only wordmark (no logo yet); always the full "Zyon Pro Services" |
+| `components/zyon/MeetJean.tsx` | Owner section — JF monogram where a photo will go, bio, 3 stats |
+| `components/zyon/ZyonServices.tsx` | Four main services grid plus the secondary short-term-rental line |
+| `components/zyon/HowItWorks.tsx` | Four steps from first call to work starting |
+| `components/zyon/BrazusaBackingAndServiceArea.tsx` | Brazusa-behind-Jean capacity pitch and the Greater Boston town list |
+| `components/zyon/QuoteRequestForm.tsx` | Quote form (client) — posts to /api/quote as brazusa-cleaning, tagged ZYON PAGE LEAD; honeypot |
+| `components/zyon/ZyonFooter.tsx` | Footer — Jean's phone and email, area, Brazusa line |
+| `components/zyon/StickyCallBar.tsx` | Mobile bottom bar (Call Jean / Get a quote), hidden over the hero and the form |
+| `components/zyon/helpers/build-zyon-lead-payload.ts` | Builds the /api/quote payload from the Zyon form; maps place type to the validator's spaceType |
+| `components/zyon/helpers/build-zyon-lead-payload.test.ts` | Tests the payload passes the live validator, routing, tagging, trimming, honeypot |
+
 ---
 
 ## Lib
@@ -95,6 +115,7 @@ All components are Brazusa Cleaning-specific and live under `components/clean/`.
 | `lib/copy/brazusa-cleaning/segments/offices.ts` | Copy overrides for offices segment |
 | `lib/copy/brazusa-cleaning/segments/homes.ts` | Copy overrides for homes segment |
 | `lib/copy/brazusa-cleaning/segments/other.ts` | Copy overrides for "other spaces" segment |
+| `lib/copy/zyon-pro/content.ts` | All /zyon copy and Jean's contact details; header lists which record each claim comes from |
 
 ### Integrations
 
@@ -160,6 +181,7 @@ All components are Brazusa Cleaning-specific and live under `components/clean/`.
 | File | Purpose |
 |---|---|
 | `docs/ai-case-study.md` | Case study on AI-assisted development process |
+| `docs/zyon-landing-handover.md` | Handover for the /zyon page — what is built, decisions, what is open before it goes live |
 | `docs/forVitor/README.md` | Intro doc for Vitor explaining the AI-assisted workflow |
 | `docs/forVitor/ai-case-study.md` | Case study copy for Vitor outreach |
 | `docs/forVitor/replicate-ai-setup.md` | Guide for replicating the Claude/Codex setup |

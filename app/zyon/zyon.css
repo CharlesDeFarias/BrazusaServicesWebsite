@@ -1,0 +1,69 @@
+/* Route styles for /zyon. Colors come only from the `zy-` tokens in globals.css. */
+
+.zy-root {
+  /* Redeclared here because next/font sets its variables on this element, not :root */
+  --font-zy-display: var(--font-big-shoulders), Impact, 'Arial Narrow', sans-serif;
+  --font-zy-body: var(--font-instrument-sans), ui-sans-serif, sans-serif;
+  background-color: var(--color-zy-ink);
+  color: var(--color-zy-chalk);
+  font-family: var(--font-zy-body);
+}
+
+/* The site-wide h1-h3 rule in globals.css is unlayered, so it beats Tailwind's
+   layered font utilities. Win it back for this route only. */
+.zy-root :is(h1, h2, h3) {
+  font-family: var(--font-zy-display);
+  font-weight: 800;
+}
+
+/* Blueprint grid: the floor plan of a building after hours */
+.zy-blueprint {
+  background-image:
+    linear-gradient(var(--color-zy-chalk-5) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-zy-chalk-5) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+}
+
+/* The lamp left on: one warm glow in an otherwise dark hero */
+.zy-lamp {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--color-zy-signal-15) 0%, transparent 65%);
+  animation: zy-lamp 6s ease-in-out infinite;
+}
+
+/* Diagonal hazard-tape rule used as a section divider */
+.zy-tape {
+  height: 10px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-zy-signal) 0 14px,
+    var(--color-zy-ink) 14px 28px
+  );
+}
+
+/* Chalk sections get a faint paper texture instead of a flat fill */
+.zy-chalk-surface {
+  background-color: var(--color-zy-chalk);
+  background-image:
+    linear-gradient(var(--color-zy-ink-10) 1px, transparent 1px);
+  background-size: 100% 36px;
+  color: var(--color-zy-ink);
+}
+
+.zy-rise   { animation: zy-rise 0.7s ease both; }
+.zy-rise-1 { animation: zy-rise 0.7s 0.12s ease both; }
+.zy-rise-2 { animation: zy-rise 0.7s 0.24s ease both; }
+.zy-rise-3 { animation: zy-rise 0.7s 0.36s ease both; }
+.zy-rise-4 { animation: zy-rise 0.7s 0.48s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .zy-rise, .zy-rise-1, .zy-rise-2, .zy-rise-3, .zy-rise-4, .zy-lamp { animation: none; }
+}
+
+.zy-focus:focus-visible {
+  outline: 2px solid var(--color-zy-signal);
+  outline-offset: 3px;
+}

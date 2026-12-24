@@ -13,7 +13,8 @@
 | `CODEX.md` | Codex project instructions — mirrors CLAUDE.md intent for Codex sessions |
 | `AGENTS.md` | Codex agent config — defines Codex agent behaviors for this project |
 | `README.md` | Project overview, setup instructions, app shape, documentation map |
-| `next.config.ts` | Next.js config — Tailwind @source exclusions live here |
+| `next.config.ts` | Next.js config — host-based domain-relay redirects (Zyon domains to /zyon) |
+| `next.config.test.ts` | Tests the Zyon domain redirect: hosts matched, others not, temporary |
 | `tsconfig.json` | TypeScript config — strict mode enabled |
 | `vitest.config.ts` | Vitest test runner config |
 | `eslint.config.mjs` | ESLint rules |
@@ -40,7 +41,7 @@
 | `app/roofing/page.tsx` | Roofing client stub — not live |
 | `app/tiling/page.tsx` | Tiling client stub — not live |
 | `app/zyon/page.tsx` | Zyon Pro Services (Jean Farias) lead page at `/zyon` — assembles components/zyon/; temporary home until a Zyon domain is pointed at it |
-| `app/zyon/layout.tsx` | /zyon metadata (noindex until prod-ready, not in sitemap) and route-scoped fonts (Big Shoulders, Instrument Sans) |
+| `app/zyon/layout.tsx` | /zyon metadata (canonical brazusa.com/zyon, indexed) and route-scoped fonts (Big Shoulders, Instrument Sans) |
 | `app/zyon/zyon.css` | /zyon route styles — blueprint grid, lamp glow, hazard tape, chalk surface, rise animations; colors only from `zy-` tokens |
 | `app/zyon/opengraph-image.tsx` | Link-preview card for /zyon built with next/og (repeats zy- hex values, commented) |
 | `app/api/quote/route.ts` | Quote form submission handler — writes to Resend + Airtable + Google Sheets in parallel |

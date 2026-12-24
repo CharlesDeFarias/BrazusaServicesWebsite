@@ -9791,3 +9791,4 @@ proceed
 2. *answers: number and email from WhatsApp; 1-a; no photos; turnovers not the focus; crew of six-nine; greater boston incl. north reading; english; indexing my choice*
 3. *Yes, reinstall Node*
 4. *Good enough*
+5. *yes on all 3, and both contactzyon and zyonservices* (merged and pushed to main fd69fc4; /zyon indexed and in sitemap; host redirect for both domains in next.config.ts; Vercel + Namecheap steps left to Charles's accounts)

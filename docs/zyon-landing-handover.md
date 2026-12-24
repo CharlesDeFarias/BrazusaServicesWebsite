@@ -1,8 +1,8 @@
 # /zyon landing page: handover
 
 Built 2026-12-23 by Claude (an AI), a temporary sub-seat of the LEADS seat, on branch `c/zyon-landing-58ef23`.
-Status: MVP done. Charles looked at the local preview on 2026-12-24 and called it good enough for potential clients.
-Not merged, not pushed, not deployed: going live is a separate yes from Charles (merging to main deploys to production).
+Status: LIVE at https://www.brazusa.com/zyon since 2026-12-24 (main at fd69fc4), on Charles's yes to merge, index and
+point both Zyon domains at it. Indexed, canonical URL set, in the sitemap.
 
 ## What it is
 
@@ -24,7 +24,9 @@ service area, quote form, footer. On phones a Call Jean / Get a quote bar shows 
 - Crew size: "6 to 9".
 - Area: Greater Boston, naming Boston, Norwood and North Reading. Never Jean's street address (it is his home).
 - English only.
-- Not in search for now: `noindex` in `app/zyon/layout.tsx`, left out of `app/sitemap.ts`. Revisit when it goes live.
+- 12/23: hidden from search during the build. 12/24 (go-live yes): indexed, canonical `https://www.brazusa.com/zyon`, in the sitemap.
+- 12/24: contactzyon.com and zyonservices.com (bare and www) send visitors to the page: a host-based 307 in
+  `next.config.ts` (temporary, since a Zyon domain may host the page itself later).
 
 ## Facts used (nothing else is claimed)
 
@@ -43,14 +45,21 @@ See `docs/file-index.md` (App, Components "Zyon Pro Services page", Copy). Copy 
 105/105 tests, tsc and eslint clean; desktop and 375px mobile preview with no overflow or console
 errors; link-preview card returns a PNG; robots meta is noindex. The form was never submitted (it would write live data).
 
-## Open before it goes live
+Live check 12/24: page 200 with canonical, sitemap lists /zyon, link-preview card 200 image/png.
 
-- Charles's per-item yes to merge to main (that deploys to production).
-- One real test submission after deploy, to confirm a ZYON PAGE LEAD row lands in email, Airtable and the Sheet.
+## Open
+
+- Domains, not yet resolving here (both registered at Namecheap, parked as of 12/24). Needs Charles's accounts:
+  1. Vercel project > Settings > Domains: add contactzyon.com, www.contactzyon.com, zyonservices.com,
+     www.zyonservices.com (Production; no Vercel-side redirect needed, the app redirects).
+  2. Namecheap > Domain List > Manage > Advanced DNS, for each domain: remove the parking CNAME and URL redirect
+     records; add the records Vercel shows (normally A `@` 76.76.21.21 and CNAME `www` cname.vercel-dns.com).
+  3. Check: `curl -sI https://contactzyon.com` answers 307 with location https://www.brazusa.com/zyon.
+- One real test submission on the live form, to confirm a ZYON PAGE LEAD row lands in email, Airtable and the Sheet
+  (writes live data, so only on Charles's yes).
 - Optional: the link-preview card uses a default font, not Big Shoulders.
-- Remove `noindex` and add `/zyon` to the sitemap when Charles calls it production-ready.
-- Later, Charles's call: point contactzyon.com or zyonservices.com at the page; a business email on that domain to
-  replace the Hotmail address; a Google Business Profile (no Zyon listing exists anywhere today).
+- Later, Charles's call: a business email on a Zyon domain to replace the Hotmail address; a Google Business Profile
+  (no Zyon listing exists anywhere today).
 - If Zyon leads should stop sharing Brazusa Cleaning's tables, that is a new client config and an
   integration-safety review, owned by ENGI.
 - A photo of Jean would strengthen the Meet Jean section; the monogram block is sized to take one.

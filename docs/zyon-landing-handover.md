@@ -1,7 +1,8 @@
 # /zyon landing page: handover
 
 Built 2026-12-23 by Claude (an AI), a temporary sub-seat of the LEADS seat, on branch `c/zyon-landing-58ef23`.
-Status: MVP built, waiting for Charles to look at the local preview. Not merged, not pushed, not deployed.
+Status: MVP done. Charles looked at the local preview on 2026-12-24 and called it good enough for potential clients.
+Not merged, not pushed, not deployed: going live is a separate yes from Charles (merging to main deploys to production).
 
 ## What it is
 
@@ -37,9 +38,16 @@ on the record, so none are on the page.
 See `docs/file-index.md` (App, Components "Zyon Pro Services page", Copy). Copy lives in
 `lib/copy/zyon-pro/content.ts`; design tokens are the `zy-` block in `app/globals.css`.
 
+## Verified locally (2026-12-24)
+
+105/105 tests, tsc and eslint clean; desktop and 375px mobile preview with no overflow or console
+errors; link-preview card returns a PNG; robots meta is noindex. The form was never submitted (it would write live data).
+
 ## Open before it goes live
 
-- Charles's yes on the preview, then his per-item yes to merge to main (that deploys to production).
+- Charles's per-item yes to merge to main (that deploys to production).
+- One real test submission after deploy, to confirm a ZYON PAGE LEAD row lands in email, Airtable and the Sheet.
+- Optional: the link-preview card uses a default font, not Big Shoulders.
 - Remove `noindex` and add `/zyon` to the sitemap when Charles calls it production-ready.
 - Later, Charles's call: point contactzyon.com or zyonservices.com at the page; a business email on that domain to
   replace the Hotmail address; a Google Business Profile (no Zyon listing exists anywhere today).

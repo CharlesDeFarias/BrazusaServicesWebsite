@@ -9775,3 +9775,19 @@ proceed
 
 ### 05/03/2026, 01:01:00 PM
 **Prompt:** session start
+
+## Session: 2026-12-23/24 (/zyon lead page for Zyon Pro Services; Claude, sub-seat of LEADS)
+
+### Decisions made this session
+
+- Built `/zyon` for Jean Farias's Zyon Pro Services; form reuses `/api/quote` as brazusa-cleaning tagged ZYON PAGE LEAD (details in decisions.md).
+- Contact shown: the phone and email Jean gave on WhatsApp. No photos or logo. Turnovers kept but secondary. Crew "6 to 9". Greater Boston incl. North Reading. English only. noindex for now.
+- Copy-review cut claims beyond the record ("walkthrough" became "quote"); design-review caught that next/font variables were read at :root and that the global h1-h3 rule overrode the route font.
+- Node.js was missing from the machine (node.exe gone); reinstalled Node LTS 26.15.1 via winget on Charles's yes.
+
+### Prompt log
+
+1. *(task from the LEADS session: build the MVP /zyon page, propose first)*
+2. *answers: number and email from WhatsApp; 1-a; no photos; turnovers not the focus; crew of six-nine; greater boston incl. north reading; english; indexing my choice*
+3. *Yes, reinstall Node*
+4. *Good enough*

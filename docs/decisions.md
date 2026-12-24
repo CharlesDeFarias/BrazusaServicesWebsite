@@ -298,6 +298,9 @@ When a decision is made, add it here before the session ends. Format:
 **Deferred — Hero image: dimensions + AI generation prompt:** Replace the current residential-premium hero photo with an operational-scale image. Two steps: (1) determine the correct rendered dimensions for the hero image slot at all breakpoints, (2) produce a prompt for an AI image generator (e.g. Midjourney, Firefly) that describes the right subject matter — professional cleaning crew in a commercial/STR/property management context, not a staged residential shoot.
 **How to apply:** Read Hero.tsx to get the `<Image>` width/height props and any CSS sizing constraints. Derive the correct output dimensions (likely 1600×900 or similar). Draft the generation prompt with subject, style, lighting, and negative constraints (no stock-photo staging, no residential living rooms). Charles reviews and runs the generation.
 
+**Decision:** `/zyon` is a lead page for Zyon Pro Services, Inc. (Jean Farias), a separate business on this platform, centered on Jean with Brazusa Services behind him (Charles, 12/23/2026; MVP called "good enough" 12/24/2026). Not merged or deployed until Charles gives a per-item yes.
+**Constraints:** Its form posts to `/api/quote` as `clientId: 'brazusa-cleaning'`, tagged `ZYON PAGE LEAD` in the notes, so the API and integrations stay untouched and every lead reaches Charles first; a separate Zyon client config would need integration-safety. Own `zy-` palette and route-scoped fonts, never Brazusa's navy/gold. Copy claims only what the record holds (see `lib/copy/zyon-pro/content.ts` header): no reviews, client names or years. Never show Jean's street address (his home). Page is `noindex` and out of the sitemap until Charles calls it production-ready. Handover: `docs/zyon-landing-handover.md`.
+
 ---
 
 ## Startup-Relevant Warnings

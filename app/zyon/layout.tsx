@@ -28,9 +28,9 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  // Hidden from search until Charles calls the page production-ready; it is
-  // also left out of app/sitemap.ts for the same reason.
-  robots: { index: false, follow: false },
+  // Indexed and in app/sitemap.ts since Charles's go-live yes (12/24). The Zyon
+  // domains redirect here (next.config.ts), so this is the one canonical URL.
+  alternates: { canonical: 'https://www.brazusa.com/zyon' },
   openGraph: { title, description, type: 'website' },
   twitter: { card: 'summary_large_image', title, description },
 }

@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import type { ReactNode, JSX } from 'react'
-import { Big_Shoulders_Display, Instrument_Sans } from 'next/font/google'
+import { Big_Shoulders, Instrument_Sans } from 'next/font/google'
 import './zyon.css'
 
-// Scoped to /zyon only, exposed as CSS variables that the `zy-` font tokens
-// in globals.css read. Big Shoulders is a condensed signage face: it reads as
-// working-building, not boutique, which fits a night-shift commercial crew.
-const bigShoulders = Big_Shoulders_Display({
+// Scoped to /zyon only, exposed as CSS variables that app/zyon/zyon.css reads
+// into the `zy-` font tokens. Big Shoulders (Google merged its Display cut into
+// it) is a condensed signage face: working-building, not boutique, which fits a
+// night-shift commercial crew.
+const bigShoulders = Big_Shoulders({
   subsets: ['latin'],
   weight: ['600', '800'],
   variable: '--font-big-shoulders',

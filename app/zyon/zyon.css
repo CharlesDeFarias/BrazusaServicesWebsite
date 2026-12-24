@@ -48,7 +48,7 @@
 .zy-chalk-surface {
   background-color: var(--color-zy-chalk);
   background-image:
-    linear-gradient(var(--color-zy-ink-10) 1px, transparent 1px);
+    linear-gradient(var(--color-zy-ink-5) 1px, transparent 1px);
   background-size: 100% 36px;
   color: var(--color-zy-ink);
 }

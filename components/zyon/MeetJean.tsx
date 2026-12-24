@@ -8,9 +8,9 @@ export default function MeetJean(): JSX.Element {
     <section className="zy-chalk-surface">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20">
         <div>
-          <div className="relative aspect-[4/5] max-w-sm bg-zy-ink overflow-hidden zy-blueprint">
+          <div className="relative aspect-[16/10] lg:aspect-[4/5] max-w-sm bg-zy-ink overflow-hidden zy-blueprint">
             <span
-              className="absolute inset-0 flex items-center justify-center font-zy-display font-extrabold text-[9rem] leading-none text-zy-chalk"
+              className="absolute inset-0 flex items-center justify-center font-zy-display font-extrabold text-[5.5rem] lg:text-[9rem] leading-none text-zy-chalk pb-16 lg:pb-0"
               aria-hidden="true"
             >
               JF

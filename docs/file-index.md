@@ -40,7 +40,7 @@
 | `app/roofing/page.tsx` | Roofing client stub — not live |
 | `app/tiling/page.tsx` | Tiling client stub — not live |
 | `app/zyon/page.tsx` | Zyon Pro Services (Jean Farias) lead page at `/zyon` — assembles components/zyon/; temporary home until a Zyon domain is pointed at it |
-| `app/zyon/layout.tsx` | /zyon metadata (noindex until prod-ready, not in sitemap) and route-scoped fonts (Big Shoulders Display, Instrument Sans) |
+| `app/zyon/layout.tsx` | /zyon metadata (noindex until prod-ready, not in sitemap) and route-scoped fonts (Big Shoulders, Instrument Sans) |
 | `app/zyon/zyon.css` | /zyon route styles — blueprint grid, lamp glow, hazard tape, chalk surface, rise animations; colors only from `zy-` tokens |
 | `app/zyon/opengraph-image.tsx` | Link-preview card for /zyon built with next/og (repeats zy- hex values, commented) |
 | `app/api/quote/route.ts` | Quote form submission handler — writes to Resend + Airtable + Google Sheets in parallel |

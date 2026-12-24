@@ -111,6 +111,7 @@
   --color-zy-chalk-5:   rgba(243, 240, 232, 0.05); /* blueprint grid lines */
   --color-zy-chalk-10:  rgba(243, 240, 232, 0.10); /* hairline borders on ink */
   --color-zy-chalk-60:  rgba(243, 240, 232, 0.60); /* secondary text on ink */
+  --color-zy-ink-5:     rgba(13, 16, 20, 0.05);    /* ruled-paper lines on chalk sections */
   --color-zy-ink-10:    rgba(13, 16, 20, 0.10);    /* hairline borders on chalk */
   --color-zy-signal-15: rgba(255, 122, 26, 0.15);  /* lamp glow in the hero */
 

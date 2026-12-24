@@ -18,10 +18,10 @@ export default function ZyonHero(): JSX.Element {
         </a>
       </header>
 
-      <div className="relative max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-16 sm:pb-24 grid lg:grid-cols-[1.35fr_1fr] gap-12 lg:gap-16 items-end">
+      <div className="relative max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-16 sm:pb-20 grid lg:grid-cols-[1.6fr_1fr] gap-12 lg:gap-14 items-end">
         <div>
           <p className="zy-rise text-xs sm:text-sm uppercase tracking-[0.22em] text-zy-fog mb-6">{heroCopy.eyebrow}</p>
-          <h1 className="zy-rise-1 font-zy-display font-extrabold uppercase leading-[0.92] text-[3.1rem] sm:text-7xl lg:text-[5.6rem] text-zy-chalk">
+          <h1 className="zy-rise-1 font-zy-display font-extrabold uppercase leading-[0.92] text-[3rem] sm:text-7xl lg:text-[4.75rem] text-zy-chalk max-w-4xl">
             {heroCopy.headline}
           </h1>
           <p className="zy-rise-2 mt-7 max-w-xl text-lg sm:text-xl leading-relaxed text-zy-chalk-60">{heroCopy.subline}</p>
@@ -55,7 +55,7 @@ export default function ZyonHero(): JSX.Element {
           <p className="text-xs uppercase tracking-[0.22em] text-zy-fog">{heroCopy.phoneCardLabel}</p>
           <a
             href={zyonContact.phoneHref}
-            className="zy-focus block mt-3 font-zy-display font-extrabold text-4xl sm:text-6xl tracking-tight text-zy-signal hover:text-zy-chalk transition-colors"
+            className="zy-focus block mt-3 font-zy-display font-extrabold whitespace-nowrap text-[2.6rem] sm:text-5xl tracking-tight text-zy-signal hover:text-zy-chalk transition-colors"
           >
             {zyonContact.phoneDisplay}
           </a>

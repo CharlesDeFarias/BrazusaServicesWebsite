@@ -18,7 +18,7 @@ export const zyonContact = {
 } as const
 
 export const heroCopy = {
-  eyebrow: 'Zyon Pro Services \u00B7 Commercial cleaning \u00B7 Greater Boston',
+  eyebrow: 'Commercial cleaning \u00B7 Greater Boston',
   headline: 'Commercial cleaning where the owner answers the phone.',
   subline:
     'Jean Farias owns Zyon Pro Services. He quotes your job himself, works it alongside his crew, and stays your one contact from the first call on.',

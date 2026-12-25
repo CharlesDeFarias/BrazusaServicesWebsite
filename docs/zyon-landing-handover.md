@@ -47,14 +47,18 @@ errors; link-preview card returns a PNG; robots meta is noindex. The form was ne
 
 Live check 12/24: page 200 with canonical, sitemap lists /zyon, link-preview card 200 image/png.
 
+## Domains (connected 2026-12-25, Charles signed in, Claude clicked)
+
+- Vercel project `brazusa-services-website` > Domains: `www.contactzyon.com` and `www.zyonservices.com` on Production;
+  `contactzyon.com` and `zyonservices.com` 308 to their www (Vercel's default). The app's host rule then 307s to
+  https://www.brazusa.com/zyon.
+- Namecheap Advanced DNS, both domains: A `@` 216.198.79.1 and CNAME `www` 0c6ddf29155464f8.vercel-dns-017.com.
+  (the values Vercel showed). Parking CNAME and URL redirect records removed. Namecheap's email-forwarding SPF TXT
+  record left as it was.
+- Checked 12/25: https and http on all four hostnames end at https://www.brazusa.com/zyon with 200.
+
 ## Open
 
-- Domains, not yet resolving here (both registered at Namecheap, parked as of 12/24). Needs Charles's accounts:
-  1. Vercel project > Settings > Domains: add contactzyon.com, www.contactzyon.com, zyonservices.com,
-     www.zyonservices.com (Production; no Vercel-side redirect needed, the app redirects).
-  2. Namecheap > Domain List > Manage > Advanced DNS, for each domain: remove the parking CNAME and URL redirect
-     records; add the records Vercel shows (normally A `@` 76.76.21.21 and CNAME `www` cname.vercel-dns.com).
-  3. Check: `curl -sI https://contactzyon.com` answers 307 with location https://www.brazusa.com/zyon.
 - One real test submission on the live form, to confirm a ZYON PAGE LEAD row lands in email, Airtable and the Sheet
   (writes live data, so only on Charles's yes).
 - Optional: the link-preview card uses a default font, not Big Shoulders.

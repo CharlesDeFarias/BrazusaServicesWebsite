@@ -59,8 +59,9 @@ Live check 12/24: page 200 with canonical, sitemap lists /zyon, link-preview car
 
 ## Open
 
-- One real test submission on the live form, to confirm a ZYON PAGE LEAD row lands in email, Airtable and the Sheet
-  (writes live data, so only on Charles's yes).
+- Test lead sent 12/25 on Charles's yes (name "TEST LEAD - Claude (delete me)", test@example.com, town "Test"):
+  /api/quote answered 200, which the route only returns once Resend, Airtable and Sheets all succeeded. Charles to
+  eyeball the email and delete the test row from the Airtable table and the Sheet (Claude's connectors cannot reach them).
 - Optional: the link-preview card uses a default font, not Big Shoulders.
 - Later, Charles's call: a business email on a Zyon domain to replace the Hotmail address; a Google Business Profile
   (no Zyon listing exists anywhere today).

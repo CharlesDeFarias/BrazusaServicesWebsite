@@ -9793,3 +9793,4 @@ proceed
 4. *Good enough*
 5. *yes on all 3, and both contactzyon and zyonservices* (merged and pushed to main fd69fc4; /zyon indexed and in sitemap; host redirect for both domains in next.config.ts; Vercel + Namecheap steps left to Charles's accounts)
 6. *I'll sign in, you click* / *Signed in* x2 (12/25: four hostnames added in Vercel; Namecheap DNS for both domains switched from parking to Vercel; all four land on /zyon)
+7. *Send a test lead* (12/25: one marked test lead submitted on the live form; /api/quote 200)

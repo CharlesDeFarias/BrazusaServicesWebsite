@@ -1,6 +1,6 @@
 import type { ContactMethod, QuoteFormData } from '@/lib/validators/quote'
 
-export type ZyonPlaceType = 'office' | 'facility' | 'event' | 'str' | 'other'
+export type ZyonPlaceType = 'office' | 'facility' | 'event' | 'moveout' | 'str' | 'other'
 
 export type ZyonLeadInput = {
   name: string
@@ -20,6 +20,7 @@ const placeTypeLabels: Record<ZyonPlaceType, string> = {
   office: 'Office',
   facility: 'Facility or building',
   event: 'Event',
+  moveout: 'Move-out or post-construction',
   str: 'Short-term rental',
   other: 'Other',
 }
@@ -30,6 +31,7 @@ const placeTypeToSpaceType: Record<ZyonPlaceType, string> = {
   office: 'office',
   facility: 'property',
   event: 'other',
+  moveout: 'other',
   str: 'str',
   other: 'other',
 }

@@ -7,6 +7,8 @@
   background-color: var(--color-zy-ink);
   color: var(--color-zy-chalk);
   font-family: var(--font-zy-body);
+  /* Native form controls (the place-type dropdown) render dark to match */
+  color-scheme: dark;
 }
 
 /* The site-wide h1-h3 rule in globals.css is unlayered, so it beats Tailwind's
@@ -63,7 +65,18 @@
   .zy-rise, .zy-rise-1, .zy-rise-2, .zy-rise-3, .zy-rise-4, .zy-lamp { animation: none; }
 }
 
+/* globals.css turns on smooth scrolling for everyone; on this route, people
+   who asked for reduced motion get instant jumps from the header links */
+@media (prefers-reduced-motion: reduce) {
+  html:has(.zy-root) { scroll-behavior: auto; }
+}
+
 .zy-focus:focus-visible {
   outline: 2px solid var(--color-zy-signal);
   outline-offset: 3px;
+}
+
+/* Bright orange is under 3:1 on chalk; the darker accent keeps the ring visible */
+.zy-chalk-surface .zy-focus:focus-visible {
+  outline-color: var(--color-zy-signal-text);
 }

@@ -114,6 +114,7 @@
   --color-zy-ink-5:     rgba(13, 16, 20, 0.05);    /* ruled-paper lines on chalk sections */
   --color-zy-ink-10:    rgba(13, 16, 20, 0.10);    /* hairline borders on chalk */
   --color-zy-signal-15: rgba(255, 122, 26, 0.15);  /* lamp glow in the hero */
+  --color-zy-ink-90:    rgba(13, 16, 20, 0.90);    /* sticky header over scrolling content */
 
   /* Fallbacks only: var() resolves where declared (:root), before next/font's
      variables exist. app/zyon/zyon.css redeclares both on .zy-root. */

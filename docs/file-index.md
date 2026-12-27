@@ -44,7 +44,7 @@
 | `app/painting/page.tsx` | Painting client stub — not live |
 | `app/roofing/page.tsx` | Roofing client stub — not live |
 | `app/tiling/page.tsx` | Tiling client stub — not live |
-| `app/zyon/page.tsx` | Zyon Pro Services (Jean Farias) lead page at `/zyon` — assembles components/zyon/; temporary home until a Zyon domain is pointed at it |
+| `app/zyon/page.tsx` | Zyon Pro Services lead page at `/zyon` (contactzyon.com and zyonservices.com redirect here) — sticky header, then sections in the order a facilities manager asks |
 | `app/zyon/layout.tsx` | /zyon metadata (canonical brazusa.com/zyon, indexed) and route-scoped fonts (Big Shoulders, Instrument Sans) |
 | `app/zyon/zyon.css` | /zyon route styles — blueprint grid, lamp glow, hazard tape, chalk surface, rise animations; colors only from `zy-` tokens |
 | `app/zyon/opengraph-image.tsx` | Link-preview card for /zyon built with next/og (repeats zy- hex values, commented) |
@@ -85,15 +85,21 @@ Zyon Pro Services page (`/zyon`), `zy-` tokens only:
 
 | File | Purpose |
 |---|---|
-| `components/zyon/ZyonHero.tsx` | Hero — owner-answers headline, call/quote CTAs, fact chips, big direct-line phone card |
+| `components/zyon/ZyonSiteHeader.tsx` | Sticky header — wordmark, section links (sideways-scrolling row on phones), phone, Free estimate button |
+| `components/zyon/ZyonHero.tsx` | Hero — client-first headline, estimate/call CTAs, "At a glance" spec card |
 | `components/zyon/ZyonWordmark.tsx` | Text-only wordmark (no logo yet); always the full "Zyon Pro Services" |
-| `components/zyon/MeetJean.tsx` | Owner section — JF monogram where a photo will go, bio, 3 stats |
-| `components/zyon/ZyonServices.tsx` | Four main services grid plus the secondary short-term-rental line |
-| `components/zyon/HowItWorks.tsx` | Four steps from first call to work starting |
-| `components/zyon/BrazusaBackingAndServiceArea.tsx` | Brazusa-behind-Jean capacity pitch and the Greater Boston town list |
+| `components/zyon/ZyonServices.tsx` | Four service cards with icons and "what we cover" checklists, short-term-rental line, job-photo strip when photos exist |
+| `components/zyon/ZyonServiceIcon.tsx` | Hand-drawn line icons for the four services (office, building, event, move-out) |
+| `components/zyon/ZyonSchedules.tsx` | Schedule options (daily / few times a week / weekly / one time) and the details list (hours, supplies, pricing, paperwork, languages) |
+| `components/zyon/ZyonWeekStrip.tsx` | Seven-day strip lit on cleaning days; "Once" stamp for one-time jobs |
+| `components/zyon/HowItWorks.tsx` | Four steps from first call to cleaning starting (free on-site estimate is step 2) |
+| `components/zyon/ZyonAbout.tsx` | About — crew photo or building drawing, company facts, the one mention of Jean, Brazusa capacity block |
+| `components/zyon/ZyonBuildingIllustration.tsx` | SVG office block at night with a few lit windows; stands in for the crew photo |
+| `components/zyon/ZyonServiceArea.tsx` | Orange accent band — Greater Boston, towns, "farther out? ask" |
+| `components/zyon/ZyonFaq.tsx` | FAQ with native details/summary (server component) |
 | `components/zyon/QuoteRequestForm.tsx` | Quote form (client) — posts to /api/quote as brazusa-cleaning, tagged ZYON PAGE LEAD; honeypot |
-| `components/zyon/ZyonFooter.tsx` | Footer — Jean's phone and email, area, Brazusa line |
-| `components/zyon/StickyCallBar.tsx` | Mobile bottom bar (Call Jean / Get a quote), hidden over the hero and the form |
+| `components/zyon/ZyonFooter.tsx` | Footer — tagline, section links, phone/email/area, copyright and Brazusa line |
+| `components/zyon/StickyCallBar.tsx` | Mobile bottom bar (Call / Free estimate), hidden over the hero and the form |
 | `components/zyon/helpers/build-zyon-lead-payload.ts` | Builds the /api/quote payload from the Zyon form; maps place type to the validator's spaceType |
 | `components/zyon/helpers/build-zyon-lead-payload.test.ts` | Tests the payload passes the live validator, routing, tagging, trimming, honeypot |
 
@@ -120,7 +126,10 @@ Zyon Pro Services page (`/zyon`), `zy-` tokens only:
 | `lib/copy/brazusa-cleaning/segments/offices.ts` | Copy overrides for offices segment |
 | `lib/copy/brazusa-cleaning/segments/homes.ts` | Copy overrides for homes segment |
 | `lib/copy/brazusa-cleaning/segments/other.ts` | Copy overrides for "other spaces" segment |
-| `lib/copy/zyon-pro/content.ts` | All /zyon copy and Jean's contact details; header lists which record each claim comes from |
+| `lib/copy/zyon-pro/content.ts` | All /zyon section copy and the contact details; header lists which record each claim comes from |
+| `lib/copy/zyon-pro/content.test.ts` | Copy rules: no em dashes, Jean named only in About, no Thatch, contact details intact |
+| `lib/copy/zyon-pro/faq.ts` | /zyon FAQ questions and answers |
+| `lib/copy/zyon-pro/photos.ts` | Photo slots (crew, job strip); empty slots show graphics, never placeholders |
 
 ### Integrations
 

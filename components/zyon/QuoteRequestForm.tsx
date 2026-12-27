@@ -5,7 +5,7 @@ import type { ContactMethod } from '@/lib/validators/quote'
 import { quoteRequestFormCopy, zyonContact } from '@/lib/copy/zyon-pro/content'
 import { buildZyonLeadPayload, labelZyonPlaceType, type ZyonPlaceType } from './helpers/build-zyon-lead-payload'
 
-const placeTypeOptions: ZyonPlaceType[] = ['office', 'facility', 'event', 'str', 'other']
+const placeTypeOptions: ZyonPlaceType[] = ['office', 'facility', 'event', 'moveout', 'str', 'other']
 const contactMethodOptions: { value: ContactMethod; label: string }[] = [
   { value: 'phone', label: 'Call' },
   { value: 'sms', label: 'Text' },
@@ -55,7 +55,7 @@ export default function QuoteRequestForm(): JSX.Element {
   }
 
   return (
-    <section id="get-a-quote" className="relative overflow-hidden bg-zy-ink scroll-mt-4">
+    <section id="get-a-quote" className="relative overflow-hidden bg-zy-ink scroll-mt-28">
       <div className="zy-lamp" style={{ width: 640, height: 640, bottom: -320, left: -240 }} aria-hidden="true" />
       <div className="relative max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 grid lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-20">
         <div>
@@ -154,7 +154,7 @@ export default function QuoteRequestForm(): JSX.Element {
               disabled={isSending}
               className="zy-focus w-full py-4 min-h-[54px] font-semibold bg-zy-signal text-zy-ink hover:bg-zy-signal-deep disabled:opacity-60 transition-colors cursor-pointer"
             >
-              {isSending ? 'Sending...' : 'Request a quote'}
+              {isSending ? 'Sending...' : quoteRequestFormCopy.submitLabel}
             </button>
           </form>
         )}

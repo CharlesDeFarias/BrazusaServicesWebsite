@@ -47,6 +47,7 @@ describe('buildZyonLeadPayload', () => {
     ['office', 'office'],
     ['facility', 'property'],
     ['event', 'other'],
+    ['moveout', 'other'],
     ['str', 'str'],
     ['other', 'other'],
   ] as const)('maps place type %s to spaceType %s', (placeType, spaceType) => {

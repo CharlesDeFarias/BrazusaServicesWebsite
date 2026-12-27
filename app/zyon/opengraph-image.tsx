@@ -4,7 +4,7 @@ import { heroCopy, zyonContact } from '@/lib/copy/zyon-pro/content'
 // Link-preview card for texts and emails. Leads mostly get this page as a link
 // Charles sends, so the preview is the first thing they see. Built by Next's
 // own next/og at request time: no image file to keep in sync with the copy.
-export const alt = 'Zyon Pro Services, commercial cleaning in Greater Boston. Call Jean Farias.'
+export const alt = 'Zyon Pro Services, commercial cleaning in Greater Boston. Free on-site estimate: 617-308-4448.'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 

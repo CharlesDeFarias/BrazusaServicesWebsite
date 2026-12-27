@@ -21,9 +21,9 @@ const instrumentSans = Instrument_Sans({
   display: 'swap',
 })
 
-const title = 'Zyon Pro Services | Commercial Cleaning, Greater Boston | Jean Farias'
+const title = 'Zyon Pro Services | Commercial Cleaning in Greater Boston'
 const description =
-  'Commercial, facility and event cleaning across Greater Boston. Owner Jean Farias answers the phone, quotes the job and supervises the work. Insured, night shifts available.'
+  'Office, facility, event and move-out cleaning across Greater Boston. Daily, weekly or one-time, nights available. Insured, free on-site estimate, crew speaks English, Portuguese and Spanish.'
 
 export const metadata: Metadata = {
   title,

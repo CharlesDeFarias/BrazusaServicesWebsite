@@ -14,6 +14,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      // Phoenix Nest Studio draft: a finished static site copied into public/phoenix (docs/decisions.md).
+      // Next serves files in public by exact name only, so page addresses are mapped to their index.html.
+      { source: "/phoenix", destination: "/phoenix/index.html" },
+      { source: "/phoenix/:path*", destination: "/phoenix/:path*/index.html" },
+    ];
+  },
 };
 
 export default nextConfig;

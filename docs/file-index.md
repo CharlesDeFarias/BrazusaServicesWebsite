@@ -13,8 +13,9 @@
 | `CODEX.md` | Codex project instructions — mirrors CLAUDE.md intent for Codex sessions |
 | `AGENTS.md` | Codex agent config — defines Codex agent behaviors for this project |
 | `README.md` | Project overview, setup instructions, app shape, documentation map |
-| `next.config.ts` | Next.js config — host-based domain-relay redirects (Zyon domains to /zyon) |
-| `next.config.test.ts` | Tests the Zyon domain redirect: hosts matched, others not, temporary |
+| `next.config.ts` | Next.js config — host-based domain-relay redirects (Zyon domains to /zyon) and the rewrites that serve the static draft in public/phoenix |
+| `next.config.test.ts` | Tests the Zyon domain redirect: hosts matched, others not, temporary; and the /phoenix rewrites |
+| `public/phoenix/` | Built files of the Phoenix Nest Studio draft, a separate Astro project. Never edit here: change the source and publish again |
 | `tsconfig.json` | TypeScript config — strict mode enabled |
 | `vitest.config.ts` | Vitest test runner config |
 | `eslint.config.mjs` | ESLint rules |

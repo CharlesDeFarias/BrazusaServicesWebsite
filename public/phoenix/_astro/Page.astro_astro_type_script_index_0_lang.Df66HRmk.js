@@ -1,0 +1,1 @@
+import{t}from"./store.BykGgW_V.js";import{a,i,t as r}from"./objects.iDvnT2gB.js";var n=document.querySelector(`#cart-count`),e=()=>{let e=a(i(t(`cart`,[]),r));n.textContent=e?`(${e})`:``};e(),document.addEventListener(`pn:cart`,e),window.addEventListener(`storage`,e);

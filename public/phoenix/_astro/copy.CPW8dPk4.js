@@ -1,0 +1,1 @@
+var e=(e,t,n=`client`)=>({todo:e,need:t,who:n}),t=(e,t)=>({todo:e,need:t,who:`client`,drafted:!0}),n=e=>typeof e==`object`&&!!e&&`todo`in e&&`need`in e,r=e=>n(e)?e.todo:e;export{r as n,e as r,t};

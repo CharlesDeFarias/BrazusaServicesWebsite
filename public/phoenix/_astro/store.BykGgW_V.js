@@ -1,0 +1,1 @@
+function e(e,t){try{let n=localStorage.getItem(`pn.${e}`);return n?JSON.parse(n):t}catch{return t}}function t(e,t){try{localStorage.setItem(`pn.${e}`,JSON.stringify(t))}catch{}document.dispatchEvent(new CustomEvent(`pn:${e}`))}export{t as n,e as t};

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Built files copied in from the phoenix-nest project, not source code.
+    "public/phoenix/**",
   ]),
 ]);
 

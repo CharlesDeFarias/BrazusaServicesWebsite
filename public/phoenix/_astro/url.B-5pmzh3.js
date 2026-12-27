@@ -1,0 +1,1 @@
+var e=`/phoenix`.replace(/\/$/,``),t=t=>t===`/`?e||`/`:e+t;export{t};

@@ -24,3 +24,13 @@ describe('next.config redirects', () => {
     expect(zyonRedirect && 'permanent' in zyonRedirect ? zyonRedirect.permanent : undefined).toBe(false)
   })
 })
+
+describe('next.config rewrites', () => {
+  it('serves the static Phoenix Nest Studio draft from public/phoenix, folder pages included', async () => {
+    const rewrites = (await nextConfig.rewrites?.()) ?? []
+    expect(rewrites).toEqual([
+      { source: '/phoenix', destination: '/phoenix/index.html' },
+      { source: '/phoenix/:path*', destination: '/phoenix/:path*/index.html' },
+    ])
+  })
+})

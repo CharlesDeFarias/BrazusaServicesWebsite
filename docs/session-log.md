@@ -9804,3 +9804,13 @@ proceed
 ### Prompt log
 
 1. *let's get this hosted and live using brazusa.com/phoenix for now as temporary domain*
+
+## Session: 2026-12-27 (/hub, candidate home page; Claude, BU WEBSITES seat)
+
+### Decisions made this session
+
+- Build the new brazusa.com front page at `/hub` and `/hub/pt`, unlisted, before touching `/` (details in decisions.md).
+
+### Prompt log
+
+1. *Build it*

@@ -313,3 +313,7 @@ When a decision is made, add it here before the session ends. Format:
 - Background tone and gold discipline passes are complete (token values locked). Gold discipline suspension is deliberate — final pass deferred. See Section Architecture deferred item above.
 - Section order locked as of 04/30/2026. See Section Architecture section above.
 - The CSS variable `--font-ibm-plex-sans` loads Geist — this is an intentional alias kept for backwards compat. Do not rename the variable.
+
+**Decision:** `/hub` (English) and `/hub/pt` (Portuguese) hold the candidate for the new brazusa.com home page: the Brazusa Services front page, for business owners and families (Charles, 12/27/2026).
+**Why:** `/` shows the cleaning page, which also lives at `/clean`. The home page should show everything Brazusa does. It is reviewed at its own address first; `/` changes only on Charles's separate yes.
+**Constraints:** Unlisted until then (`noindex`, not in the sitemap). Own `bh-` tokens, `app/hub/hub.css` and fonts; it does not touch the cleaning palette. Words live in `lib/copy/brazusa-hub/`, one file per language, kept in step by a test. No claim of being registered, insured, vetted, no years, client counts, reviews or prices. `contact.ts` holds the phone, email and WhatsApp number; while the WhatsApp number is null, phones get text-message links and computers get email links.

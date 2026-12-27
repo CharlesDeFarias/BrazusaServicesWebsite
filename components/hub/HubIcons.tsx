@@ -1,0 +1,17 @@
+import type { JSX } from 'react'
+
+export function CheckIcon(): JSX.Element {
+  return (
+    <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M8 15.5l5 5 9.5-11" />
+    </svg>
+  )
+}
+
+export function MessageIcon(): JSX.Element {
+  return (
+    <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 6h26v18H15l-7 6v-6H4z" />
+    </svg>
+  )
+}

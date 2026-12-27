@@ -16,6 +16,9 @@
 | `next.config.ts` | Next.js config — host-based domain-relay redirects (Zyon domains to /zyon) and the rewrites that serve the static draft in public/phoenix |
 | `next.config.test.ts` | Tests the Zyon domain redirect: hosts matched, others not, temporary; and the /phoenix rewrites |
 | `public/phoenix/` | Built files of the Phoenix Nest Studio draft, a separate Astro project. Never edit here: change the source and publish again |
+| `app/hub/` | Candidate home page: `/hub` and `/hub/pt`, its layout, styles, link-preview images and unlisted test |
+| `components/hub/` | Sections of the candidate home page, plus the message link that picks text, email or WhatsApp |
+| `lib/copy/brazusa-hub/` | Its words in English and Portuguese, contact details, link and metadata helpers, tests |
 | `tsconfig.json` | TypeScript config — strict mode enabled |
 | `vitest.config.ts` | Vitest test runner config |
 | `eslint.config.mjs` | ESLint rules |

@@ -119,6 +119,22 @@
      variables exist. app/zyon/zyon.css redeclares both on .zy-root. */
   --font-zy-display: Impact, 'Arial Narrow', sans-serif;
   --font-zy-body:    ui-sans-serif, sans-serif;
+
+  /* ─────────────────────────────────────────────────────────────
+     Brazusa hub (/hub, meant to become the home page), `bh-` namespaced.
+     The logo's own yellow and navy, with its green as "done".
+     Does NOT touch the locked cleaning palette.
+     ───────────────────────────────────────────────────────────── */
+  --color-bh-yellow:      #FFC727; /* hero and contact fields, hover fills */
+  --color-bh-navy:        #0A1F33; /* text, dark sections */
+  --color-bh-navy-raised: #143350; /* rows and rules on navy */
+  --color-bh-green:       #0B6B43; /* done marks, work section */
+  --color-bh-paper:       #FFFFFF; /* sheets and light sections */
+  --color-bh-mist:        #EDF2F6; /* quiet light section */
+  --color-bh-slate:       #44576A; /* secondary text on light */
+  --color-bh-sky:         #B9CBDB; /* secondary text on navy */
+  --color-bh-navy-20:     rgba(10, 31, 51, 0.20); /* hairlines on light, sheet shadow */
+  --color-bh-paper-30:    rgba(255, 255, 255, 0.30); /* hairlines on green */
 }
 
 html {

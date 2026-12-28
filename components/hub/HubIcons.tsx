@@ -15,3 +15,12 @@ export function MessageIcon(): JSX.Element {
     </svg>
   )
 }
+
+export function PlusIcon(): JSX.Element {
+  return (
+    <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="square" aria-hidden="true">
+      <path d="M6 17h22" />
+      <path className="bh-plus" d="M17 6v22" />
+    </svg>
+  )
+}

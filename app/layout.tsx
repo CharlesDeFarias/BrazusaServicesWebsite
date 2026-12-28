@@ -1,17 +1,19 @@
 import type { Metadata } from 'next'
-import { Geist, Syne } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 // Geist loaded under --font-ibm-plex-sans alias — variable name kept for backwards compat across all components
-const ibmPlexSans = Geist({
-  subsets: ['latin'],
+const ibmPlexSans = localFont({
+  src: './fonts/geist.woff2',
+  weight: '100 900',
   variable: '--font-ibm-plex-sans',
   display: 'swap',
 })
 
-const syne = Syne({
-  subsets: ['latin'],
+const syne = localFont({
+  src: './fonts/syne.woff2',
+  weight: '400 800',
   variable: '--font-syne',
   display: 'swap',
 })

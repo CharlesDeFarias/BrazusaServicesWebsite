@@ -1,0 +1,38 @@
+/* Movement on the hub page. All of it is off for people who ask their device for less motion. */
+
+@keyframes bh-settle { from { transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
+@keyframes bh-tick { from { opacity: 0; transform: scale(.4); } }
+@keyframes bh-turn { from { opacity: 0; transform: translateY(.55em) rotate(2deg); } }
+@keyframes bh-fill { from { transform: scaleX(0); } }
+@keyframes bh-drop { from { opacity: 0; transform: translateY(-18px); } }
+@keyframes bh-under { to { transform: translateY(26vh); } }
+@keyframes bh-rise { from { transform: translateY(var(--from, 56px)); } }
+@keyframes bh-draw { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The pile. First load waits for the page to settle; later scenes and cases start at once. */
+  .bh-sheet { animation: bh-settle .8s calc(var(--wait, 1.1s) + var(--i) * .09s) cubic-bezier(.3, 1.25, .5, 1) backwards; }
+  .bh-check svg { animation: bh-tick .3s calc(var(--wait, 1.1s) + 1.2s + var(--i) * var(--beat, .45s)) ease-out backwards; }
+  [data-moved] .bh-pile { --wait: 0s; --beat: .5s; }
+  .bh-pile-done { --wait: .1s; --beat: .17s; }
+  .bh-cases:not([data-seen]) .bh-pile-done :is(.bh-sheet, .bh-check svg), .bh-case-open:not([data-open]) :is(.bh-sheet, .bh-check svg) { animation: none; }
+
+  [data-moved] .bh-turn { transform-origin: left bottom; animation: bh-turn .5s calc(var(--i) * .09s) cubic-bezier(.2, 1.2, .4, 1) backwards; }
+  .bh-tabs [data-running]::after { animation: bh-fill var(--scene) linear; }
+  .bh-answer ol li { animation: bh-drop .4s calc(var(--i) * .1s) cubic-bezier(.2, .8, .2, 1) backwards; }
+
+  /* Browsers that can tie movement to scrolling: each section slides over the one before it. */
+  @supports (animation-timeline: view()) {
+    .bh-root main > * { position: relative; }
+    .bh-root main > :not(:last-child) { animation: bh-under linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .bh-section h2, .bh-two dl > div, .bh-door { animation: bh-rise cubic-bezier(.2, .8, .3, 1) both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .bh-two dl > div, .bh-door { --from: 36px; }
+    .bh-contact h2 { --from: 120px; }
+    .bh-root .bh-steps li { position: relative; border-top-color: transparent; }
+    .bh-steps li::after { content: ''; position: absolute; inset: -6px 0 auto; height: 6px; background: var(--color-bh-yellow); transform-origin: left; animation: bh-draw linear both; animation-timeline: view(); animation-range: entry 20% cover 35%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bh-root * { transition: none !important; }
+  html:has(.bh-root) { scroll-behavior: auto; }
+}

@@ -1,21 +1,31 @@
 import type { Metadata } from 'next'
-import { Cormorant_Garamond, Jost } from 'next/font/google'
+import localFont from 'next/font/local'
 import { LanguageProvider } from '@/components/nurse-aloane/LanguageProvider'
 import './nurse-aloane.css'
 
 // Scoped to the /nurse-aloane route only — exposed as CSS variables that the
 // `na-` design tokens (globals.css @theme) reference.
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
+const cormorant = localFont({
+  src: [
+    { path: '../fonts/cormorant-garamond.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/cormorant-garamond.woff2', weight: '500', style: 'normal' },
+    { path: '../fonts/cormorant-garamond.woff2', weight: '600', style: 'normal' },
+    { path: '../fonts/cormorant-garamond-italic.woff2', weight: '400', style: 'italic' },
+    { path: '../fonts/cormorant-garamond-italic.woff2', weight: '500', style: 'italic' },
+    { path: '../fonts/cormorant-garamond-italic.woff2', weight: '600', style: 'italic' },
+  ],
+  adjustFontFallback: 'Times New Roman',
   variable: '--font-cormorant',
   display: 'swap',
 })
 
-const jost = Jost({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
+const jost = localFont({
+  src: [
+    { path: '../fonts/jost.woff2', weight: '300', style: 'normal' },
+    { path: '../fonts/jost.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/jost.woff2', weight: '500', style: 'normal' },
+    { path: '../fonts/jost.woff2', weight: '600', style: 'normal' },
+  ],
   variable: '--font-jost',
   display: 'swap',
 })

@@ -9818,3 +9818,5 @@ proceed
 
 1. *Build it*
 2. *Mine: 617-579-7682* (12/28: the number the WhatsApp buttons open)
+3. *in general want the use cases/examples area more flesheed out as well. this is a great start, now let's make it more fluid/snazzier*
+4. *Build it* (12/28: fuller examples, answers under each line, movement, fonts stored in the repo)

@@ -13,7 +13,7 @@ export function hubPreviewCard(copy: HubCopy): ImageResponse {
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: yellow, color: navy, padding: 64 }}>
         <div style={{ display: 'flex', flexDirection: 'column', fontSize: 92, fontWeight: 800, lineHeight: 1.02, letterSpacing: -3 }}>
-          {copy.hero.headline.map((line) => <span key={line}>{line}</span>)}
+          {[...(copy.hero.scenes[0]?.lines ?? []), copy.hero.lastLine].map((line) => <span key={line}>{line}</span>)}
         </div>
         <div style={{ display: 'flex', fontSize: 44, fontWeight: 800, letterSpacing: -1 }}>Brazusa</div>
       </div>

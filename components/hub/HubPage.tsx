@@ -18,10 +18,10 @@ export default function HubPage({ copy, homeHref, otherLanguageHref }: Props): J
     <div lang={copy.lang}>
       <HubHeader copy={copy} homeHref={homeHref} otherLanguageHref={otherLanguageHref} />
       <main>
-        <HubHero copy={copy} />
-        <HubAsks copy={copy} />
+        <HubHero hero={copy.hero} contact={copy.contact} greeting={copy.greeting} />
+        <HubAsks asks={copy.asks} greeting={copy.greeting} />
         <HubServices copy={copy} />
-        <HubWork copy={copy} />
+        <HubWork work={copy.work} />
         <HubHow copy={copy} />
         <HubPeopleAndDoors copy={copy} />
         <HubContact copy={copy} />

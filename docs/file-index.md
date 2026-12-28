@@ -18,6 +18,9 @@
 | `public/phoenix/` | Built files of the Phoenix Nest Studio draft, a separate Astro project. Never edit here: change the source and publish again |
 | `app/hub/` | Candidate home page: `/hub` and `/hub/pt`, its layout, styles, link-preview images and unlisted test |
 | `components/hub/` | Sections of the candidate home page, plus the message link that picks text, email or WhatsApp |
+| `components/hub/helpers/` | `use-scenes.ts` turns the scenes at the top of the hub page; `use-one-open.ts` opens one item at a time without the page jumping |
+| `app/hub/hub-motion.css` | All movement on the hub page |
+| `app/fonts/` | The site's font files, their licences and who uses them |
 | `lib/copy/brazusa-hub/` | Its words in English and Portuguese, contact details, link and metadata helpers, tests |
 | `tsconfig.json` | TypeScript config — strict mode enabled |
 | `vitest.config.ts` | Vitest test runner config |

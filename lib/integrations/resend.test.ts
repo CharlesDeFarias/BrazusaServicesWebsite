@@ -56,3 +56,16 @@ describe('sendNewsletterConfirmation', () => {
     )
   })
 })
+
+describe('when Resend refuses an email', () => {
+  // Resend returns the failure instead of throwing it, so nobody notices unless we look.
+  const refused = { data: null, error: { name: 'validation_error', message: 'domain not verified' } }
+  it('fails the quote, so the customer is told to call instead of seeing a success message', async () => {
+    mockSend.mockResolvedValueOnce(refused)
+    await expect(sendQuoteNotification(mockQuote, mockConfig)).rejects.toThrow('domain not verified')
+  })
+  it('fails the newsletter confirmation', async () => {
+    mockSend.mockResolvedValueOnce(refused)
+    await expect(sendNewsletterConfirmation('subscriber@example.com')).rejects.toThrow('domain not verified')
+  })
+})

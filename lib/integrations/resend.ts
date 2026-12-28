@@ -2,8 +2,10 @@ import { Resend } from 'resend'
 import type { QuoteFormData } from '@/lib/validators/quote'
 import type { ClientConfig } from '@/lib/clients'
 
-function getClient(): Resend {
-  return new Resend(process.env.RESEND_API_KEY)
+/** Sends one email. Resend returns a refused email instead of throwing it, so it is thrown here and the route reports the failure. */
+async function send(email: { to: string; subject: string; text: string }): Promise<void> {
+  const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({ from: FROM_ADDRESS, ...email })
+  if (error) throw new Error(`Resend: ${error.message}`)
 }
 
 const FROM_ADDRESS = 'Brazusa Cleaning <hello@brazusa.com>'
@@ -12,9 +14,7 @@ export async function sendQuoteNotification(
   data: QuoteFormData,
   config: ClientConfig
 ): Promise<void> {
-  const resend = getClient()
-  await resend.emails.send({
-    from: FROM_ADDRESS,
+  await send({
     to: config.notificationEmail,
     subject: `New quote request — ${data.name}`,
     text: formatQuoteEmail(data),
@@ -23,9 +23,7 @@ export async function sendQuoteNotification(
 
 export async function sendNewsletterConfirmation(email: string): Promise<void> {
   // config not required — confirmation email content is identical for all clients
-  const resend = getClient()
-  await resend.emails.send({
-    from: FROM_ADDRESS,
+  await send({
     to: email,
     subject: "You're on our list",
     text: "Thanks for subscribing. We'll be in touch with cleaning tips and updates.",

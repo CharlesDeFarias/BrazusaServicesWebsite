@@ -14,6 +14,7 @@ export const drawer: HubCopy['drawer'] = {
     school: 'Escuela',
     ai: 'Usar IA',
     life: 'Mi vida',
+    creative: 'Algo creativo',
     other: 'Otra cosa',
     website: 'Un sitio web',
     office: 'Facturas y libros',

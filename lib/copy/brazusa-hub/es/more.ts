@@ -43,6 +43,12 @@ export const more: Pick<HubCopy, 'ideas' | 'faq'> = {
         reply: 'Para tu trabajo, dinos qué parte de la semana te pesa más y qué permite tu empresa. Empezaríamos por ahí, sin usar archivos de la empresa.',
       },
       {
+        name: 'Tu creación',
+        topic: 'creative',
+        items: ['Una historia atorada', 'Una idea de juego', 'Canciones o videos', 'Muchas notas y nada de orden', 'Alguien con quien pensar en voz alta', 'Investigación para una escena', 'Un plan para terminarlo'],
+        reply: 'Para lo creativo, cuéntanos la idea como se la contarías a un amigo. Haríamos preguntas, lo anotaríamos todo, y saldrías con el siguiente paso.',
+      },
+      {
         name: 'IA',
         topic: 'ai',
         items: ['Empezar a usar IA', 'Cuál vale la pena pagar', 'Ponerla en tu teléfono', 'Un asistente de IA para tu negocio', 'Una tarea que haría cada semana', 'Revisar lo que te contestó', 'Cuidar lo que es privado'],

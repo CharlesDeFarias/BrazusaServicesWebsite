@@ -36,7 +36,7 @@ describe('hub page before any script runs', () => {
   it('gives every contact button a WhatsApp link, so it works before the script loads', () => {
     const html = renderToStaticMarkup(<HubPage copy={en} base="/hub" />)
     const buttons = html.match(/<a[^>]*aria-haspopup="dialog"[^>]*>/g) ?? []
-    expect(buttons).toHaveLength(en.asks.items.length + 7)
+    expect(buttons).toHaveLength(en.asks.items.length + 8)
     for (const button of buttons) expect(button).toContain('https://wa.me/')
   })
 

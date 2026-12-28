@@ -25,7 +25,7 @@ export default function HubHeader({ header, lang, greeting, base }: Props): JSX.
     <>
       <div ref={top} className="bh-top" />
       <header className="bh-header" data-scrolled={scrolled || undefined}>
-        <a href={home} className="bh-mark">Brazusa</a>
+        <a href={home} className="bh-mark">Brazusa <span>Services</span></a>
         <HubLanguages label={header.language} lang={lang} base={base} />
         <HubContactLink greeting={greeting} button={`${header.contact} (top bar)`} className="bh-call">{header.contact}</HubContactLink>
       </header>

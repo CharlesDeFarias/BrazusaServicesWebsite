@@ -17,7 +17,6 @@ export default function HubHero({ hero, greeting }: Props): JSX.Element {
       <div>
         <h1>
           {now?.lines.map((line, i) => <span key={line} className="bh-turn" style={{ '--i': i } as CSSProperties}>{line} </span>)}
-          <span>{hero.lastLine}</span>
         </h1>
         <p className="bh-hero-intro">{hero.intro}</p>
         <p className="bh-hero-languages">{hero.languages}</p>

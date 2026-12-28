@@ -1,7 +1,7 @@
 import type { HubCopy } from '../types'
 
 // Same facts and same limits as en/pitch.ts; see the note there.
-export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
+export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school' | 'creative'> = {
   why: {
     title: 'Mais do que um assistente',
     body: 'Um assistente tem duas mãos e um limite de horas no dia. Com a gente é uma equipe pequena de pessoas de verdade, e a ferramenta que o serviço pedir.',
@@ -29,6 +29,7 @@ export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
     title: 'Quem trabalha são pessoas. A IA é só uma das ferramentas.',
     body: 'Uma pessoa lê a sua mensagem, pensa no problema e confere tudo antes de chegar em você. A IA fica na caixa de ferramentas, ao lado do telefone e da planilha.',
     turn: 'Todo mundo diz que ela vai mudar o mundo, e você ainda pergunta para ela o que perguntaria ao Google. A gente fica no meio: você diz o que precisa do seu jeito, e a gente tira o melhor dela para você.',
+    before: 'Esta empresa já era o plano antes da IA. A ideia sempre foi uma equipe pequena de gente boa em países diferentes, bem paga e bem tratada, com trabalho de verdade para fazer em vez de horas para preencher. É assim que uma boa ajuda cabe no bolso. O plano continua o mesmo, e a IA é mais uma ferramenta na mão dessas pessoas.',
     items: [
       { title: 'A gente usa por você', detail: 'Manda um áudio. A gente escolhe a ferramenta, faz o trabalho e confere o que volta.' },
       { title: 'A gente configura com você', detail: 'No seu celular ou computador, com o seu tipo de trabalho. Você sai sabendo o que perguntar.' },
@@ -79,5 +80,20 @@ export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
     rule: 'O trabalho é do aluno, e a gente segue as regras de IA de cada matéria.',
     send: 'Conta sobre o aluno',
     ask: 'Quero ajuda com os estudos.',
+  },
+  creative: {
+    title: 'Travou no que você está criando?',
+    body: 'Para quem escreve, faz jogos, música, vídeo, ou tem um projeto morando na cabeça. Conversa com a gente e saia com mais do que trouxe.',
+    fan: 'O Charles não é escritor nem produtor. Ele leva a sua ideia a sério, fica curioso e pergunta o que o seu público perguntaria.',
+    items: [
+      { title: 'Você fala, a gente anota', detail: 'Ideia aparece em hora ruim. Manda por áudio, e tudo fica num lugar só, com as suas palavras.' },
+      { title: 'A gente cutuca a ideia', detail: 'Por que ela fica? Por que eles não foram embora? Você acha os furos antes do seu público.' },
+      { title: 'A gente mantém tudo em ordem', detail: 'Nomes, lugares, regras, o que aconteceu quando. Se uma ideia nova quebra uma antiga, a gente avisa.' },
+      { title: 'A gente pesquisa', detail: 'Como aquele trabalho é de verdade, como era aquele lugar, quem já tentou algo parecido.' },
+      { title: 'A gente ajuda a terminar', detail: 'Um próximo passo que cabe nesta semana, e alguém perguntando como foi.' },
+    ],
+    rule: 'A obra continua sendo sua. A gente não posta, não compartilha e não assina.',
+    send: 'Conta o que você está criando',
+    ask: 'Estou criando uma coisa.',
   },
 }

@@ -11,7 +11,7 @@ import type { HubCopy } from './types'
 export const es: HubCopy = {
   lang: 'es',
   meta: {
-    title: 'Brazusa | El papeleo, las llamadas, la computadora',
+    title: 'Brazusa Services | Nos encargamos',
     description:
       'Ayuda para dueños de negocio, gente de oficina, estudiantes y familias, en el área de Boston y en línea. En español, inglés y portugués.',
   },
@@ -52,5 +52,5 @@ export const es: HubCopy = {
     whatsapp: 'Escríbenos por WhatsApp',
     call: 'Llamar',
   },
-  footer: 'Brazusa. Área de Boston, y en línea en cualquier lugar.',
+  footer: 'Brazusa Services. Área de Boston, y en línea en cualquier lugar.',
 }

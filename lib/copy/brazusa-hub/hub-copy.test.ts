@@ -15,9 +15,9 @@ describe('hub copy', () => {
     expect(strings(copy)).toHaveLength(strings(en).length)
   })
 
-  it.each([['en', en], ['pt', pt], ['es', es]])('gives every scene three headline lines and five different to-dos (%s)', (_lang, copy) => {
+  it.each([['en', en], ['pt', pt], ['es', es]])('gives every scene two headline lines and five different to-dos (%s)', (_lang, copy) => {
     for (const scene of copy.hero.scenes) {
-      expect(scene.lines).toHaveLength(3)
+      expect(scene.lines).toHaveLength(2)
       expect(new Set(scene.pile).size).toBe(5)
     }
   })

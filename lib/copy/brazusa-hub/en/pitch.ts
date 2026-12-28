@@ -3,7 +3,7 @@ import type { HubCopy } from '../types'
 // Why it works, who does it, and the three kinds of help that need explaining.
 // Facts about Charles and Vitor were checked against Charles's records on
 // 12/28/2026. Do not add job titles, results, hours saved or prices.
-export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
+export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school' | 'creative'> = {
   why: {
     title: 'More than an assistant',
     body: 'An assistant has two hands and so many hours in a day. With us you get a small team of real people, and whatever tool the job calls for.',
@@ -31,6 +31,7 @@ export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
     title: 'People do the work. AI is just one of our tools.',
     body: 'A person reads your message, does the thinking and checks everything before you see it. AI sits in the toolbox, next to the phone and the spreadsheet.',
     turn: 'Everyone says it will change the world, and you’re still asking it things you could ask Google. We stand in between: you say what you need in plain words, and we get the good out of it for you.',
+    before: 'This company was the plan before AI. The idea was always a small team of good people in different countries, paid and treated well, with real work in front of them instead of hours to fill. That’s how good help stays affordable. It’s still the plan, and AI is one more tool in their hands.',
     items: [
       { title: 'We use it for you', detail: 'Send a voice note. We pick the right tool, do the work and check what comes back.' },
       { title: 'We set it up with you', detail: 'On your own phone or computer, with your own kind of work. You leave knowing what to ask it.' },
@@ -81,5 +82,20 @@ export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
     rule: 'They do their own work, and we follow each class’s rules on AI.',
     send: 'Tell us about the student',
     ask: 'I’d like help with school.',
+  },
+  creative: {
+    title: 'Stuck on the thing you’re making?',
+    body: 'For writers, game makers, musicians, video people, anyone with a project living in their head. Talk it through with us and leave with more than you came in with.',
+    fan: 'Charles isn’t an author or a producer. He takes your idea seriously, gets curious, and asks what your audience would ask.',
+    items: [
+      { title: 'You talk, we catch it', detail: 'Ideas show up at bad times. Send them as voice notes, and they land in one place, in your own words.' },
+      { title: 'We push on the idea', detail: 'Why does she stay? Why didn’t they just leave? You find the holes before your audience does.' },
+      { title: 'We keep the whole thing straight', detail: 'Names, places, rules, what happened when. If a new idea breaks an old one, we tell you.' },
+      { title: 'We look things up', detail: 'How that job really works, what that place was like, who already tried something close.' },
+      { title: 'We help you finish', detail: 'One next step small enough for this week, and someone asking how it went.' },
+    ],
+    rule: 'It stays your work. We don’t post it, share it or put our name on it.',
+    send: 'Tell us what you’re making',
+    ask: 'I’m working on something creative.',
   },
 }

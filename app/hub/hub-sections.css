@@ -63,6 +63,7 @@
 .bh-root .bh-rule h3 { margin-bottom: 8px; font-size: 1.4375rem; }
 .bh-aside { max-width: 34em; margin-top: 24px; font-weight: 600; }
 .bh-quote { margin-top: 36px; padding: 26px 28px; border-radius: 10px; background: var(--color-bh-mist); }
+.bh-before { margin-top: 20px; }
 .bh-turn-line { margin-top: 20px; padding-left: 18px; border-left: 4px solid var(--color-bh-yellow); }
 .bh-quote blockquote { font-family: var(--bh-display); font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 700; line-height: 1.2; text-wrap: balance; }
 .bh-quote figcaption { margin-top: 14px; color: var(--color-bh-slate); }

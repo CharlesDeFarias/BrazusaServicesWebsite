@@ -32,6 +32,7 @@
 .bh-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 8px; padding: 8px var(--bh-pad); background: var(--color-bh-yellow); border-bottom: 1px solid transparent; transition: background-color .25s, border-color .25s; }
 .bh-header[data-scrolled] { background: var(--color-bh-paper); border-color: var(--color-bh-navy-20); }
 .bh-mark { margin-right: auto; font-family: var(--bh-display); font-size: 1.75rem; font-weight: 900; letter-spacing: -0.03em; }
+.bh-header .bh-mark { gap: .24em; }
 .bh-header a { display: inline-flex; align-items: center; min-height: 48px; }
 .bh-lang { position: relative; font-weight: 600; }
 .bh-lang summary { display: flex; align-items: center; gap: 7px; min-height: 48px; padding: 0 12px; list-style: none; cursor: pointer; }
@@ -154,6 +155,7 @@
 }
 @media (min-width: 961px) and (max-width: 1240px) { .bh-tabs button { font-size: .875rem; } }
 @media (max-width: 480px) {
+  .bh-header .bh-mark { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; font-size: 1.3125rem; line-height: 1; }
   .bh-tabs button { padding: 0 1px; font-size: .875rem; }
   .bh-steps { grid-template-columns: 1fr; gap: 20px; }
   .bh-steps li { display: grid; grid-template-columns: 34px 1fr; padding-top: 14px; border-top-width: 4px; }

@@ -169,5 +169,5 @@ export const work: HubCopy['work'] = {
       ],
     },
   ],
-  draftNote: 'A draft for planning. Some of the work on this list is still ahead of us.',
+  draftNote: 'A draft for planning.',
 }

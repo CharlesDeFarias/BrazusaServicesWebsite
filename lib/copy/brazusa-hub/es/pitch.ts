@@ -1,7 +1,7 @@
 import type { HubCopy } from '../types'
 
 // Same facts and same limits as en/pitch.ts; see the note there.
-export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
+export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school' | 'creative'> = {
   why: {
     title: 'Más que un asistente',
     body: 'Un asistente tiene dos manos y un límite de horas al día. Con nosotros tienes un equipo pequeño de personas de verdad, y la herramienta que pida cada trabajo.',
@@ -29,6 +29,7 @@ export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
     title: 'El trabajo lo hacen personas. La IA es solo una de nuestras herramientas.',
     body: 'Una persona lee tu mensaje, piensa el problema y revisa todo antes de que te llegue. La IA está en la caja de herramientas, junto al teléfono y la hoja de cálculo.',
     turn: 'Todos dicen que va a cambiar el mundo, y tú todavía le preguntas lo que le preguntarías a Google. Nosotros estamos en medio: dices lo que necesitas a tu manera, y le sacamos provecho por ti.',
+    before: 'Esta empresa ya era el plan antes de la IA. La idea siempre fue un equipo pequeño de buena gente en distintos países, bien pagada y bien tratada, con trabajo de verdad por delante en vez de horas que llenar. Así es como la buena ayuda sale a un precio que se puede pagar. El plan sigue siendo el mismo, y la IA es una herramienta más en sus manos.',
     items: [
       { title: 'La usamos por ti', detail: 'Mándanos un audio. Escogemos la herramienta, hacemos el trabajo y revisamos lo que sale.' },
       { title: 'La configuramos contigo', detail: 'En tu teléfono o computadora, con tu tipo de trabajo. Te quedas sabiendo qué preguntarle.' },
@@ -79,5 +80,20 @@ export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
     rule: 'El trabajo es del estudiante, y seguimos las reglas de IA de cada clase.',
     send: 'Cuéntanos del estudiante',
     ask: 'Quiero ayuda con la escuela.',
+  },
+  creative: {
+    title: '¿Te atoraste con lo que estás creando?',
+    body: 'Para quien escribe, hace juegos, música, videos, o tiene un proyecto viviendo en la cabeza. Platícalo con nosotros y sal con más de lo que trajiste.',
+    fan: 'Charles no es escritor ni productor. Toma tu idea en serio, le da curiosidad y pregunta lo que preguntaría tu público.',
+    items: [
+      { title: 'Tú hablas, nosotros lo anotamos', detail: 'Las ideas llegan en mal momento. Mándalas por audio, y todo queda en un solo lugar, con tus palabras.' },
+      { title: 'Le buscamos las vueltas a la idea', detail: '¿Por qué ella se queda? ¿Por qué no se fueron y ya? Encuentras los huecos antes que tu público.' },
+      { title: 'Mantenemos todo en orden', detail: 'Nombres, lugares, reglas, qué pasó cuándo. Si una idea nueva rompe una vieja, te avisamos.' },
+      { title: 'Investigamos', detail: 'Cómo es ese trabajo de verdad, cómo era ese lugar, quién ya intentó algo parecido.' },
+      { title: 'Te ayudamos a terminar', detail: 'Un siguiente paso que quepa en esta semana, y alguien que pregunte cómo te fue.' },
+    ],
+    rule: 'La obra sigue siendo tuya. No la publicamos, no la compartimos ni la firmamos.',
+    send: 'Cuéntanos qué estás creando',
+    ask: 'Estoy creando algo.',
   },
 }

@@ -11,7 +11,7 @@ export type HubAsk = {
   steps: string[]
 }
 
-/** One turn of the top of the page: three headline lines and the five to-dos that go with them. */
+/** One turn of the top of the page: two headline lines and the five to-dos that go with them. */
 export type HubScene = { tab: string; lines: string[]; pile: string[] }
 
 export type HubItem = { title: string; detail: string }
@@ -30,16 +30,17 @@ export type HubCopy = {
   meta: { title: string; description: string }
   greeting: string
   header: { language: string; contact: string }
-  hero: { scenes: HubScene[]; lastLine: string; intro: string; languages: string; tellUs: string; seeWork: string; scenesLabel: string; pileLabel: string }
+  hero: { scenes: HubScene[]; intro: string; languages: string; tellUs: string; seeWork: string; scenesLabel: string; pileLabel: string }
   asks: { title: string; intro: string; send: string; items: HubAsk[] }
   why: { title: string; body: string; reasons: HubItem[]; close: string }
   /** One section about both. `photo` names the blank, which shows only while the page is a draft. */
   us: { title: string; body: string[]; languages: string; hours: string; privacy: string; team: string; photo: string }
   work: { title: string; cases: HubCase[]; draftNote: string }
   ideas: { title: string; intro: string; groups: HubIdeaGroup[]; replyTitle: string; send: string; clear: string; note: string }
-  ai: HubPitch & { turn: string; builtTitle: string; built: string[] }
+  ai: HubPitch & { turn: string; before: string; builtTitle: string; built: string[] }
   job: HubPitch & { ruleTitle: string; rule: string; inside: string }
   school: HubPitch & { quote: string; quoteBy: string; rule: string }
+  creative: HubPitch & { fan: string; rule: string }
   how: { title: string; steps: HubItem[]; ways: HubItem[]; payment: string }
   faq: { title: string; items: HubItem[]; other: string }
   doors: { title: string; items: { href: string; name: string; detail: string }[]; other: string }

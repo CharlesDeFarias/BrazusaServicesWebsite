@@ -10,7 +10,7 @@ import HubHeader from './HubHeader'
 import HubHero from './HubHero'
 import HubHow from './HubHow'
 import HubIdeas from './HubIdeas'
-import { HubAi, HubJob, HubSchool } from './HubOffers'
+import { HubAi, HubCreative, HubJob, HubSchool } from './HubOffers'
 import HubUs from './HubUs'
 import HubWhy from './HubWhy'
 import HubWork from './HubWork'
@@ -35,6 +35,7 @@ export default function HubPage({ copy, base, draft = false }: Props): JSX.Eleme
           <HubIdeas ideas={copy.ideas} greeting={copy.greeting} />
           <HubJob copy={copy} />
           <HubSchool copy={copy} />
+          <HubCreative copy={copy} />
           <HubHow copy={copy} />
           <HubFaq faq={copy.faq} greeting={copy.greeting} />
           <HubDoors doors={copy.doors} />

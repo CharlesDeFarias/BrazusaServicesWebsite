@@ -45,6 +45,12 @@ export const more: Pick<HubCopy, 'ideas' | 'faq'> = {
         reply: 'For your job, tell us which part of the week you dread and what your company allows. We’d start with that part, using no company files.',
       },
       {
+        name: 'Your creative work',
+        topic: 'creative',
+        items: ['A story that’s stuck', 'A game idea', 'Songs or videos', 'Too many notes, no order', 'Someone to think out loud with', 'Research for a scene', 'A plan to finish it'],
+        reply: 'For something creative, tell us the idea the way you’d tell a friend. We’d ask questions, write it all down, and you’d leave with the next step.',
+      },
+      {
         name: 'AI',
         topic: 'ai',
         items: ['Getting started with AI', 'Which one to pay for', 'Setting it up on your phone', 'An AI assistant for your business', 'A chore it could do every week', 'Checking what it told you', 'Keeping private things private'],

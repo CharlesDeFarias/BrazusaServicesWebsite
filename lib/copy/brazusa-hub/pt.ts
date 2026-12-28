@@ -11,7 +11,7 @@ import type { HubCopy } from './types'
 export const pt: HubCopy = {
   lang: 'pt-BR',
   meta: {
-    title: 'Brazusa Services | Deixa com a gente',
+    title: 'Brazusa Services | Todo mundo tem algo parado',
     description:
       'Ajuda para donos de negócio, quem trabalha em escritório, estudantes e famílias, na região de Boston e online. Em português, inglês e espanhol.',
   },

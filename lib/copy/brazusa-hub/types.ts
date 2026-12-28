@@ -11,7 +11,7 @@ export type HubAsk = {
   steps: string[]
 }
 
-/** One turn of the top of the page: two headline lines and the five to-dos that go with them. */
+/** One turn of the top of the page: three headline lines and the five to-dos that go with them. */
 export type HubScene = { tab: string; lines: string[]; pile: string[] }
 
 export type HubItem = { title: string; detail: string }

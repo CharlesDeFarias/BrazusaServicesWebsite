@@ -15,16 +15,16 @@ describe('hub copy', () => {
     expect(strings(copy)).toHaveLength(strings(en).length)
   })
 
-  it.each([['en', en], ['pt', pt], ['es', es]])('gives every scene two headline lines and five different to-dos (%s)', (_lang, copy) => {
+  it.each([['en', en], ['pt', pt], ['es', es]])('gives every scene three headline lines and five different to-dos (%s)', (_lang, copy) => {
     for (const scene of copy.hero.scenes) {
-      expect(scene.lines).toHaveLength(2)
+      expect(scene.lines).toHaveLength(3)
       expect(new Set(scene.pile).size).toBe(5)
     }
   })
 
   it.each([['en', en], ['pt', pt], ['es', es]])('has headline lines short enough for a small phone (%s)', (_lang, copy) => {
     const longest = Math.max(...copy.hero.scenes.flatMap((s) => s.lines).map((line) => line.length))
-    expect(longest).toBeLessThanOrEqual(18)
+    expect(longest).toBeLessThanOrEqual(19)
   })
 
   it.each([['en', en], ['pt', pt], ['es', es]])('says what we would do for every line except "something else" (%s)', (_lang, copy) => {

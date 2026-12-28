@@ -9826,3 +9826,4 @@ proceed
 8. *yes publish the "they do their own.... rules on ai" line ... site still lacks spanish language selector ... AI should be its own category ... yes fix that error while you make the other changes as well* (12/28: Spanish and a language menu, AI and Life categories, one section for both people, photo and front desk cases, quote form email check)
 9. *make the above changes and then publish it* (12/28: planned work worded as done on the draft, people and languages at the top, new category order, the team line)
 10. *instead of Brazusa, lets make it Brazusa Services for now ... "The paperwork... to us" needs reworking* (12/28: two-line headline, the new name, help for creative work, the plan before AI)
+11. *hand us the pile isn't a great replacement either. try again ... then go ahead and publish* (12/28: "Everybody's behind on something. We'll catch you up.")

@@ -13,7 +13,7 @@ import type { HubCopy } from './types'
 export const en: HubCopy = {
   lang: 'en',
   meta: {
-    title: 'Brazusa Services | Hand us the pile',
+    title: 'Brazusa Services | Everybody’s behind on something',
     description:
       'Help for business owners, office workers, students and families, in Greater Boston and online. In English, Portuguese and Spanish.',
   },

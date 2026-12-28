@@ -4,14 +4,14 @@ import type { HubCopy } from '../types'
 export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
   why: {
     title: 'Mais do que um assistente',
-    body: 'Um assistente tem duas mãos e um limite de horas no dia. Com a gente são duas pessoas, as ferramentas que elas criaram, e a IA fazendo a parte demorada.',
+    body: 'Um assistente tem duas mãos e um limite de horas no dia. Com a gente é uma equipe pequena de pessoas de verdade, e a ferramenta que o serviço pedir.',
     reasons: [
       { title: 'Um de nós vai até você', detail: 'O Charles não trabalha das nove às cinco. Ele pode sentar na sua cozinha numa terça, ou passar o dia inteiro num problema só.' },
       { title: 'Um de nós mantém tudo andando', detail: 'O Vitor trabalha online do Brasil e cuida do dia a dia. Se o serviço pede mais gente, a gente traz a pessoa certa.' },
       { title: 'A gente começa de onde você está', detail: 'Um caderno, o WhatsApp, uma gaveta cheia de cartas. Você não precisa mudar o seu jeito para a gente começar. Primeiro do seu jeito, depois melhorando um passo de cada vez.' },
-      { title: 'A IA faz a parte demorada', detail: 'Ler, separar, comparar, rascunhar. Depois uma pessoa confere, antes de chegar em você.' },
+      { title: 'A ferramenta certa para cada coisa', detail: 'Às vezes é um telefonema, uma planilha ou ir até lá de carro. Às vezes é um aplicativo nosso, ou a IA. Uma pessoa decide, e uma pessoa confere o resultado.' },
     ],
-    close: 'É assim que duas pessoas dão conta de tanta coisa, por menos do que contratar alguém em tempo integral.',
+    close: 'É assim que uma equipe pequena dá conta de tanta coisa, por menos do que contratar alguém em tempo integral.',
   },
   us: {
     title: 'Charles e Vitor',
@@ -22,10 +22,11 @@ export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
     languages: 'Entre nós dois, falamos português, inglês e espanhol. Fala outro idioma? A gente usa IA para traduzir, e quando o trabalho é constante podemos trazer alguém que fale a sua língua.',
     hours: 'A gente responde 24 horas por dia, todos os dias do ano.',
     privacy: 'O que você passa para a gente continua sendo seu. Só vê quem está trabalhando nisso.',
+    team: 'A equipe cresceu este ano. A Clara, irmã do Vitor, cuida para que os serviços de cada dia sejam conferidos e fechados, e a ideia é continuar crescendo.',
     photo: 'Uma foto de nós dois vai aqui',
   },
   ai: {
-    title: 'Quem trabalha são pessoas. A IA é uma das ferramentas.',
+    title: 'Quem trabalha são pessoas. A IA é só uma das ferramentas.',
     body: 'Uma pessoa lê a sua mensagem, pensa no problema e confere tudo antes de chegar em você. A IA fica na caixa de ferramentas, ao lado do telefone e da planilha.',
     turn: 'Todo mundo diz que ela vai mudar o mundo, e você ainda pergunta para ela o que perguntaria ao Google. A gente fica no meio: você diz o que precisa do seu jeito, e a gente tira o melhor dela para você.',
     items: [

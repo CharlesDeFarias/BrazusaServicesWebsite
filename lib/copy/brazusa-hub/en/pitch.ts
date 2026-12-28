@@ -6,14 +6,14 @@ import type { HubCopy } from '../types'
 export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
   why: {
     title: 'More than an assistant',
-    body: 'An assistant has two hands and so many hours in a day. With us you get two people, the tools they’ve built, and AI doing the slow parts.',
+    body: 'An assistant has two hands and so many hours in a day. With us you get a small team of real people, and whatever tool the job calls for.',
     reasons: [
       { title: 'One of us can show up', detail: 'Charles doesn’t work a nine to five. He can sit at your kitchen table on a Tuesday, or spend a whole day on one problem.' },
       { title: 'One of us keeps it moving', detail: 'Vitor works online from Brazil and stays on top of the daily things. If a job needs more hands, we bring in someone who fits.' },
       { title: 'We start where you are', detail: 'A notebook, WhatsApp, a drawer full of mail. You don’t have to change how you do things for us to begin. We work your way first, then make it better a step at a time.' },
-      { title: 'AI does the slow parts', detail: 'Reading, sorting, comparing, first drafts. Then a person checks it before it gets to you.' },
+      { title: 'We use the right tool for each job', detail: 'Sometimes that’s a phone call, a spreadsheet or a drive across town. Sometimes it’s an app we built, or AI. A person decides, and a person checks the result.' },
     ],
-    close: 'That’s how two people can take on this much, for less than hiring someone full time.',
+    close: 'That’s how a small team can take on this much, for less than hiring someone full time.',
   },
   us: {
     title: 'Charles and Vitor',
@@ -24,10 +24,11 @@ export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
     languages: 'Between us we speak English, Portuguese and Spanish. You speak something else? We use AI to translate, and when the work is steady we can bring in someone who speaks your language.',
     hours: 'We answer 24/7, every day of the year.',
     privacy: 'What you hand us stays yours. Only the people working on it see it.',
+    team: 'Our team grew this year. Clara, Vitor’s sister, makes sure each day’s jobs are checked and closed out, and we plan to keep growing.',
     photo: 'A photo of the two of us goes here',
   },
   ai: {
-    title: 'People do the work. AI is one of our tools.',
+    title: 'People do the work. AI is just one of our tools.',
     body: 'A person reads your message, does the thinking and checks everything before you see it. AI sits in the toolbox, next to the phone and the spreadsheet.',
     turn: 'Everyone says it will change the world, and you’re still asking it things you could ask Google. We stand in between: you say what you need in plain words, and we get the good out of it for you.',
     items: [

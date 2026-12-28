@@ -51,6 +51,7 @@
 .bh-hero h1 { font-size: clamp(3rem, 5.8vw, 6rem); font-weight: 900; line-height: .94; letter-spacing: -0.03em; text-wrap: nowrap; }
 .bh-hero h1 span { display: block; }
 .bh-hero-intro { max-width: 34em; margin-top: 28px; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); }
+.bh-hero-languages { max-width: 36em; margin-top: 12px; }
 .bh-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
 /* Scene buttons over the pile. The bar under the current one fills while the scenes turn. */

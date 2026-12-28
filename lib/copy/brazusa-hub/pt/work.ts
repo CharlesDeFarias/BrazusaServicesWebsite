@@ -11,6 +11,7 @@ export const work: HubCopy['work'] = {
         'QuickBooks substituído: a gente cuida das contas do dia a dia, o contador faz o resto',
         'A maior parte das mensagens do dia a dia com os clientes',
         'O aplicativo que um cliente grande exige, para as equipes não precisarem lidar com ele',
+        'As equipes só mandam mensagem no WhatsApp: sem ligação atrás de ligação, sem aplicativo para aprender, a gente cuida do sistema',
         'As listas de limpeza do dia seguinte',
         'Anúncios de vaga, entrevistas e dias de teste',
         'As horas da equipe somadas toda semana para o pagamento',
@@ -54,6 +55,10 @@ export const work: HubCopy['work'] = {
         'Tudo separado por data, lugar e acontecimento',
         'Um aplicativo nosso para escolher as melhores',
       ],
+      planned: [
+        'Todas as datas corrigidas e as melhores escolhidas',
+        'Álbuns impressos para a família',
+      ],
     },
     {
       name: 'Dois alunos de faculdade',
@@ -86,6 +91,9 @@ export const work: HubCopy['work'] = {
         'Montes de anotações velhas reduzidos ao que alguém leria',
         'Registros do dia refeitos para qualquer um conseguir preencher',
       ],
+      planned: [
+        'Um e-mail compartilhado e um registro só para todos os turnos',
+      ],
     },
     {
       name: 'Zyon Pro Services',
@@ -107,14 +115,57 @@ export const work: HubCopy['work'] = {
         'Uma lista só com tudo que o negócio precisa manter em dia',
         'Tudo explicado em áudios curtos, em duas línguas',
       ],
+      planned: [
+        'Um site em duas línguas',
+      ],
+    },
+    {
+      name: 'O primeiro site de um estúdio',
+      summary: 'Um estúdio novo que precisava de um lugar para mandar as pessoas.',
+      done: [
+        'Site desenhado e escrito',
+      ],
+      planned: [
+        'Terminado com as notas da dona e colocado no ar',
+        'Um artista de verdade encontrado para o logo',
+        'Agendamento online funcionando',
+      ],
+    },
+    {
+      name: 'Um gerente com coisa demais na mesa',
+      summary: 'O trabalho ia para casa toda noite.',
+      done: [],
+      planned: [
+        'Regras da empresa lidas primeiro, e seguidas',
+        'O relatório da semana virou um modelo pronto',
+        'Atalhos de planilha treinados com números inventados',
+        'Fornecedores e regras pesquisados em fontes públicas',
+        'Consultas, contas e o carro resolvidos',
+      ],
+    },
+    {
+      name: 'Uma mudança de carreira',
+      summary: 'Uma dúvida grande, e nenhum tempo para pesquisar.',
+      done: [],
+      planned: [
+        'Carreiras comparadas lado a lado',
+        'O que cada uma pede, numa página só',
+        'Papelada do empréstimo estudantil revisada',
+        'IA configurada no celular, e como usar',
+      ],
+    },
+    {
+      name: 'Um jogo na cabeça de alguém',
+      summary: 'Um mundo inteiro e a história dele, sem saber por onde começar.',
+      done: [],
+      planned: [
+        'A história e o mundo organizados num lugar só',
+        'IA configurada para não perder nenhum detalhe',
+        'Comunidades de quem faz jogos, para aprender',
+        'Um plano em passos pequenos',
+        'Sessões de trabalho juntos para não parar',
+      ],
     },
   ],
-  now: {
-    title: 'Na nossa mesa agora',
-    items: [
-      'O site de um estúdio, desenhado e esperando as notas da dona',
-      'O site de um consultório pequeno, em duas línguas',
-      'O resto das fotos daquela família: datas corrigidas, melhores escolhidas',
-    ],
-  },
+  draftNote: 'Um rascunho para planejar. Parte do trabalho desta lista ainda está pela frente.',
 }

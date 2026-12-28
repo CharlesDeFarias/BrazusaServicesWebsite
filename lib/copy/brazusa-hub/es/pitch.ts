@@ -4,14 +4,14 @@ import type { HubCopy } from '../types'
 export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
   why: {
     title: 'Más que un asistente',
-    body: 'Un asistente tiene dos manos y un límite de horas al día. Con nosotros tienes a dos personas, las herramientas que han creado, y la IA haciendo la parte lenta.',
+    body: 'Un asistente tiene dos manos y un límite de horas al día. Con nosotros tienes un equipo pequeño de personas de verdad, y la herramienta que pida cada trabajo.',
     reasons: [
       { title: 'Uno de nosotros puede ir', detail: 'Charles no trabaja de nueve a cinco. Puede sentarse en tu cocina un martes, o pasar el día entero en un solo problema.' },
       { title: 'Uno de nosotros mantiene todo andando', detail: 'Vitor trabaja en línea desde Brasil y está al tanto de lo de todos los días. Si hace falta más gente, traemos a la persona indicada.' },
       { title: 'Empezamos desde donde estás', detail: 'Un cuaderno, WhatsApp, un cajón lleno de cartas. No tienes que cambiar tu manera de hacer las cosas para empezar. Primero a tu modo, y luego lo mejoramos paso a paso.' },
-      { title: 'La IA hace la parte lenta', detail: 'Leer, ordenar, comparar, hacer borradores. Después una persona lo revisa antes de que te llegue.' },
+      { title: 'La herramienta indicada para cada cosa', detail: 'A veces es una llamada, una hoja de cálculo o ir en carro hasta allá. A veces es una aplicación nuestra, o la IA. Una persona decide, y una persona revisa el resultado.' },
     ],
-    close: 'Así es como dos personas pueden con tanto, por menos de lo que cuesta contratar a alguien de tiempo completo.',
+    close: 'Así es como un equipo pequeño puede con tanto, por menos de lo que cuesta contratar a alguien de tiempo completo.',
   },
   us: {
     title: 'Charles y Vitor',
@@ -22,10 +22,11 @@ export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
     languages: 'Entre los dos hablamos español, inglés y portugués. ¿Hablas otro idioma? Usamos IA para traducir, y cuando el trabajo es constante podemos traer a alguien que hable el tuyo.',
     hours: 'Contestamos las 24 horas, todos los días del año.',
     privacy: 'Lo que nos das sigue siendo tuyo. Solo lo ve quien está trabajando en eso.',
+    team: 'El equipo creció este año. Clara, la hermana de Vitor, se encarga de que los trabajos de cada día queden revisados y cerrados, y pensamos seguir creciendo.',
     photo: 'Aquí va una foto de los dos',
   },
   ai: {
-    title: 'El trabajo lo hacen personas. La IA es una herramienta más.',
+    title: 'El trabajo lo hacen personas. La IA es solo una de nuestras herramientas.',
     body: 'Una persona lee tu mensaje, piensa el problema y revisa todo antes de que te llegue. La IA está en la caja de herramientas, junto al teléfono y la hoja de cálculo.',
     turn: 'Todos dicen que va a cambiar el mundo, y tú todavía le preguntas lo que le preguntarías a Google. Nosotros estamos en medio: dices lo que necesitas a tu manera, y le sacamos provecho por ti.',
     items: [

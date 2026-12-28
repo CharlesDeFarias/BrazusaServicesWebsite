@@ -9824,3 +9824,4 @@ proceed
 6. *another aspect i think is majorly missing from here is how much of a middleman we can be for all things related to AI usage ...* (12/28: a long list of notes. AI, job and school sections, Charles and Vitor side by side, more case studies, a list to pick from, questions, simpler drawer)
 7. *Publish it*
 8. *yes publish the "they do their own.... rules on ai" line ... site still lacks spanish language selector ... AI should be its own category ... yes fix that error while you make the other changes as well* (12/28: Spanish and a language menu, AI and Life categories, one section for both people, photo and front desk cases, quote form email check)
+9. *make the above changes and then publish it* (12/28: planned work worded as done on the draft, people and languages at the top, new category order, the team line)

@@ -7,6 +7,30 @@ export const more: Pick<HubCopy, 'ideas' | 'faq'> = {
     intro: 'Uma parte a gente faz toda semana, outra a gente adoraria fazer por você. Toque em tudo que tem a ver com você e a gente diz por onde começaria.',
     groups: [
       {
+        name: 'Sua vida',
+        topic: 'life',
+        items: ['Achar um terapeuta', 'Achar um médico', 'Mudar de carreira', 'Planejar uma viagem', 'Metas que dá para cumprir', 'Alguém para te cobrar', 'Mais diversão na agenda', 'O livro ou jogo que está na sua cabeça', 'Uma rotina que sirva para você', 'Uma decisão grande'],
+        reply: 'Na sua vida, primeiro uma conversa: o que você quer mais e o que sempre atrapalha. Você sairia com um plano curto e alguém acompanhando.',
+      },
+      {
+        name: 'Escola',
+        topic: 'school',
+        items: ['Uma prova chegando', 'Um plano de estudo', 'Usar IA sem colar', 'Entrar na faculdade', 'Escolher as matérias', 'Uma apresentação', 'Voltar a estudar'],
+        reply: 'Na escola, manda o programa da matéria e o que foi corrigido por último. A gente montaria o treino em cima do que deu errado.',
+      },
+      {
+        name: 'Sua família',
+        topic: 'family',
+        items: ['Consultas médicas', 'Alguém junto para traduzir', 'Pais em outro país', 'Uma mudança', 'Fotos escaneadas e organizadas', 'Álbuns, impressos ou online', 'Celular para os avós'],
+        reply: 'Na família, conta para quem é e quem deve receber notícias. A gente faria uma lista só, que todos podem ver, e começaria a ligar.',
+      },
+      {
+        name: 'Sua casa',
+        topic: 'home',
+        items: ['Cartas e contas', 'Assinaturas que você não usa', 'Planos de internet e celular', 'Wi-Fi, TV e câmeras', 'Papéis antigos escaneados', 'Vender um carro', 'Uma compra grande', 'Cartas do seguro'],
+        reply: 'Na casa, manda foto da pilha. A gente separaria o que é urgente, o que pode esperar e o que é lixo.',
+      },
+      {
         name: 'Seu negócio',
         topic: 'business',
         items: ['Invoices e quem ainda te deve', 'Agenda e listas do dia', 'Horas da equipe', 'Anúncios de vaga e entrevistas', 'Mensagens dos clientes', 'Um site ou loja online', 'Aparecer no Google', 'Papelada do estado', 'Preparar tudo para o contador', 'Largar um programa caro demais'],
@@ -19,34 +43,10 @@ export const more: Pick<HubCopy, 'ideas' | 'faq'> = {
         reply: 'No trabalho, conta qual parte da semana você mais detesta e o que a sua empresa permite. A gente começaria por ela, sem usar nenhum arquivo da empresa.',
       },
       {
-        name: 'Sua casa',
-        topic: 'home',
-        items: ['Cartas e contas', 'Assinaturas que você não usa', 'Planos de internet e celular', 'Wi-Fi, TV e câmeras', 'Papéis antigos escaneados', 'Vender um carro', 'Uma compra grande', 'Cartas do seguro'],
-        reply: 'Na casa, manda foto da pilha. A gente separaria o que é urgente, o que pode esperar e o que é lixo.',
-      },
-      {
-        name: 'Sua família',
-        topic: 'family',
-        items: ['Consultas médicas', 'Alguém junto para traduzir', 'Pais em outro país', 'Uma mudança', 'Fotos escaneadas e organizadas', 'Álbuns, impressos ou online', 'Celular para os avós'],
-        reply: 'Na família, conta para quem é e quem deve receber notícias. A gente faria uma lista só, que todos podem ver, e começaria a ligar.',
-      },
-      {
-        name: 'Escola',
-        topic: 'school',
-        items: ['Uma prova chegando', 'Um plano de estudo', 'Usar IA sem colar', 'Entrar na faculdade', 'Escolher as matérias', 'Uma apresentação', 'Voltar a estudar'],
-        reply: 'Na escola, manda o programa da matéria e o que foi corrigido por último. A gente montaria o treino em cima do que deu errado.',
-      },
-      {
         name: 'IA',
         topic: 'ai',
         items: ['Começar a usar IA', 'Qual vale a pena pagar', 'Configurar no seu celular', 'Um assistente de IA para o seu negócio', 'Uma tarefa que ela faria toda semana', 'Conferir o que ela respondeu', 'Proteger o que é particular'],
         reply: 'Na IA, conta uma coisa desta semana que demorou demais. A gente faria uma vez com você, usando IA, e você veria na hora se vale a pena.',
-      },
-      {
-        name: 'Sua vida',
-        topic: 'life',
-        items: ['Achar um terapeuta', 'Achar um médico', 'Mudar de carreira', 'Planejar uma viagem', 'Metas que dá para cumprir', 'Alguém para te cobrar', 'Mais diversão na agenda', 'O livro ou jogo que está na sua cabeça', 'Uma rotina que sirva para você', 'Uma decisão grande'],
-        reply: 'Na sua vida, primeiro uma conversa: o que você quer mais e o que sempre atrapalha. Você sairia com um plano curto e alguém acompanhando.',
       },
     ],
     replyTitle: 'Por onde a gente começaria',
@@ -59,7 +59,7 @@ export const more: Pick<HubCopy, 'ideas' | 'faq'> = {
     items: [
       { title: 'O meu caso é pequeno demais?', detail: 'Não. Uma carta ou uma ligação é um bom jeito de experimentar.' },
       { title: 'Quanto custa?', detail: 'Depende do trabalho, então a gente olha primeiro. Você recebe um preço antes de começar qualquer coisa. Se não quiser, acabou ali.' },
-      { title: 'Quem faz o trabalho?', detail: 'O Charles e o Vitor. Se outra pessoa for ver as suas coisas, a gente avisa antes.' },
+      { title: 'Quem faz o trabalho?', detail: 'O Charles, o Vitor e a Clara. Se outra pessoa for ver as suas coisas, a gente avisa antes.' },
       { title: 'Isso não é só IA?', detail: 'Não. A IA não vai com você ao banco nem percebe que você está cansado. Quem trabalha somos nós, e usamos IA onde ela economiza tempo, como um contador usa a calculadora.' },
       { title: 'Quando posso falar com vocês?', detail: 'A qualquer hora. A gente responde 24 horas por dia, todos os dias do ano.' },
       { title: 'Vocês colocam minhas coisas particulares na IA?', detail: 'Só quando ajuda no seu trabalho. Se preferir que não, fala com a gente e fazemos essa parte na mão.' },

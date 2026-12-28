@@ -18,11 +18,11 @@
 .bh-us p { max-width: 38em; margin-top: 16px; }
 .bh-us .bh-hours { margin-top: 24px; font-family: var(--bh-display); font-size: clamp(1.25rem, 2.2vw, 1.75rem); font-weight: 700; line-height: 1.25; }
 .bh-us .bh-privacy { margin-top: 8px; font-weight: 600; }
+.bh-us .bh-team { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-bh-navy-20); }
 .bh-blank { display: grid; place-items: center; min-height: 200px; padding: 14px 20px; border: 2px dashed var(--color-bh-slate); border-radius: 8px; color: var(--color-bh-slate); text-align: center; }
 
-/* Unfinished work, under the finished cases */
-.bh-now { margin-top: 32px; padding-top: 24px; border-top: 2px solid var(--color-bh-navy); }
-.bh-now ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px clamp(20px, 3vw, 40px); margin-top: 14px; }
+/* The draft page says that part of the list is planned */
+.bh-draft { margin-top: 12px; color: var(--color-bh-slate); }
 
 /* Pills to pick from, here and in the drawer. Real checkboxes underneath, so the keyboard and screen readers work. */
 .bh-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -79,7 +79,7 @@
 .bh-faq details p { max-width: 38em; padding-bottom: 22px; color: var(--color-bh-slate); }
 
 @media (max-width: 860px) {
-  .bh-why, .bh-us-photo, .bh-now ul, .bh-idea-groups, .bh-offer-in, .bh-faq { grid-template-columns: minmax(0, 1fr); }
+  .bh-why, .bh-us-photo, .bh-idea-groups, .bh-offer-in, .bh-faq { grid-template-columns: minmax(0, 1fr); }
   .bh-offer .bh-btn { width: 100%; }
 }
 @media (max-width: 760px) {

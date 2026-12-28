@@ -15,6 +15,7 @@ export default function HubUs({ us, draft }: Props): JSX.Element {
           <p>{us.languages}</p>
           <p className="bh-hours">{us.hours}</p>
           <p className="bh-privacy">{us.privacy}</p>
+          <p className="bh-team">{us.team}</p>
         </div>
       </div>
     </section>

@@ -20,6 +20,7 @@ export default function HubHero({ hero, greeting }: Props): JSX.Element {
           <span>{hero.lastLine}</span>
         </h1>
         <p className="bh-hero-intro">{hero.intro}</p>
+        <p className="bh-hero-languages">{hero.languages}</p>
         <div className="bh-actions">
           <HubContactLink greeting={greeting} button={`${hero.tellUs} (top of the page)`} className="bh-btn bh-btn-solid">{hero.tellUs}</HubContactLink>
           <a href="#work" className="bh-btn bh-btn-line">{hero.seeWork}</a>

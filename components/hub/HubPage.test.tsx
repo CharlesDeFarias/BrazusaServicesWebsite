@@ -9,8 +9,8 @@ const strip = (html: string): string => html.replaceAll('&#x27;', "'").replaceAl
 
 describe('hub page before any script runs', () => {
   it.each([['en', en], ['pt', pt], ['es', es]])('already holds every case and every answer (%s)', (_lang, copy) => {
-    const html = strip(renderToStaticMarkup(<HubPage copy={copy} base="/hub" />))
-    for (const item of copy.work.cases) for (const line of [item.name, item.summary, ...item.done]) expect(html).toContain(line)
+    const html = strip(renderToStaticMarkup(<HubPage copy={copy} base="/hub" draft />))
+    for (const item of copy.work.cases) for (const line of [item.name, item.summary, ...item.done, ...(item.planned ?? [])]) expect(html).toContain(line)
     for (const ask of copy.asks.items) for (const line of [ask.text, ...ask.steps]) expect(html).toContain(line)
   })
 
@@ -40,9 +40,11 @@ describe('hub page before any script runs', () => {
     for (const button of buttons) expect(button).toContain('https://wa.me/')
   })
 
-  it('shows the blanks only on the draft', () => {
+  it('shows the blanks and the planned work only on the draft, with a note that says so', () => {
     const page = (draft: boolean): string => strip(renderToStaticMarkup(<HubPage copy={en} base="/hub" draft={draft} />))
-    for (const blank of [en.us.photo]) {
+    const planned = en.work.cases.flatMap((item) => item.planned ?? [])
+    expect(planned.length).toBeGreaterThan(0)
+    for (const blank of [en.us.photo, en.work.draftNote, ...planned]) {
       expect(page(true)).toContain(blank)
       expect(page(false)).not.toContain(blank)
     }

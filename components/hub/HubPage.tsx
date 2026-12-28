@@ -18,7 +18,7 @@ import HubWork from './HubWork'
 type Props = { copy: HubCopy; base: string; draft?: boolean }
 
 // `base` is where the page lives: '/hub', or '' as the home page.
-// `draft` shows a marked blank for the photo still to come (HubUs).
+// `draft` shows a marked blank for the photo still to come (HubUs) and planned work with a note above it (HubWork).
 // The root layout says lang="en" for every page, so the page's own language is set here.
 export default function HubPage({ copy, base, draft = false }: Props): JSX.Element {
   return (
@@ -31,7 +31,7 @@ export default function HubPage({ copy, base, draft = false }: Props): JSX.Eleme
           <HubWhy why={copy.why} />
           <HubUs us={copy.us} draft={draft} />
           <HubAi copy={copy} />
-          <HubWork work={copy.work} />
+          <HubWork work={copy.work} draft={draft} />
           <HubIdeas ideas={copy.ideas} greeting={copy.greeting} />
           <HubJob copy={copy} />
           <HubSchool copy={copy} />

@@ -57,6 +57,33 @@ Live check 12/24: page 200 with canonical, sitemap lists /zyon, link-preview car
   record left as it was.
 - Checked 12/25: https and http on all four hostnames end at https://www.brazusa.com/zyon with 200.
 
+## Redesign (built 2026-12-27, branch only, NOT live)
+
+Commit 1f049cf on `c/zyon-landing-58ef23`, one commit ahead of main 9a32d23. Waits on Charles's yes to push. Until then
+the sections above describe the live page.
+
+- Why (his words 12/27): the page looked bland, was hard to navigate, gave a buyer little useful information and talked
+  about Jean too much. No Google Business Profile for now.
+- His answers 12/27: company first, Jean named once; crew speaks English, Portuguese and Spanish; Zyon can bring its
+  own supplies but that is not the default; daily, weekly or one-time, including move-out and post-construction; free
+  on-site estimate; he will get photos; keep the look but make it richer.
+- What changed: sticky header with section links; "At a glance" card in the hero; four services with "What we cover"
+  checklists (move-out and post-construction added); Schedules section with week strips and details (hours, supplies,
+  pricing, paperwork); About with the only mention of Jean; orange service-area band; 8-question FAQ; "Send a text" link.
+  A copy test fails if Jean is named anywhere but About, or if an em dash appears.
+- Removed: `components/zyon/MeetJean.tsx` and `components/zyon/BrazusaBackingAndServiceArea.tsx` (folded into
+  `ZyonAbout.tsx`; both stay in git history).
+- Form: "Move-out or post-construction" added; it files as the existing `other` space type, so the payload, API route,
+  Airtable and Sheet columns are unchanged.
+- Photos: put files in `public/zyon/` and fill `lib/copy/zyon-pro/photos.ts` (`crew` and `jobs`). Empty slots show a
+  drawing of a building at night, never a placeholder box.
+- To check with Jean before or soon after go-live: the "What we cover" lists in `lib/copy/zyon-pro/content.ts` are
+  standard scope Claude wrote, not his words. Cut anything he does not do.
+- Verified on the branch: 112/112 tests, tsc and eslint clean, design review fixes in, desktop and 375px previews with
+  no overflow; production build checked 2026-12-28 (see the session log).
+- On his yes: `git fetch`, confirm main is still 9a32d23 (else rebase and rerun tests), `git push origin HEAD:main`,
+  check https://www.brazusa.com/zyon, then rewrite "What it is" above for the new page.
+
 ## Open
 
 - Test lead sent 12/25 on Charles's yes (name "TEST LEAD - Claude (delete me)", test@example.com, town "Test"):
@@ -68,3 +95,4 @@ Live check 12/24: page 200 with canonical, sitemap lists /zyon, link-preview car
 - If Zyon leads should stop sharing Brazusa Cleaning's tables, that is a new client config and an
   integration-safety review, owned by ENGI.
 - A photo of Jean would strengthen the Meet Jean section; the monogram block is sized to take one.
+  After the redesign: crew and job photos go in `lib/copy/zyon-pro/photos.ts` instead (Charles is getting them, 12/27).

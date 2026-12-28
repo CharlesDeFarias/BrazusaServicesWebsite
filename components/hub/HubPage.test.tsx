@@ -18,4 +18,18 @@ describe('hub page before any script runs', () => {
     expect(html.match(/aria-expanded="true"/g)).toHaveLength(2)
     expect(html.match(/data-open/g)).toHaveLength(1)
   })
+
+  it('gives every contact button a WhatsApp link, so it works before the script loads', () => {
+    const html = renderToStaticMarkup(<HubPage copy={en} homeHref="/hub" otherLanguageHref="/hub/pt" />)
+    const buttons = html.match(/<a[^>]*aria-haspopup="dialog"[^>]*>/g) ?? []
+    expect(buttons).toHaveLength(en.asks.items.length + 4)
+    for (const button of buttons) expect(button).toContain('https://wa.me/')
+  })
+
+  it('shows the blanks for Charles only on the draft', () => {
+    const page = (draft: boolean): string => strip(renderToStaticMarkup(<HubPage copy={en} homeHref="/hub" otherLanguageHref="/hub/pt" draft={draft} />))
+    expect(page(true)).toContain(en.person.blanks.photo)
+    expect(page(false)).not.toContain(en.person.blanks.photo)
+    expect(page(false)).not.toContain('bh-blank')
+  })
 })

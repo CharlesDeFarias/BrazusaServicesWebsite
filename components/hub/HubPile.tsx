@@ -8,25 +8,19 @@ const mess = [
   { x: '-14px', y: '14px', r: '9deg' },
   { x: '22px', y: '-34px', r: '-6deg' },
   { x: '-30px', y: '-22px', r: '4deg' },
-  { x: '18px', y: '-40px', r: '-9deg' },
 ]
 
-type Props = { lines: string[]; className?: string; label?: string }
+type Props = { lines: string[]; label: string }
 
-/** Sheets of paper that land crooked, square themselves up and get checked off. With `label` it is a picture; without, a list. */
-export default function HubPile({ lines, className = '', label }: Props): JSX.Element {
-  const sheets = lines.map((line, i) => ({ line, style: { '--i': i, '--x': mess[i]?.x, '--y': mess[i]?.y, '--r': mess[i]?.r } as CSSProperties }))
-  const inside = (line: string): JSX.Element => <><span className="bh-check"><CheckIcon /></span>{line}</>
-  if (label) {
-    return (
-      <div className={`bh-pile ${className}`} role="img" aria-label={`${label}: ${lines.join(', ')}`}>
-        {sheets.map(({ line, style }) => <div key={line} className="bh-sheet" style={style}>{inside(line)}</div>)}
-      </div>
-    )
-  }
+/** A picture of papers that land crooked, square themselves up and get checked off. */
+export default function HubPile({ lines, label }: Props): JSX.Element {
   return (
-    <ul className={`bh-pile ${className}`}>
-      {sheets.map(({ line, style }) => <li key={line} className="bh-sheet" style={style}>{inside(line)}</li>)}
-    </ul>
+    <div className="bh-pile" role="img" aria-label={`${label}: ${lines.join(', ')}`}>
+      {lines.map((line, i) => (
+        <div key={line} className="bh-sheet" style={{ '--i': i, '--x': mess[i]?.x, '--y': mess[i]?.y, '--r': mess[i]?.r } as CSSProperties}>
+          <span className="bh-check"><CheckIcon /></span>{line}
+        </div>
+      ))}
+    </div>
   )
 }

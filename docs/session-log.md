@@ -9820,3 +9820,4 @@ proceed
 2. *Mine: 617-579-7682* (12/28: the number the WhatsApp buttons open)
 3. *in general want the use cases/examples area more flesheed out as well. this is a great start, now let's make it more fluid/snazzier*
 4. *Build it* (12/28: fuller examples, answers under each line, movement, fonts stored in the repo)
+5. *looks great, build it and push it once its done* (12/28: calmer work section and header, contact drawer with lead email, help with a job or college, who does the work)

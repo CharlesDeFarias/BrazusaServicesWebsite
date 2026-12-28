@@ -129,13 +129,14 @@
   --color-bh-yellow:      #FFC727; /* hero and contact fields, hover fills */
   --color-bh-navy:        #0A1F33; /* text, dark sections */
   --color-bh-navy-raised: #143350; /* rows and rules on navy */
-  --color-bh-green:       #0B6B43; /* done marks, work section */
+  --color-bh-green:       #0B6B43; /* done marks */
   --color-bh-paper:       #FFFFFF; /* sheets and light sections */
   --color-bh-mist:        #EDF2F6; /* quiet light section */
   --color-bh-slate:       #44576A; /* secondary text on light */
   --color-bh-sky:         #B9CBDB; /* secondary text on navy */
-  --color-bh-navy-20:     rgba(10, 31, 51, 0.20); /* hairlines on light, sheet shadow */
-  --color-bh-paper-30:    rgba(255, 255, 255, 0.30); /* hairlines on green */
+  --color-bh-navy-20:     rgba(10, 31, 51, 0.20); /* hairlines on light, shadows */
+  --color-bh-navy-60:     rgba(10, 31, 51, 0.60); /* behind the contact drawer */
+  --color-bh-red:         #B3261E; /* what is missing in the contact drawer */
 }
 
 html {

@@ -1,6 +1,7 @@
 import type { ReactNode, JSX } from 'react'
 import localFont from 'next/font/local'
 import './hub.css'
+import './hub-drawer.css'
 import './hub-motion.css'
 
 // Gabarito comes from a Brazilian type studio (Naipe Foundry): friendly, heavy,

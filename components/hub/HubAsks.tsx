@@ -4,7 +4,7 @@ import type { CSSProperties, JSX } from 'react'
 import type { HubCopy } from '@/lib/copy/brazusa-hub/types'
 import { useOneOpen } from './helpers/use-one-open'
 import { MessageIcon, PlusIcon } from './HubIcons'
-import HubMessageLink from './HubMessageLink'
+import HubContactLink from './HubContactLink'
 
 type Props = Pick<HubCopy, 'asks' | 'greeting'>
 
@@ -18,7 +18,7 @@ export default function HubAsks({ asks, greeting }: Props): JSX.Element {
         {asks.items.map((ask, i) => (
           <li key={ask.text}>
             {ask.steps.length === 0 ? (
-              <HubMessageLink message={greeting} className="bh-ask">{ask.text}<MessageIcon /></HubMessageLink>
+              <HubContactLink greeting={greeting} button={ask.text} topic={ask.topic} className="bh-ask">{ask.text}<MessageIcon /></HubContactLink>
             ) : (
               <>
                 <h3>
@@ -30,7 +30,7 @@ export default function HubAsks({ asks, greeting }: Props): JSX.Element {
                   <ol>
                     {ask.steps.map((step, n) => <li key={step} style={{ '--i': n } as CSSProperties}>{step}</li>)}
                   </ol>
-                  <HubMessageLink message={ask.inMessage ? `${greeting} ${ask.text}` : greeting} className="bh-btn bh-btn-yellow">{asks.send}</HubMessageLink>
+                  <HubContactLink greeting={greeting} button={`${asks.send}: ${ask.text}`} topic={ask.topic} note={ask.inMessage ? ask.text : undefined} className="bh-btn bh-btn-yellow">{asks.send}</HubContactLink>
                 </div>
               </>
             )}

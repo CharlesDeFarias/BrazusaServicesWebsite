@@ -1,15 +1,14 @@
 'use client'
 
 import { useRef, type CSSProperties, type JSX } from 'react'
-import { hubContact } from '@/lib/copy/brazusa-hub/contact'
 import type { HubCopy } from '@/lib/copy/brazusa-hub/types'
 import { SCENE_MS, useScenes } from './helpers/use-scenes'
-import HubMessageLink from './HubMessageLink'
+import HubContactLink from './HubContactLink'
 import HubPile from './HubPile'
 
-type Props = Pick<HubCopy, 'hero' | 'contact' | 'greeting'>
+type Props = Pick<HubCopy, 'hero' | 'greeting'>
 
-export default function HubHero({ hero, contact, greeting }: Props): JSX.Element {
+export default function HubHero({ hero, greeting }: Props): JSX.Element {
   const section = useRef<HTMLElement>(null)
   const { scene, moved, running, pick } = useScenes(hero.scenes.length, section)
   const now = hero.scenes[scene] ?? hero.scenes[0]
@@ -22,9 +21,7 @@ export default function HubHero({ hero, contact, greeting }: Props): JSX.Element
         </h1>
         <p className="bh-hero-intro">{hero.intro}</p>
         <div className="bh-actions">
-          <HubMessageLink message={greeting} className="bh-btn bh-btn-solid" emailChildren={contact.email}>
-            {hubContact.whatsapp ? contact.whatsapp : contact.text}
-          </HubMessageLink>
+          <HubContactLink greeting={greeting} button={`${hero.tellUs} (top of the page)`} className="bh-btn bh-btn-solid">{hero.tellUs}</HubContactLink>
           <a href="#work" className="bh-btn bh-btn-line">{hero.seeWork}</a>
         </div>
       </div>

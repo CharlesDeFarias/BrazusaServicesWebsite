@@ -12,7 +12,7 @@ export const en: HubCopy = {
       'Help for business owners and families in Greater Boston, in English and Portuguese. Tell us what is piling up and we get it done.',
   },
   greeting: 'Hi! I saw your website.',
-  header: { otherLanguage: 'Português', otherLanguageShort: 'PT', call: 'Call' },
+  header: { otherLanguage: 'Português', otherLanguageShort: 'PT', contact: 'Contact us' },
   hero: {
     scenes: [
       {
@@ -38,7 +38,8 @@ export const en: HubCopy = {
     ],
     lastLine: 'Give it to us.',
     intro:
-      'You run a business, a house and a family, maybe in two countries. We take what’s piling up and get it done, in English or Portuguese.',
+      'You have a job, a business or a family, maybe in two countries. We take what’s piling up and get it done, in English or Portuguese.',
+    tellUs: 'Tell us what you need',
     seeWork: 'See what we’ve done',
     scenesLabel: 'Show to-dos for',
     pileLabel: 'A messy pile of to-dos that straightens out and gets checked off',
@@ -50,6 +51,7 @@ export const en: HubCopy = {
     items: [
       {
         text: 'I’m still doing invoices at night.',
+        topic: 'business',
         inMessage: true,
         steps: [
           'Show us how you do it now, even if it’s photos of a notebook.',
@@ -59,6 +61,7 @@ export const en: HubCopy = {
       },
       {
         text: 'I need more clients, and I don’t have a website.',
+        topic: 'business',
         inMessage: true,
         steps: [
           'Tell us what you do and where you work. A voice note is enough.',
@@ -67,7 +70,18 @@ export const en: HubCopy = {
         ],
       },
       {
+        text: 'I spend my Sundays catching up on work.',
+        topic: 'job',
+        inMessage: true,
+        steps: [
+          'Show us what eats the time: email, reports, the calendar, the follow-ups.',
+          'We take the parts you can hand off, by your company’s rules.',
+          'You get a short list every week: done, waiting, needs you.',
+        ],
+      },
+      {
         text: 'There’s a letter here and I don’t know what it wants.',
+        topic: 'home',
         inMessage: true,
         steps: [
           'Send us a photo of it.',
@@ -76,7 +90,18 @@ export const en: HubCopy = {
         ],
       },
       {
+        text: 'My kid wants to go to college and I don’t know where to start.',
+        topic: 'college',
+        inMessage: true,
+        steps: [
+          'Send us the list of schools, if there is one yet.',
+          'We put every deadline, form and document in one place.',
+          'Your kid writes the essays. We keep the rest on track.',
+        ],
+      },
+      {
         text: 'My parents are in Brazil and everything goes through me.',
+        topic: 'family',
         inMessage: true,
         steps: [
           'We make one list: doctors, bills, phones, who to call.',
@@ -86,6 +111,7 @@ export const en: HubCopy = {
       },
       {
         text: 'I pay for things I don’t even use.',
+        topic: 'home',
         inMessage: true,
         steps: [
           'We go through your subscriptions and monthly bills with you.',
@@ -95,6 +121,7 @@ export const en: HubCopy = {
       },
       {
         text: 'Nothing in this house connects to anything.',
+        topic: 'home',
         inMessage: true,
         steps: [
           'Tell us what you have. Photos of the boxes and cables help.',
@@ -104,6 +131,7 @@ export const en: HubCopy = {
       },
       {
         text: 'I have a big decision to make and no time to look into it.',
+        topic: 'other',
         inMessage: true,
         steps: [
           'Tell us what you’re deciding and what worries you about it.',
@@ -111,30 +139,42 @@ export const en: HubCopy = {
           'You get one page with the choices side by side. You pick.',
         ],
       },
-      { text: 'It’s something else.', inMessage: false, steps: [] },
+      { text: 'It’s something else.', topic: 'other', inMessage: false, steps: [] },
     ],
   },
   services: {
     title: 'What we take over',
-    business: {
-      title: 'For your business',
-      items: [
-        { title: 'The office side', detail: 'Scheduling, invoices and keeping track of payroll.' },
-        { title: 'Your website', detail: 'Built, kept up to date, and set up on Google so people can find you.' },
-        { title: 'Customer messages', detail: 'Read and answered, in English or Portuguese.' },
-        { title: 'Tools that fit', detail: 'If you run on WhatsApp and a notebook, we start from there.' },
-      ],
-    },
-    personal: {
-      title: 'For you and your family',
-      items: [
-        { title: 'Mail, forms and bills', detail: 'We read it, tell you what it wants, and help you answer it.' },
-        { title: 'Doctor appointments', detail: 'Booked and written down, with someone who speaks both languages.' },
-        { title: 'Phones, TV and cameras', detail: 'Set up so they work, with passwords you can find again.' },
-        { title: 'Parents and grandparents', detail: 'Here or in Brazil. One person to call, and you know what got done.' },
-        { title: 'The big stuff', detail: 'A move, a trip, a big purchase. We look into it and lay out the choices.' },
-      ],
-    },
+    groups: [
+      {
+        title: 'For your business',
+        items: [
+          { title: 'The office side', detail: 'Scheduling, invoices and keeping track of payroll.' },
+          { title: 'Your website', detail: 'Built, kept up to date, and set up on Google so people can find you.' },
+          { title: 'Customer messages', detail: 'Read and answered, in English or Portuguese.' },
+          { title: 'Tools that fit', detail: 'If you run on WhatsApp and a notebook, we start from there.' },
+        ],
+      },
+      {
+        title: 'For you and your family',
+        items: [
+          { title: 'Mail, forms and bills', detail: 'We read it, tell you what it wants, and help you answer it.' },
+          { title: 'Doctor appointments', detail: 'Booked and written down, with someone who speaks both languages.' },
+          { title: 'Phones, TV and cameras', detail: 'Set up so they work, with passwords you can find again.' },
+          { title: 'Parents and grandparents', detail: 'Here or in Brazil. One person to call, and you know what got done.' },
+          { title: 'The big stuff', detail: 'A move, a trip, a big purchase. We look into it and lay out the choices.' },
+        ],
+      },
+      {
+        title: 'For work and school',
+        items: [
+          { title: 'Email and calendar', detail: 'Sorted, scheduled and followed up.' },
+          { title: 'Reports and spreadsheets', detail: 'Cleaned up, checked and put together on time.' },
+          { title: 'Research and travel', detail: 'Options, prices and a plan you can use.' },
+          { title: 'Applying to college', detail: 'Schools, deadlines, documents and visits on one list.' },
+          { title: 'Already in college', detail: 'Classes, forms, housing and dates. You do the coursework.' },
+        ],
+      },
+    ],
   },
   work: {
     title: 'Work we’ve done',
@@ -186,6 +226,7 @@ export const en: HubCopy = {
           'Set up so Google can find it',
         ],
         link: { href: '/zyon', label: 'See the Zyon site' },
+        picture: { src: '/hub/zyon-site.webp', alt: 'The top of the Zyon Pro Services website' },
       },
     ],
   },
@@ -199,12 +240,19 @@ export const en: HubCopy = {
     ],
     payment: 'Projects are half up front and half when it’s done. Ongoing help is monthly.',
   },
-  people: {
-    title: 'Who you’re talking to',
+  person: {
+    title: 'I’m Charles.',
     body: [
-      'Charles, here in Greater Boston. Vitor and Clara work with him online.',
-      'We speak English, Portuguese and Spanish. Use whichever one is easier for you.',
+      'I read your message, I plan the work, and I’m who you call if something’s wrong. Vitor and Clara work with me online.',
+      'We speak English, Portuguese and Spanish. In person around Greater Boston. Anywhere else, Brazil included, by phone and WhatsApp.',
     ],
+    ways: [
+      { title: 'One thing', detail: 'A letter, a form, a phone call.' },
+      { title: 'A project', detail: 'A website, a move, a mess that needs sorting.' },
+      { title: 'Every month', detail: 'Invoices, mail, scheduling, your calendar.' },
+    ],
+    privacy: 'What you hand us stays yours. Only the people working on it see it.',
+    blanks: { photo: 'Your photo goes here', hours: 'Hours you answer go here' },
   },
   doors: {
     title: 'Here for cleaning?',
@@ -217,10 +265,54 @@ export const en: HubCopy = {
   contact: {
     title: 'What’s first?',
     body: 'Send one thing. We’ll write back and take it from there.',
-    text: 'Text us',
     whatsapp: 'Message us on WhatsApp',
     call: 'Call',
     email: 'Email us',
+  },
+  drawer: {
+    title: 'What do you need?',
+    close: 'Close',
+    topicLabel: 'It’s about',
+    topics: [
+      { key: 'business', label: 'My business' },
+      { key: 'job', label: 'My job' },
+      { key: 'home', label: 'Home' },
+      { key: 'family', label: 'Family' },
+      { key: 'college', label: 'College' },
+      { key: 'other', label: 'Something else' },
+    ],
+    name: 'Your name',
+    contact: 'Phone or email',
+    note: 'What’s going on?',
+    channelLabel: 'Where should we talk?',
+    channels: { whatsapp: 'WhatsApp', email: 'Email' },
+    send: { whatsapp: 'Send and open WhatsApp', email: 'Send' },
+    sending: 'Sending…',
+    fine: {
+      whatsapp: 'We get your note as soon as you press this, with basics like your city and device. WhatsApp then opens with it already written.',
+      email: 'Your note comes straight to us, with basics like your city and device. We answer by email.',
+    },
+    rather: 'Rather talk?',
+    call: 'Call',
+    errors: {
+      name: 'Add your name so we know who to ask for.',
+      contact: 'Add a phone number or an email so we can answer.',
+      email: 'Add an email address, or choose WhatsApp.',
+    },
+    inMessage: { name: 'Name', topic: 'About', contact: 'Reach me at' },
+    after: {
+      sent: {
+        whatsapp: { title: 'We have your note.', body: 'Press send in WhatsApp to keep talking there. If it didn’t open, use this button.' },
+        email: { title: 'We have your note.', body: 'We’ll write back by email.' },
+      },
+      failed: {
+        whatsapp: { title: 'Press send in WhatsApp.', body: 'Your note didn’t reach us from this page, so the WhatsApp message is the one that counts.' },
+        email: { title: 'That didn’t go through.', body: 'Try again, or send the same note on WhatsApp.' },
+      },
+      whatsapp: 'Open WhatsApp',
+      retry: 'Try again',
+      another: 'Send another',
+    },
   },
   footer: 'Brazusa. Greater Boston, and online anywhere.',
 }

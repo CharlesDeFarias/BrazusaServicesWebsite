@@ -17,8 +17,10 @@
 | `next.config.test.ts` | Tests the Zyon domain redirect: hosts matched, others not, temporary; and the /phoenix rewrites |
 | `public/phoenix/` | Built files of the Phoenix Nest Studio draft, a separate Astro project. Never edit here: change the source and publish again |
 | `app/hub/` | Candidate home page: `/hub` and `/hub/pt`, its layout, styles, link-preview images and unlisted test |
-| `components/hub/` | Sections of the candidate home page, plus the message link that picks text, email or WhatsApp |
-| `components/hub/helpers/` | `use-scenes.ts` turns the scenes at the top of the hub page; `use-one-open.ts` opens one item at a time without the page jumping |
+| `components/hub/` | Sections of the candidate home page and the contact drawer |
+| `components/hub/helpers/` | `use-scenes.ts` turns the scenes at the top of the hub page; `use-one-open.ts` opens one item at a time without the page jumping; `lead-message.ts` the drawer's rules and WhatsApp text; `send-lead.ts` how someone arrived, and the send |
+| `app/api/hub-lead/` | Receives a lead from the hub page's drawer and emails it. Checked by `lib/validators/hub-lead.ts`, worded by `lib/helpers/format-hub-lead.ts`, sent by `lib/integrations/hub-lead-email.ts` |
+| `public/hub/` | Pictures on the hub page: a screenshot of the live /zyon page |
 | `app/hub/hub-motion.css` | All movement on the hub page |
 | `app/fonts/` | The site's font files, their licences and who uses them |
 | `lib/copy/brazusa-hub/` | Its words in English and Portuguese, contact details, link and metadata helpers, tests |

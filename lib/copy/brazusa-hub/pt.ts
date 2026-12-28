@@ -10,7 +10,7 @@ export const pt: HubCopy = {
       'Ajuda para donos de negócio e famílias na região de Boston, em português e inglês. Conta o que está acumulando e a gente resolve.',
   },
   greeting: 'Oi! Vi o site de vocês.',
-  header: { otherLanguage: 'English', otherLanguageShort: 'EN', call: 'Ligar' },
+  header: { otherLanguage: 'English', otherLanguageShort: 'EN', contact: 'Contato' },
   hero: {
     scenes: [
       {
@@ -36,7 +36,8 @@ export const pt: HubCopy = {
     ],
     lastLine: 'Deixa com a gente.',
     intro:
-      'Você cuida do negócio, da casa e da família, às vezes em dois países. A gente pega o que está acumulando e resolve, em português ou inglês.',
+      'Você tem trabalho, negócio, família, às vezes em dois países. A gente pega o que está acumulando e resolve, em português ou inglês.',
+    tellUs: 'Conta o que você precisa',
     seeWork: 'Veja o que já fizemos',
     scenesLabel: 'Mostrar tarefas de',
     pileLabel: 'Uma pilha bagunçada de tarefas que se arruma e vai sendo resolvida',
@@ -48,6 +49,7 @@ export const pt: HubCopy = {
     items: [
       {
         text: 'Ainda faço invoice de noite.',
+        topic: 'business',
         inMessage: true,
         steps: [
           'Mostra como você faz hoje, mesmo que seja foto do caderno.',
@@ -57,6 +59,7 @@ export const pt: HubCopy = {
       },
       {
         text: 'Preciso de mais clientes e não tenho site.',
+        topic: 'business',
         inMessage: true,
         steps: [
           'Conta o que você faz e onde trabalha. Um áudio já basta.',
@@ -65,7 +68,18 @@ export const pt: HubCopy = {
         ],
       },
       {
+        text: 'Passo o domingo colocando o trabalho em dia.',
+        topic: 'job',
+        inMessage: true,
+        steps: [
+          'Mostra o que toma o seu tempo: e-mail, relatórios, agenda, retornos.',
+          'A gente assume o que dá para passar, seguindo as regras da sua empresa.',
+          'Toda semana você recebe uma lista curta: feito, esperando, precisa de você.',
+        ],
+      },
+      {
         text: 'Chegou uma carta e não entendi o que estão pedindo.',
+        topic: 'home',
         inMessage: true,
         steps: [
           'Manda uma foto dela.',
@@ -74,7 +88,18 @@ export const pt: HubCopy = {
         ],
       },
       {
+        text: 'Meu filho quer fazer faculdade e não sei por onde começar.',
+        topic: 'college',
+        inMessage: true,
+        steps: [
+          'Manda a lista de faculdades, se já tiver uma.',
+          'A gente junta todos os prazos, formulários e documentos num lugar só.',
+          'Seu filho escreve as redações. A gente cuida para o resto não atrasar.',
+        ],
+      },
+      {
         text: 'Meus pais estão no Brasil e tudo passa por mim.',
+        topic: 'family',
         inMessage: true,
         steps: [
           'A gente faz uma lista só: médicos, contas, celulares, para quem ligar.',
@@ -84,6 +109,7 @@ export const pt: HubCopy = {
       },
       {
         text: 'Pago por coisa que nem uso.',
+        topic: 'home',
         inMessage: true,
         steps: [
           'A gente olha com você as assinaturas e as contas do mês.',
@@ -93,6 +119,7 @@ export const pt: HubCopy = {
       },
       {
         text: 'Nada nesta casa conecta com nada.',
+        topic: 'home',
         inMessage: true,
         steps: [
           'Conta o que você tem. Foto das caixas e dos cabos ajuda.',
@@ -102,6 +129,7 @@ export const pt: HubCopy = {
       },
       {
         text: 'Tenho uma decisão grande para tomar e nenhum tempo para pesquisar.',
+        topic: 'other',
         inMessage: true,
         steps: [
           'Conta o que você está decidindo e o que te preocupa.',
@@ -109,30 +137,42 @@ export const pt: HubCopy = {
           'Você recebe uma página com as opções lado a lado. Quem escolhe é você.',
         ],
       },
-      { text: 'É outra coisa.', inMessage: false, steps: [] },
+      { text: 'É outra coisa.', topic: 'other', inMessage: false, steps: [] },
     ],
   },
   services: {
     title: 'O que a gente assume',
-    business: {
-      title: 'Para o seu negócio',
-      items: [
-        { title: 'A parte do escritório', detail: 'Agenda, invoices e controle dos pagamentos da equipe.' },
-        { title: 'O seu site', detail: 'Feito, atualizado e cadastrado no Google para o cliente te achar.' },
-        { title: 'Mensagens dos clientes', detail: 'Lidas e respondidas, em inglês ou português.' },
-        { title: 'Ferramentas que servem', detail: 'Se você trabalha com WhatsApp e caderno, a gente começa daí.' },
-      ],
-    },
-    personal: {
-      title: 'Para você e sua família',
-      items: [
-        { title: 'Cartas, formulários e contas', detail: 'A gente lê, explica o que estão pedindo e ajuda você a responder.' },
-        { title: 'Consultas médicas', detail: 'Marcadas e anotadas, com alguém que fala as duas línguas.' },
-        { title: 'Celular, TV e câmeras', detail: 'Tudo funcionando, com senhas que você consegue achar depois.' },
-        { title: 'Pais e avós', detail: 'Aqui ou no Brasil. Uma pessoa só para chamar, e você sabe o que foi feito.' },
-        { title: 'As coisas grandes', detail: 'Uma mudança, uma viagem, uma compra grande. A gente pesquisa e mostra as opções.' },
-      ],
-    },
+    groups: [
+      {
+        title: 'Para o seu negócio',
+        items: [
+          { title: 'A parte do escritório', detail: 'Agenda, invoices e controle dos pagamentos da equipe.' },
+          { title: 'O seu site', detail: 'Feito, atualizado e cadastrado no Google para o cliente te achar.' },
+          { title: 'Mensagens dos clientes', detail: 'Lidas e respondidas, em inglês ou português.' },
+          { title: 'Ferramentas que servem', detail: 'Se você trabalha com WhatsApp e caderno, a gente começa daí.' },
+        ],
+      },
+      {
+        title: 'Para você e sua família',
+        items: [
+          { title: 'Cartas, formulários e contas', detail: 'A gente lê, explica o que estão pedindo e ajuda você a responder.' },
+          { title: 'Consultas médicas', detail: 'Marcadas e anotadas, com alguém que fala as duas línguas.' },
+          { title: 'Celular, TV e câmeras', detail: 'Tudo funcionando, com senhas que você consegue achar depois.' },
+          { title: 'Pais e avós', detail: 'Aqui ou no Brasil. Uma pessoa só para chamar, e você sabe o que foi feito.' },
+          { title: 'As coisas grandes', detail: 'Uma mudança, uma viagem, uma compra grande. A gente pesquisa e mostra as opções.' },
+        ],
+      },
+      {
+        title: 'Para o trabalho e os estudos',
+        items: [
+          { title: 'E-mail e agenda', detail: 'Organizados, marcados e acompanhados.' },
+          { title: 'Relatórios e planilhas', detail: 'Arrumados, conferidos e prontos no prazo.' },
+          { title: 'Pesquisa e viagens', detail: 'Opções, preços e um plano que dá para usar.' },
+          { title: 'Entrar na faculdade', detail: 'Faculdades, prazos, documentos e visitas numa lista só.' },
+          { title: 'Já está na faculdade', detail: 'Matérias, formulários, moradia e datas. Os trabalhos quem faz é você.' },
+        ],
+      },
+    ],
   },
   work: {
     title: 'O que já fizemos',
@@ -184,6 +224,7 @@ export const pt: HubCopy = {
           'Cadastrado para o Google encontrar',
         ],
         link: { href: '/zyon', label: 'Ver o site da Zyon (em inglês)' },
+        picture: { src: '/hub/zyon-site.webp', alt: 'O começo do site da Zyon Pro Services' },
       },
     ],
   },
@@ -197,12 +238,19 @@ export const pt: HubCopy = {
     ],
     payment: 'Projeto é metade no começo e metade na entrega. Ajuda contínua é por mês.',
   },
-  people: {
-    title: 'Com quem você fala',
+  person: {
+    title: 'Eu sou o Charles.',
     body: [
-      'Charles, aqui na região de Boston. Vitor e Clara trabalham com ele online.',
-      'Falamos português, inglês e espanhol. Use o que for mais fácil para você.',
+      'Eu leio a sua mensagem, planejo o trabalho, e é para mim que você liga se algo der errado. Vitor e Clara trabalham comigo online.',
+      'Falamos português, inglês e espanhol. Pessoalmente, na região de Boston. Em qualquer outro lugar, inclusive no Brasil, por telefone e WhatsApp.',
     ],
+    ways: [
+      { title: 'Uma coisa só', detail: 'Uma carta, um formulário, uma ligação.' },
+      { title: 'Um projeto', detail: 'Um site, uma mudança, uma bagunça para organizar.' },
+      { title: 'Todo mês', detail: 'Invoices, cartas, agenda, compromissos.' },
+    ],
+    privacy: 'O que você passa para a gente continua sendo seu. Só vê quem está trabalhando nisso.',
+    blanks: { photo: 'Sua foto vai aqui', hours: 'O horário em que você responde vai aqui' },
   },
   doors: {
     title: 'Veio por causa de limpeza?',
@@ -215,10 +263,54 @@ export const pt: HubCopy = {
   contact: {
     title: 'O que vem primeiro?',
     body: 'Manda uma coisa só. A gente responde e segue dali.',
-    text: 'Mandar mensagem',
     whatsapp: 'Chamar no WhatsApp',
     call: 'Ligar',
     email: 'Mandar e-mail',
+  },
+  drawer: {
+    title: 'Do que você precisa?',
+    close: 'Fechar',
+    topicLabel: 'É sobre',
+    topics: [
+      { key: 'business', label: 'Meu negócio' },
+      { key: 'job', label: 'Meu trabalho' },
+      { key: 'home', label: 'Casa' },
+      { key: 'family', label: 'Família' },
+      { key: 'college', label: 'Faculdade' },
+      { key: 'other', label: 'Outra coisa' },
+    ],
+    name: 'Seu nome',
+    contact: 'Telefone ou e-mail',
+    note: 'O que está acontecendo?',
+    channelLabel: 'Onde a gente conversa?',
+    channels: { whatsapp: 'WhatsApp', email: 'E-mail' },
+    send: { whatsapp: 'Enviar e abrir o WhatsApp', email: 'Enviar' },
+    sending: 'Enviando…',
+    fine: {
+      whatsapp: 'A gente recebe seu recado assim que você toca aqui, com dados básicos como sua cidade e aparelho. Depois o WhatsApp abre com tudo já escrito.',
+      email: 'Seu recado vem direto para a gente, com dados básicos como sua cidade e aparelho. A gente responde por e-mail.',
+    },
+    rather: 'Prefere falar?',
+    call: 'Ligue',
+    errors: {
+      name: 'Coloque seu nome, para a gente saber com quem fala.',
+      contact: 'Coloque um telefone ou e-mail, para a gente responder.',
+      email: 'Coloque um e-mail, ou escolha WhatsApp.',
+    },
+    inMessage: { name: 'Nome', topic: 'Sobre', contact: 'Meu contato' },
+    after: {
+      sent: {
+        whatsapp: { title: 'Recebemos seu recado.', body: 'Toque em enviar no WhatsApp para continuar a conversa por lá. Se ele não abriu, use este botão.' },
+        email: { title: 'Recebemos seu recado.', body: 'A gente responde por e-mail.' },
+      },
+      failed: {
+        whatsapp: { title: 'Toque em enviar no WhatsApp.', body: 'Seu recado não chegou por esta página, então é a mensagem do WhatsApp que vale.' },
+        email: { title: 'Não foi enviado.', body: 'Tente de novo, ou mande o mesmo recado pelo WhatsApp.' },
+      },
+      whatsapp: 'Abrir o WhatsApp',
+      retry: 'Tentar de novo',
+      another: 'Mandar outro',
+    },
   },
   footer: 'Brazusa. Região de Boston, e online em qualquer lugar.',
 }

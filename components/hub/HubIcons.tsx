@@ -24,3 +24,11 @@ export function PlusIcon(): JSX.Element {
     </svg>
   )
 }
+
+export function CloseIcon(): JSX.Element {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+      <path d="M5 5l14 14M19 5L5 19" />
+    </svg>
+  )
+}

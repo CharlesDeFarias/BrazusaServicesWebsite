@@ -1,0 +1,46 @@
+/* The contact drawer: from the right on a computer, the whole screen on a phone. */
+
+.bh-drawer { position: fixed; inset: 0 0 0 auto; width: min(540px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--color-bh-paper); color: var(--color-bh-navy); font-size: 1.0625rem; line-height: 1.45; }
+.bh-drawer::backdrop { background: var(--color-bh-navy-60); }
+html:has(.bh-drawer[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.bh-drawer-in { min-height: 100%; padding: clamp(16px, 3vw, 32px) clamp(20px, 4vw, 40px) 32px; }
+.bh-drawer-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.bh-root .bh-drawer h2 { font-size: clamp(1.875rem, 4vw, 2.5rem); animation: none; }
+.bh-root .bh-drawer h2:focus-visible, .bh-root .bh-after:focus-visible { outline: none; }
+.bh-close { display: grid; flex: none; place-items: center; width: 48px; height: 48px; margin-right: -12px; border-radius: 6px; cursor: pointer; }
+.bh-close:hover { background: var(--color-bh-mist); }
+.bh-close svg { width: 24px; height: 24px; }
+
+/* A legend ignores its own top margin, so its fieldset carries it. */
+.bh-drawer fieldset { margin-top: 18px; }
+.bh-drawer legend { margin-top: 0 !important; }
+.bh-drawer :is(legend, label[for]) { display: block; margin: 18px 0 7px; font-weight: 600; }
+.bh-drawer :is(input:not([type='radio']), textarea) { display: block; width: 100%; padding: 11px 14px; border: 1.5px solid var(--color-bh-slate); border-radius: 6px; background: var(--color-bh-paper); font-size: 1.0625rem; line-height: 1.45; }
+.bh-drawer textarea { resize: vertical; }
+.bh-drawer [aria-invalid='true'] { border-color: var(--color-bh-red); }
+.bh-error { margin-top: 6px; color: var(--color-bh-red); font-size: 1rem; font-weight: 600; }
+.bh-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.bh-trap { position: absolute; left: -9999px; }
+
+/* Real radio buttons underneath, so arrow keys and screen readers work */
+.bh-drawer [type='radio'] { position: absolute; opacity: 0; }
+.bh-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.bh-chips span { display: block; padding: 10px 16px; border-radius: 99px; background: var(--color-bh-mist); font-weight: 600; cursor: pointer; transition: background-color .15s, color .15s; }
+.bh-either { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--color-bh-navy); border-radius: 6px; }
+.bh-either span { display: block; padding: 12px; border-radius: 4px; font-weight: 600; text-align: center; cursor: pointer; transition: background-color .15s, color .15s; }
+.bh-drawer label:hover span { background: var(--color-bh-navy-20); }
+.bh-drawer :checked + span, .bh-drawer label:hover :checked + span { background: var(--color-bh-navy); color: var(--color-bh-paper); }
+.bh-drawer [type='radio']:focus-visible + span { outline: 3px solid var(--color-bh-navy); outline-offset: 3px; }
+
+.bh-send { width: 100%; margin-top: 22px; font-size: 1.125rem; cursor: pointer; }
+.bh-send:disabled { opacity: .6; cursor: default; }
+.bh-drawer .bh-btn-yellow:hover { background: var(--color-bh-navy); border-color: var(--color-bh-navy); color: var(--color-bh-yellow); }
+.bh-fine { margin-top: 12px; color: var(--color-bh-slate); font-size: 1rem; }
+.bh-or-call { padding-top: 12px; border-top: 1px solid var(--color-bh-navy-20); }
+.bh-or-call a { display: inline-block; padding-block: 8px; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+.bh-after { display: grid; gap: 16px; margin-top: 40px; }
+.bh-after .bh-btn { width: 100%; cursor: pointer; }
+
+@media (max-width: 420px) {
+  .bh-pair { grid-template-columns: 1fr; }
+}

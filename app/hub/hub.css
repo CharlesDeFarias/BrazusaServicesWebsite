@@ -16,13 +16,7 @@
 .bh-root h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.1; }
 .bh-root :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .bh-root :is(.bh-btn, .bh-call):focus-visible { outline-color: var(--color-bh-navy); }
-/* Phones get text-message links, computers get email links (HubMessageLink.tsx) */
-.bh-root .bh-on-computer { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .bh-root .bh-on-phone { display: none; }
-  .bh-root .bh-on-computer { display: flex; }
-  .bh-root .bh-btn.bh-on-computer { display: inline-flex; }
-}
+
 .bh-section { background: var(--color-bh-paper); padding: clamp(64px, 9vw, 128px) var(--bh-pad); }
 .bh-section > * { max-width: 1240px; margin-inline: auto; }
 
@@ -33,12 +27,15 @@
 .bh-btn-yellow:hover { background: var(--color-bh-paper); border-color: var(--color-bh-paper); }
 .bh-btn-line:hover { background: var(--color-bh-navy); color: var(--color-bh-yellow); }
 
-/* Header: stays put, so the phone number is always one tap away */
-.bh-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 8px; padding: 8px var(--bh-pad); background: var(--color-bh-yellow); border-bottom: 2px solid var(--color-bh-navy); }
+/* Header: stays put, so contact is always one tap away. Part of the yellow top at first, white once someone scrolls. */
+.bh-top { position: absolute; top: 0; width: 1px; height: 12px; }
+.bh-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 8px; padding: 8px var(--bh-pad); background: var(--color-bh-yellow); border-bottom: 1px solid transparent; transition: background-color .25s, border-color .25s; }
+.bh-header[data-scrolled] { background: var(--color-bh-paper); border-color: var(--color-bh-navy-20); }
 .bh-mark { margin-right: auto; font-family: var(--bh-display); font-size: 1.75rem; font-weight: 900; letter-spacing: -0.03em; }
 .bh-header a { display: inline-flex; align-items: center; min-height: 48px; }
 .bh-lang { padding: 0 14px; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
-.bh-call { padding: 0 18px; border-radius: 6px; background: var(--color-bh-navy); color: var(--color-bh-paper); font-weight: 600; white-space: nowrap; }
+.bh-call { padding: 0 18px; border-radius: 6px; background: var(--color-bh-navy); color: var(--color-bh-paper); font-weight: 600; white-space: nowrap; transition: background-color .15s; }
+.bh-call:hover { background: var(--color-bh-navy-raised); }
 .bh-short { display: none; }
 
 /* Hero */
@@ -82,45 +79,56 @@
 .bh-answer ol li::before { content: counter(step); display: block; margin-bottom: 6px; color: var(--color-bh-yellow); font-family: var(--bh-display); font-size: 1.5rem; font-weight: 800; }
 
 /* What we take over */
-.bh-two { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(36px, 5vw, 72px); }
-.bh-two > div:first-child { padding-right: clamp(24px, 4vw, 64px); }
-.bh-two > div + div { padding-left: clamp(24px, 4vw, 64px); border-left: 2px solid var(--color-bh-navy); }
-.bh-two h3 { padding-bottom: 20px; }
-.bh-two dt { padding-top: 20px; border-top: 1px solid var(--color-bh-navy-20); font-weight: 700; font-size: 1.1875rem; }
-.bh-two dd { padding: 4px 0 20px; color: var(--color-bh-slate); }
+.bh-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px clamp(28px, 4vw, 64px); margin-top: clamp(36px, 5vw, 72px); }
+.bh-groups h3 { padding-bottom: 20px; }
+.bh-groups dt { padding-top: 20px; border-top: 1px solid var(--color-bh-navy-20); font-weight: 700; font-size: 1.1875rem; }
+.bh-groups dd { padding: 4px 0 20px; color: var(--color-bh-slate); }
 
-/* Work: names on the left, the open case on the right; on a phone each case opens under its name */
-.bh-work { background: var(--color-bh-green); color: var(--color-bh-paper); scroll-margin-top: 66px; overflow: clip; }
-.bh-cases { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(var(--cases), auto) 1fr; column-gap: clamp(32px, 6vw, 96px); margin-top: clamp(36px, 5vw, 64px); }
+/* Work: like folders. The open name is a tab joined to its white sheet; on a phone each case is its own sheet. Text only ever sits on white or light gray. */
+.bh-mist, .bh-work { background: var(--color-bh-mist); }
+.bh-work { scroll-margin-top: 62px; overflow: clip; }
+.bh-cases { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: 28px repeat(var(--cases), auto) 1fr; margin-top: clamp(36px, 5vw, 64px); }
 .bh-case { display: contents; }
-.bh-case h3 { grid-column: 1; grid-row: var(--row); border-top: 1px solid var(--color-bh-paper-30); font-size: clamp(1.5rem, 2.6vw, 2.25rem); }
-.bh-case h3 button { width: 100%; min-height: 76px; padding: 16px 20px; text-align: left; cursor: pointer; transition: background-color .2s, color .2s; }
-.bh-case h3 button:hover { background: var(--color-bh-paper-30); }
-.bh-case h3 button[aria-expanded='true'] { background: var(--color-bh-yellow); color: var(--color-bh-navy); }
-.bh-case-open { grid-column: 2; grid-row: 1 / span calc(var(--cases) + 1); visibility: hidden; }
+.bh-case h3 { grid-column: 1; grid-row: calc(var(--row) + 1); font-size: clamp(1.375rem, 2vw, 1.75rem); }
+.bh-case h3 button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 76px; padding: 16px 28px 16px 20px; border-left: 8px solid transparent; border-radius: 8px 0 0 8px; color: var(--color-bh-slate); text-align: left; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.bh-case h3 button:hover { color: var(--color-bh-navy); border-color: var(--color-bh-navy-20); }
+.bh-case h3 button[aria-expanded='true'] { background: var(--color-bh-paper); color: var(--color-bh-navy); border-color: var(--color-bh-yellow); }
+.bh-case h3 svg { display: none; flex: none; width: 24px; height: 24px; }
+.bh-case-open { grid-column: 2; grid-row: 1 / -1; align-self: start; visibility: hidden; padding: clamp(28px, 3.4vw, 48px); border-radius: 10px; background: var(--color-bh-paper); }
 .bh-case-open[data-open] { visibility: visible; }
-.bh-case-open > p { font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.4; }
-.bh-pile-done { max-width: 620px; margin-top: 26px; }
-.bh-pile-done .bh-sheet { min-height: 62px; padding: 12px 18px; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
+.bh-case-open > p { padding-bottom: 20px; font-family: var(--bh-display); font-size: clamp(1.375rem, 2vw, 1.75rem); font-weight: 700; line-height: 1.25; }
+.bh-done li { display: flex; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid var(--color-bh-navy-20); line-height: 1.35; }
+.bh-done svg { flex: none; width: 26px; height: 26px; padding: 2px; border-radius: 50%; background: var(--color-bh-green); stroke: var(--color-bh-paper); }
+.bh-picture { display: block; width: 100%; height: auto; margin-top: 20px; border: 1px solid var(--color-bh-navy-20); border-radius: 6px; }
 .bh-link { display: inline-flex; align-items: center; min-height: 48px; margin-top: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; }
 .bh-link:hover { text-decoration-thickness: 4px; }
 
+/* Who does the work. Dashed boxes are blanks still to fill, on the draft page only. */
+.bh-person { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; gap: clamp(32px, 5vw, 80px); }
+.bh-person-says { max-width: 36em; margin-top: 20px; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); }
+.bh-blank { display: grid; place-items: center; padding: 14px 20px; border: 2px dashed var(--color-bh-slate); border-radius: 8px; color: var(--color-bh-slate); text-align: center; }
+.bh-photo { aspect-ratio: 4 / 5; }
+.bh-hours { display: inline-grid; margin-top: 20px; }
+.bh-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px clamp(20px, 3vw, 40px); margin-top: 40px; }
+.bh-ways li { padding-top: 14px; border-top: 4px solid var(--color-bh-yellow); }
+.bh-ways h3 { margin-bottom: 6px; font-size: 1.375rem; }
+.bh-privacy { margin-top: 32px; font-weight: 600; }
+
 /* How it works */
+.bh-how { border-top: 1px solid var(--color-bh-navy-20); }
 .bh-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px clamp(20px, 3vw, 44px); margin-top: clamp(36px, 5vw, 64px); counter-reset: step; }
 .bh-steps li { counter-increment: step; padding-top: 18px; border-top: 6px solid var(--color-bh-yellow); }
 .bh-steps li::before { content: counter(step); display: block; margin-bottom: 14px; font-family: var(--bh-display); font-size: 1.5rem; font-weight: 800; }
 .bh-steps p { margin-top: 10px; color: var(--color-bh-slate); }
 .bh-payment { margin-top: 44px; font-weight: 600; font-size: 1.25rem; }
 
-/* People and the way to the cleaning pages */
-.bh-people { background: var(--color-bh-mist); }
+/* The way to the cleaning pages */
 .bh-split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(32px, 6vw, 96px); }
 .bh-split h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
 .bh-split p { margin-top: 18px; max-width: 34em; }
 .bh-door { display: block; margin-top: 14px; padding: 20px 22px; border: 2px solid var(--color-bh-navy); border-radius: 6px; background: var(--color-bh-paper); transition: background-color .15s; }
 .bh-door:hover { background: var(--color-bh-yellow); }
 .bh-door b { display: block; font-family: var(--bh-display); font-size: 1.4375rem; line-height: 1.2; }
-.bh-doors { margin-top: 26px; }
 
 /* Contact */
 .bh-contact { background: var(--color-bh-yellow); }
@@ -135,13 +143,20 @@
   .bh-scenes { justify-self: start; }
   .bh-steps { grid-template-columns: 1fr 1fr; }
 }
+@media (max-width: 1000px) {
+  .bh-groups { grid-template-columns: 1fr; }
+  .bh-groups dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+}
 @media (max-width: 760px) {
-  .bh-two, .bh-split, .bh-answer ol { grid-template-columns: 1fr; }
-  .bh-cases, .bh-case { display: block; }
-  .bh-case-open { display: none; padding: 22px 0 36px; }
+  .bh-split, .bh-answer ol, .bh-person, .bh-ways, .bh-groups dl { grid-template-columns: 1fr; }
+  .bh-cases { display: block; }
+  .bh-case { display: block; margin-top: 12px; border-radius: 10px; background: var(--color-bh-paper); }
+  .bh-case h3 button { padding: 18px 20px 18px 16px; border-radius: 10px; color: var(--color-bh-navy); }
+  .bh-case h3 button[aria-expanded='false'] svg { display: block; }
+  .bh-case-open { display: none; padding: 0 24px 26px; }
   .bh-case-open[data-open] { display: block; }
-  .bh-two > div:first-child { padding-right: 0; }
-  .bh-two > div + div { margin-top: 40px; padding: 32px 0 0; border-left: 0; border-top: 2px solid var(--color-bh-navy); }
+  .bh-case-open > p { padding-bottom: 16px; color: var(--color-bh-slate); font: 400 1.125rem/1.45 var(--bh-body); }
+  .bh-photo { aspect-ratio: 4 / 3; }
   .bh-actions .bh-btn, .bh-answer .bh-btn { width: 100%; }
 }
 @media (max-width: 480px) {

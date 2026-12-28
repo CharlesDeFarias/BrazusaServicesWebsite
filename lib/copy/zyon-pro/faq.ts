@@ -19,7 +19,7 @@ export const zyonFaqs: ZyonFaq[] = [
   },
   {
     question: 'Do you bring your own supplies?',
-    answer: 'We can. Many places already have supplies on site and we use those. We settle it at the estimate.',
+    answer: 'We can. Many places already have supplies on site, and we use those. We settle it at the estimate.',
   },
   {
     question: 'Can you clean at night?',
@@ -28,6 +28,14 @@ export const zyonFaqs: ZyonFaq[] = [
   {
     question: 'Do you take one-time jobs?',
     answer: 'Yes: move-outs, post-construction, events and one-off deep cleans, as well as recurring contracts.',
+  },
+  {
+    question: 'Who do I call if something gets missed?',
+    answer: 'The number on this page. It reaches the owner, who priced your job.',
+  },
+  {
+    question: 'Can you take on a big contract?',
+    answer: 'Yes. Bigger jobs get a better rate, and through Brazusa Services we can add crews when a contract needs more hands.',
   },
   {
     question: 'Is there a minimum job size?',

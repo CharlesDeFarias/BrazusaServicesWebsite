@@ -38,21 +38,21 @@ export const headerCopy = {
 
 export const heroCopy = {
   eyebrow: 'Commercial cleaning \u00B7 Greater Boston',
-  headline: 'Your building, clean before anyone walks in.',
+  headline: 'Cleaned after hours. Ready by morning.',
   subline:
-    'Zyon Pro Services cleans offices, facilities and event spaces across Greater Boston. Daily, weekly or one time, with night shifts available. The on-site estimate is free.',
+    'Zyon Pro Services cleans offices, buildings and event spaces across Greater Boston, on a set schedule or one time. Insured, with a free on-site estimate and one number to call.',
   primaryCta: 'Get a free estimate',
   callCtaPrefix: 'Call',
   textPrompt: 'Rather text?',
   textCta: 'Send a text',
   glanceTitle: 'At a glance',
   glance: [
-    { label: 'We clean', value: 'Offices, facilities, events, move-outs' },
-    { label: 'Schedule', value: 'Daily, weekly, one-time, nights' },
+    { label: 'We clean', value: 'Offices, buildings, events, move-outs' },
+    { label: 'Hours', value: 'Days, nights or after hours' },
+    { label: 'Schedule', value: 'Daily, weekly or one time' },
     { label: 'Estimate', value: 'Free, on site' },
     { label: 'Insurance', value: 'Liability and workers\u2019 comp' },
     { label: 'Languages', value: 'English, Portugu\u00EAs, Espa\u00F1ol' },
-    { label: 'Area', value: 'Greater Boston' },
   ],
 } as const
 
@@ -68,32 +68,32 @@ export type ZyonService = {
 export const servicesCopy = {
   eyebrow: 'Services',
   headline: 'What we clean.',
-  intro: 'The exact list gets set at your free estimate. This is where most jobs start.',
+  intro: 'We agree on the exact list when we visit. This is the usual starting point.',
   coversLabel: 'What we cover',
   main: [
     {
       icon: 'office',
       name: 'Offices',
-      description: 'Workspaces, kitchens, restrooms and common areas.',
-      covers: ['Desks and surfaces wiped', 'Floors vacuumed and mopped', 'Kitchens and break rooms', 'Restrooms cleaned', 'Trash and recycling out'],
+      description: 'Done after your team goes home: desks, kitchens and restrooms ready for the morning.',
+      covers: ['Desks, counters and door handles wiped', 'Floors vacuumed and mopped', 'Kitchen and break room counters and sinks', 'Restrooms cleaned', 'Trash and recycling taken out'],
     },
     {
       icon: 'building',
       name: 'Facilities and buildings',
-      description: 'Shared spaces in larger buildings, kept up on a schedule.',
+      description: 'For property and facility managers: lobbies, halls and shared restrooms on a set schedule.',
       covers: ['Lobbies and entrances', 'Hallways and stairwells', 'Shared restrooms', 'Floors throughout'],
     },
     {
       icon: 'event',
       name: 'Events',
-      description: 'Ready before doors open, kept up while it runs, cleaned up when it ends.',
+      description: 'Before the doors open, during, and after the last guest leaves. Tell us which you need.',
       covers: ['Clean before guests arrive', 'Restrooms and trash kept up during', 'Full clean-up after'],
     },
     {
       icon: 'moveout',
       name: 'Move-out and post-construction',
-      description: 'One-time cleans when a tenant leaves or a build-out wraps up.',
-      covers: ['Dust and debris cleared', 'Floors and fixtures cleaned', 'Space left ready to use'],
+      description: 'For landlords, tenants and contractors: a one-time clean so the space is ready to show, hand over or move into.',
+      covers: ['Construction dust and debris cleared', 'Floors and fixtures cleaned', 'Kitchens and restrooms cleaned', 'Space left ready to use'],
     },
   ] satisfies ZyonService[],
   secondary: {
@@ -113,13 +113,13 @@ export const schedulesCopy = {
   options: [
     { name: 'Daily', body: 'For offices and buildings with steady traffic.', week: [true, true, true, true, true, false, false] },
     { name: 'A few times a week', body: 'For spaces that don\u2019t need a full clean every day.', week: [true, false, true, false, true, false, false] },
-    { name: 'Weekly', body: 'A steady reset for quieter spaces.', week: [false, false, false, false, true, false, false] },
+    { name: 'Weekly', body: 'One scheduled clean each week, for quieter spaces.', week: [false, false, false, false, true, false, false] },
     { name: 'One time', body: 'Move-outs, post-construction, events or a deep clean.', week: [false, false, false, false, false, false, false] },
   ] satisfies ZyonScheduleOption[],
   oneTimeMark: 'Once',
   detailsTitle: 'The details',
   details: [
-    { label: 'Hours', body: 'Days, nights or after hours. We work when your space is empty.' },
+    { label: 'Hours', body: 'Days, nights or after hours, set around when your space is in use.' },
     { label: 'Supplies', body: 'We use the supplies you already have, or bring our own. We settle it at the estimate.' },
     { label: 'Pricing', body: 'A clear price after the free on-site estimate. Bigger jobs get a better rate.' },
     { label: 'Paperwork', body: 'A certificate of insurance (liability and workers\u2019 comp) and a W-9 before the first shift.' },
@@ -130,10 +130,10 @@ export const howItWorksCopy = {
   eyebrow: 'How it works',
   headline: 'From first call to first clean.',
   steps: [
-    { title: 'Reach out', body: 'Call, text or send the form. Tell us what the space is and when you need it cleaned.' },
-    { title: 'Free on-site estimate', body: 'We visit, walk the space with you and agree on what gets cleaned.' },
+    { title: 'Reach out', body: 'Call, text or send the form. Tell us what the space is, roughly how big, and when it needs cleaning.' },
+    { title: 'Free on-site estimate', body: 'We come by, walk the space with you and agree on exactly what gets cleaned.' },
     { title: 'Price and paperwork', body: 'You get a clear price, then a certificate of insurance and a W-9 before day one.' },
-    { title: 'Cleaning starts', body: 'On the schedule you picked, with the same contact from the first call on.' },
+    { title: 'Cleaning starts', body: 'On the schedule you picked. If anything needs fixing, you call the same number you called first.' },
   ],
 } as const
 

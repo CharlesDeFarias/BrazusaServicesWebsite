@@ -98,3 +98,7 @@ Built as 1f049cf, rebased onto main adae15c as c961624 and f86eeb4, pushed on Ch
   integration-safety review, owned by ENGI.
 - Photos: crew and job photos go in `public/zyon/` and `lib/copy/zyon-pro/photos.ts` (Charles is getting them, 12/27).
 - Jean to confirm the "What we cover" lists.
+- Copy pass 2 (2026-12-28, on his "much better copy" goal): drafted on the branch, NOT live. New hero headline
+  "Cleaned after hours. Ready by morning.", buyer-specific service lines, sharper schedule and step lines, two FAQs
+  (who to call if something is missed; big contracts). Only `lib/copy/zyon-pro/content.ts` and `faq.ts` change. Waits
+  on his read and his yes to push.

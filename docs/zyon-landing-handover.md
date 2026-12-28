@@ -1,17 +1,19 @@
 # /zyon landing page: handover
 
 Built 2026-12-23 by Claude (an AI), a temporary sub-seat of the LEADS seat, on branch `c/zyon-landing-58ef23`.
-Status: LIVE at https://www.brazusa.com/zyon since 2026-12-24 (main at fd69fc4), on Charles's yes to merge, index and
-point both Zyon domains at it. Indexed, canonical URL set, in the sitemap.
+Status: LIVE at https://www.brazusa.com/zyon since 2026-12-24 (first version, main fd69fc4), on Charles's yes to merge,
+index and point both Zyon domains at it. Indexed, canonical URL set, in the sitemap. The company-first redesign replaced
+it on 2026-12-28 (main f86eeb4), on his "Push it live".
 
 ## What it is
 
 A lead page for Zyon Pro Services, Inc. (owner Jean Farias, commercial cleaning) at `brazusa.com/zyon`.
-The page is centered on Jean: he answers the phone, prices the job, works alongside his crew and stays the contact.
-Brazusa Services sits behind him as the way a job can scale (more crews, other trades).
+Since 12/28 the page is company first: Jean is named once, in About, as the owner who quotes every job and stays the
+contact. Brazusa Services sits behind Zyon as the way a job can scale (more crews, other trades).
 
-Sections, top to bottom: hero with Jean's direct line, Meet Jean, services, how it works, Brazusa backing plus
-service area, quote form, footer. On phones a Call Jean / Get a quote bar shows between the hero and the form.
+Sections, top to bottom: sticky header with section links, phone and Free estimate; hero with an "At a glance" card;
+services with "What we cover" lists; schedules and details; how it works; about; service area; FAQ; quote form;
+footer. On phones a Call / Free estimate bar shows between the hero and the form.
 
 ## Decisions (Charles, 12/23, in the zyon-site session)
 
@@ -23,7 +25,7 @@ service area, quote form, footer. On phones a Call Jean / Get a quote bar shows 
 - Short-term rental turnovers are on the page, as one line, not a main service.
 - Crew size: "6 to 9".
 - Area: Greater Boston, naming Boston, Norwood and North Reading. Never Jean's street address (it is his home).
-- English only.
+- English only (changed 12/27: crew languages English, Portuguese and Spanish are listed; the page is in English).
 - 12/23: hidden from search during the build. 12/24 (go-live yes): indexed, canonical `https://www.brazusa.com/zyon`, in the sitemap.
 - 12/24: contactzyon.com and zyonservices.com (bare and www) send visitors to the page: a host-based 307 in
   `next.config.ts` (temporary, since a Zyon domain may host the page itself later).
@@ -57,10 +59,10 @@ Live check 12/24: page 200 with canonical, sitemap lists /zyon, link-preview car
   record left as it was.
 - Checked 12/25: https and http on all four hostnames end at https://www.brazusa.com/zyon with 200.
 
-## Redesign (built 2026-12-27, branch only, NOT live)
+## Redesign (built 2026-12-27, LIVE 2026-12-28)
 
-Commit 1f049cf on `c/zyon-landing-58ef23`, one commit ahead of main 9a32d23. Waits on Charles's yes to push. Until then
-the sections above describe the live page.
+Built as 1f049cf, rebased onto main adae15c as c961624 and f86eeb4, pushed on Charles's "Push it live" 12/28. The
+12/23 decisions above still hold except where this section changes them (company first, three languages).
 
 - Why (his words 12/27): the page looked bland, was hard to navigate, gave a buyer little useful information and talked
   about Jean too much. No Google Business Profile for now.
@@ -81,8 +83,8 @@ the sections above describe the live page.
   standard scope Claude wrote, not his words. Cut anything he does not do.
 - Verified on the branch: 112/112 tests, tsc and eslint clean, design review fixes in, desktop and 375px previews with
   no overflow; production build checked 2026-12-28 (see the session log).
-- On his yes: `git fetch`, confirm main is still 9a32d23 (else rebase and rerun tests), `git push origin HEAD:main`,
-  check https://www.brazusa.com/zyon, then rewrite "What it is" above for the new page.
+- Before the push, after the rebase: 123/123 tests, tsc clean, production build passes. Live check 12/28: page 200,
+  canonical intact, link-preview card 200 image/png, contactzyon.com lands on the page, new header and hero render.
 
 ## Open
 
@@ -94,5 +96,5 @@ the sections above describe the live page.
   (no Zyon listing exists anywhere today).
 - If Zyon leads should stop sharing Brazusa Cleaning's tables, that is a new client config and an
   integration-safety review, owned by ENGI.
-- A photo of Jean would strengthen the Meet Jean section; the monogram block is sized to take one.
-  After the redesign: crew and job photos go in `lib/copy/zyon-pro/photos.ts` instead (Charles is getting them, 12/27).
+- Photos: crew and job photos go in `public/zyon/` and `lib/copy/zyon-pro/photos.ts` (Charles is getting them, 12/27).
+- Jean to confirm the "What we cover" lists.

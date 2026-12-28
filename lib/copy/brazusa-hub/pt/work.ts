@@ -8,7 +8,7 @@ export const work: HubCopy['work'] = {
       name: 'Brazusa Cleaning',
       summary: 'Cuidamos da parte do escritório de uma empresa de limpeza, num aplicativo que fizemos para ela.',
       done: [
-        'Os invoices saíram do QuickBooks e vieram para as nossas ferramentas',
+        'QuickBooks substituído: a gente cuida das contas do dia a dia, o contador faz o resto',
         'A maior parte das mensagens do dia a dia com os clientes',
         'O aplicativo que um cliente grande exige, para as equipes não precisarem lidar com ele',
         'As listas de limpeza do dia seguinte',
@@ -45,6 +45,17 @@ export const work: HubCopy['work'] = {
       ],
     },
     {
+      name: 'As fotos de uma família',
+      summary: 'Décadas de fotos em papel e anos de fotos de celular, espalhadas por todo lado.',
+      done: [
+        'Milhares de fotos antigas escaneadas',
+        'Mais de 30 mil fotos e vídeos reunidos num arquivo só',
+        'Mais de 12 mil repetidas retiradas',
+        'Tudo separado por data, lugar e acontecimento',
+        'Um aplicativo nosso para escolher as melhores',
+      ],
+    },
+    {
       name: 'Dois alunos de faculdade',
       summary: 'As provas finais estavam chegando: contabilidade, computação e ciências.',
       done: [
@@ -64,6 +75,16 @@ export const work: HubCopy['work'] = {
         'Um relatório por dia, enviado na hora',
         'Centenas de renovações de aluguel acompanhadas',
         'Um guia escrito para quem viesse depois',
+      ],
+    },
+    {
+      name: 'A portaria de um prédio',
+      summary: 'O Charles trabalhava lá e arrumou o que vivia dando errado.',
+      done: [
+        'Chaves conferidas de novo com os registros',
+        'Cadastros antigos de moradores corrigidos',
+        'Montes de anotações velhas reduzidos ao que alguém leria',
+        'Registros do dia refeitos para qualquer um conseguir preencher',
       ],
     },
     {
@@ -88,4 +109,12 @@ export const work: HubCopy['work'] = {
       ],
     },
   ],
+  now: {
+    title: 'Na nossa mesa agora',
+    items: [
+      'O site de um estúdio, desenhado e esperando as notas da dona',
+      'O site de um consultório pequeno, em duas línguas',
+      'O resto das fotos daquela família: datas corrigidas, melhores escolhidas',
+    ],
+  },
 }

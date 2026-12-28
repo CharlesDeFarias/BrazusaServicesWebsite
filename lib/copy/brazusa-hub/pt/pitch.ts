@@ -8,42 +8,26 @@ export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
     reasons: [
       { title: 'Um de nós vai até você', detail: 'O Charles não trabalha das nove às cinco. Ele pode sentar na sua cozinha numa terça, ou passar o dia inteiro num problema só.' },
       { title: 'Um de nós mantém tudo andando', detail: 'O Vitor trabalha online do Brasil e cuida do dia a dia. Se o serviço pede mais gente, a gente traz a pessoa certa.' },
+      { title: 'A gente começa de onde você está', detail: 'Um caderno, o WhatsApp, uma gaveta cheia de cartas. Você não precisa mudar o seu jeito para a gente começar. Primeiro do seu jeito, depois melhorando um passo de cada vez.' },
       { title: 'A IA faz a parte demorada', detail: 'Ler, separar, comparar, rascunhar. Depois uma pessoa confere, antes de chegar em você.' },
     ],
     close: 'É assim que duas pessoas dão conta de tanta coisa, por menos do que contratar alguém em tempo integral.',
   },
   us: {
-    title: 'Com quem você fala',
-    people: [
-      {
-        name: 'Charles',
-        role: 'Região de Boston, pessoalmente e online',
-        body: [
-          'Eu leio a sua mensagem, planejo o trabalho, e é para mim que você liga se algo der errado.',
-          'Já fiz software na Wayfair e depois cuidei das operações de uma empresa de limpeza. Então eu já criei as ferramentas, e também já fui a pessoa que sofre para usar.',
-        ],
-        languages: 'Inglês, português, espanhol',
-        photo: 'A foto do Charles vai aqui',
-      },
-      {
-        name: 'Vitor',
-        role: 'Brasil, online',
-        body: [
-          'Meu parceiro nisso. Trabalhamos juntos desde janeiro de 2023, e quase tudo que você vê aqui a gente fez entre nós dois.',
-          'Ele vem da programação e dos dados. Fez o banco de dados que uma empresa inteira usa, e mantém a agenda, os invoices e as mensagens dos clientes dela em dia.',
-        ],
-        languages: 'Português, inglês',
-        photo: 'A foto do Vitor vai aqui',
-      },
+    title: 'Charles e Vitor',
+    body: [
+      'Somos parceiros e trabalhamos juntos desde janeiro de 2023. O Charles está na região de Boston e pode ir até você. O Vitor está no Brasil e mantém tudo andando online.',
+      'A gente já criava coisas antes da IA. O Charles fez software na Wayfair e depois cuidou das operações de uma empresa de limpeza. O Vitor vem da programação e dos dados, e fez o banco de dados que essa empresa usa.',
     ],
-    more: 'A Clara também trabalha online com a gente.',
-    language: 'Fala outro idioma? Também dá. A gente usa IA para traduzir, e quando o trabalho é constante podemos trazer alguém que fale a sua língua.',
+    languages: 'Entre nós dois, falamos português, inglês e espanhol. Fala outro idioma? A gente usa IA para traduzir, e quando o trabalho é constante podemos trazer alguém que fale a sua língua.',
+    hours: 'A gente responde 24 horas por dia, todos os dias do ano.',
     privacy: 'O que você passa para a gente continua sendo seu. Só vê quem está trabalhando nisso.',
-    hours: 'O horário em que a gente responde vai aqui',
+    photo: 'Uma foto de nós dois vai aqui',
   },
   ai: {
-    title: 'Você não precisa entender de IA. A gente já entende.',
-    body: 'Pense na gente como quem fica no meio. Você diz o que precisa do seu jeito, a gente lida com a IA, e você recebe algo que dá para usar.',
+    title: 'Quem trabalha são pessoas. A IA é uma das ferramentas.',
+    body: 'Uma pessoa lê a sua mensagem, pensa no problema e confere tudo antes de chegar em você. A IA fica na caixa de ferramentas, ao lado do telefone e da planilha.',
+    turn: 'Todo mundo diz que ela vai mudar o mundo, e você ainda pergunta para ela o que perguntaria ao Google. A gente fica no meio: você diz o que precisa do seu jeito, e a gente tira o melhor dela para você.',
     items: [
       { title: 'A gente usa por você', detail: 'Manda um áudio. A gente escolhe a ferramenta, faz o trabalho e confere o que volta.' },
       { title: 'A gente configura com você', detail: 'No seu celular ou computador, com o seu tipo de trabalho. Você sai sabendo o que perguntar.' },
@@ -83,6 +67,7 @@ export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
     quote: 'Peça para o treinador dar apoio, não para levantar o peso por você.',
     quoteBy: 'Charles, para um aluno neste semestre',
     items: [
+      { title: 'A gente começa de onde o aluno está', detail: 'Talvez a IA esteja fazendo quase todo o dever hoje. Sem sermão. A gente parte daí e devolve um pouco mais para ele a cada semana, até ele conseguir sozinho e saber que consegue.' },
       { title: 'Treino a partir dos próprios erros', detail: 'Manda as provas antigas. A gente cria questões novas em cima do que deu errado.' },
       { title: 'O simulado, primeiro no papel', detail: 'Números novos, e nada de olhar a resposta antes de tentar.' },
       { title: 'IA que explica', detail: 'Ele pergunta sobre a questão que errou. Não pede a resposta da que é para entregar.' },

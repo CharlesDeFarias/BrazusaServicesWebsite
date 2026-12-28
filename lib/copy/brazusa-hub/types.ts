@@ -18,8 +18,6 @@ export type HubItem = { title: string; detail: string }
 
 export type HubCase = { name: string; summary: string; done: string[]; link?: { href: string; label: string }; picture?: { src: string; alt: string } }
 
-export type HubPersonCopy = { name: string; role: string; body: string[]; languages: string; photo: string }
-
 /** `reply` is what we would do first, shown once someone picks anything in the group. */
 export type HubIdeaGroup = { name: string; topic: HubTopic; items: string[]; reply: string }
 
@@ -27,18 +25,19 @@ export type HubIdeaGroup = { name: string; topic: HubTopic; items: string[]; rep
 export type HubPitch = { title: string; body: string; items: HubItem[]; send: string; ask: string }
 
 export type HubCopy = {
-  lang: 'en' | 'pt-BR'
+  lang: 'en' | 'pt-BR' | 'es'
   meta: { title: string; description: string }
   greeting: string
-  header: { otherLanguage: string; otherLanguageShort: string; contact: string }
+  header: { language: string; contact: string }
   hero: { scenes: HubScene[]; lastLine: string; intro: string; tellUs: string; seeWork: string; scenesLabel: string; pileLabel: string }
   asks: { title: string; intro: string; send: string; items: HubAsk[] }
   why: { title: string; body: string; reasons: HubItem[]; close: string }
-  /** Charles and Vitor get the same space. `photo` and `hours` show only while the page is a draft. */
-  us: { title: string; people: HubPersonCopy[]; more: string; language: string; privacy: string; hours: string }
-  work: { title: string; cases: HubCase[] }
+  /** One section about both. `photo` names the blank, which shows only while the page is a draft. */
+  us: { title: string; body: string[]; languages: string; hours: string; privacy: string; photo: string }
+  /** `now` is unfinished work, kept apart from what is done. */
+  work: { title: string; cases: HubCase[]; now: { title: string; items: string[] } }
   ideas: { title: string; intro: string; groups: HubIdeaGroup[]; replyTitle: string; send: string; clear: string; note: string }
-  ai: HubPitch & { builtTitle: string; built: string[] }
+  ai: HubPitch & { turn: string; builtTitle: string; built: string[] }
   job: HubPitch & { ruleTitle: string; rule: string; inside: string }
   school: HubPitch & { quote: string; quoteBy: string; rule: string }
   how: { title: string; steps: HubItem[]; ways: HubItem[]; payment: string }

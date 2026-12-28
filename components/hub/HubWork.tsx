@@ -45,6 +45,10 @@ export default function HubWork({ work }: Pick<HubCopy, 'work'>): JSX.Element {
           </div>
         ))}
       </div>
+      <div className="bh-now">
+        <h3>{work.now.title}</h3>
+        <ul>{work.now.items.map((line) => <li key={line}>{line}</li>)}</ul>
+      </div>
     </section>
   )
 }

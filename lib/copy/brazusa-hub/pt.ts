@@ -16,7 +16,7 @@ export const pt: HubCopy = {
       'Ajuda para donos de negócio, quem trabalha em escritório, estudantes e famílias, na região de Boston e online. Em português, inglês e espanhol.',
   },
   greeting: 'Oi! Vi o site de vocês.',
-  header: { otherLanguage: 'English', otherLanguageShort: 'EN', contact: 'Contato' },
+  header: { language: 'Idioma', contact: 'Contato' },
   hero,
   asks,
   work,
@@ -48,7 +48,7 @@ export const pt: HubCopy = {
   },
   contact: {
     title: 'O que vem primeiro?',
-    body: 'Manda uma coisa só. A gente responde e segue dali.',
+    body: 'Manda uma coisa só, a qualquer hora. A gente responde e segue dali.',
     whatsapp: 'Chamar no WhatsApp',
     call: 'Ligar',
   },

@@ -16,7 +16,7 @@
 | `next.config.ts` | Next.js config — host-based domain-relay redirects (Zyon domains to /zyon) and the rewrites that serve the static draft in public/phoenix |
 | `next.config.test.ts` | Tests the Zyon domain redirect: hosts matched, others not, temporary; and the /phoenix rewrites |
 | `public/phoenix/` | Built files of the Phoenix Nest Studio draft, a separate Astro project. Never edit here: change the source and publish again |
-| `app/hub/` | Candidate home page: `/hub` and `/hub/pt`, its layout, styles, link-preview images and unlisted test |
+| `app/hub/` | Candidate home page: `/hub`, `/hub/pt` and `/hub/es`, its layout, styles, link-preview images and unlisted test |
 | `components/hub/` | Sections of the candidate home page and the contact drawer |
 | `components/hub/helpers/` | `use-scenes.ts` turns the scenes at the top of the hub page; `use-one-open.ts` opens one item at a time without the page jumping; `lead-message.ts` the drawer's rules and WhatsApp text; `send-lead.ts` how someone arrived, and the send |
 | `app/api/hub-lead/` | Receives a lead from the hub page's drawer and emails it. Checked by `lib/validators/hub-lead.ts`, worded by `lib/helpers/format-hub-lead.ts`, sent by `lib/integrations/hub-lead-email.ts` |
@@ -24,7 +24,7 @@
 | `app/hub/hub-sections.css` | Styles for the pitch, the two people, the long list, the three offers and the questions |
 | `app/hub/hub-motion.css` | All movement on the hub page |
 | `app/fonts/` | The site's font files, their licences and who uses them |
-| `lib/copy/brazusa-hub/` | Its words in English and Portuguese (`en/` and `pt/` hold one file per part of the page), contact details, link and metadata helpers, tests |
+| `lib/copy/brazusa-hub/` | Its words in English and Portuguese (`en/`, `pt/` and `es/` hold one file per part of the page), contact details, link and metadata helpers, tests |
 | `tsconfig.json` | TypeScript config — strict mode enabled |
 | `vitest.config.ts` | Vitest test runner config |
 | `eslint.config.mjs` | ESLint rules |

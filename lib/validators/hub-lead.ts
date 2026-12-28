@@ -1,5 +1,5 @@
 /** The pills in the contact drawer. The first group is always on show; the rest appear after "something else". */
-export const HUB_MAIN_TOPICS = ['business', 'job', 'home', 'family', 'school', 'ai'] as const
+export const HUB_MAIN_TOPICS = ['business', 'job', 'home', 'family', 'school', 'ai', 'life'] as const
 export const HUB_MORE_TOPICS = ['website', 'office', 'hiring', 'letters', 'bills', 'doctors', 'tech', 'move', 'trip', 'photos', 'research', 'goals', 'language'] as const
 export type HubTopic = (typeof HUB_MAIN_TOPICS)[number] | (typeof HUB_MORE_TOPICS)[number] | 'other'
 /** `direct` is the plain send button. Both ways email us. */

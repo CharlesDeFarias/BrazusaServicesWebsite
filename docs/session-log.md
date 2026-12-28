@@ -9822,3 +9822,5 @@ proceed
 4. *Build it* (12/28: fuller examples, answers under each line, movement, fonts stored in the repo)
 5. *looks great, build it and push it once its done* (12/28: calmer work section and header, contact drawer with lead email, help with a job or college, who does the work)
 6. *another aspect i think is majorly missing from here is how much of a middleman we can be for all things related to AI usage ...* (12/28: a long list of notes. AI, job and school sections, Charles and Vitor side by side, more case studies, a list to pick from, questions, simpler drawer)
+7. *Publish it*
+8. *yes publish the "they do their own.... rules on ai" line ... site still lacks spanish language selector ... AI should be its own category ... yes fix that error while you make the other changes as well* (12/28: Spanish and a language menu, AI and Life categories, one section for both people, photo and front desk cases, quote form email check)

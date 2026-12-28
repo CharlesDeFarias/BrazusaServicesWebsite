@@ -33,7 +33,15 @@
 .bh-header[data-scrolled] { background: var(--color-bh-paper); border-color: var(--color-bh-navy-20); }
 .bh-mark { margin-right: auto; font-family: var(--bh-display); font-size: 1.75rem; font-weight: 900; letter-spacing: -0.03em; }
 .bh-header a { display: inline-flex; align-items: center; min-height: 48px; }
-.bh-lang { padding: 0 14px; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+.bh-lang { position: relative; font-weight: 600; }
+.bh-lang summary { display: flex; align-items: center; gap: 7px; min-height: 48px; padding: 0 12px; list-style: none; cursor: pointer; }
+.bh-lang summary::-webkit-details-marker { display: none; }
+.bh-lang svg { width: 12px; transition: transform .2s; }
+.bh-lang[open] svg { transform: scaleY(-1); }
+.bh-lang ul { position: absolute; top: 100%; right: 0; min-width: 170px; padding: 6px; border: 2px solid var(--color-bh-navy); border-radius: 8px; background: var(--color-bh-paper); }
+.bh-lang li a { width: 100%; padding: 0 14px; border-radius: 4px; }
+.bh-lang li a:hover { background: var(--color-bh-mist); }
+.bh-lang [aria-current] { background: var(--color-bh-yellow); }
 .bh-call { padding: 0 18px; border-radius: 6px; background: var(--color-bh-navy); color: var(--color-bh-paper); font-weight: 600; white-space: nowrap; transition: background-color .15s; }
 .bh-call:hover { background: var(--color-bh-navy-raised); }
 .bh-short { display: none; }
@@ -46,9 +54,9 @@
 .bh-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
 /* Scene buttons over the pile. The bar under the current one fills while the scenes turn. */
-.bh-scenes { width: 100%; max-width: 430px; justify-self: center; }
-.bh-tabs { display: flex; margin-bottom: 22px; }
-.bh-tabs button { position: relative; flex: 1 1 auto; min-height: 48px; padding: 0 clamp(3px, 1vw, 8px); font-size: clamp(.9375rem, 4vw, 1.0625rem); font-weight: 600; cursor: pointer; }
+.bh-scenes { width: 100%; max-width: 470px; justify-self: center; }
+.bh-tabs { display: flex; flex-wrap: wrap; margin-bottom: 22px; }
+.bh-tabs button { position: relative; flex: 1 1 auto; min-height: 48px; padding: 0 3px; font-size: 1rem; font-weight: 600; cursor: pointer; }
 .bh-tabs button::before, .bh-tabs button::after { content: ''; position: absolute; inset: auto 0 6px; height: 3px; background: var(--color-bh-navy-20); }
 .bh-tabs button::after { background: var(--color-bh-navy); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
 .bh-tabs button:hover::after, .bh-tabs button[aria-pressed='true']::after { transform: none; }
@@ -143,7 +151,9 @@
   .bh-ways li + li { border-top: 2px solid var(--color-bh-navy); border-left: 0; }
   .bh-actions .bh-btn, .bh-answer .bh-btn { width: 100%; }
 }
+@media (min-width: 961px) and (max-width: 1240px) { .bh-tabs button { font-size: .875rem; } }
 @media (max-width: 480px) {
+  .bh-tabs button { padding: 0 1px; font-size: .875rem; }
   .bh-steps { grid-template-columns: 1fr; gap: 20px; }
   .bh-steps li { display: grid; grid-template-columns: 34px 1fr; padding-top: 14px; border-top-width: 4px; }
   .bh-steps li::before { grid-row: span 2; margin: 0; line-height: 1.1; }

@@ -10,42 +10,26 @@ export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
     reasons: [
       { title: 'One of us can show up', detail: 'Charles doesn’t work a nine to five. He can sit at your kitchen table on a Tuesday, or spend a whole day on one problem.' },
       { title: 'One of us keeps it moving', detail: 'Vitor works online from Brazil and stays on top of the daily things. If a job needs more hands, we bring in someone who fits.' },
+      { title: 'We start where you are', detail: 'A notebook, WhatsApp, a drawer full of mail. You don’t have to change how you do things for us to begin. We work your way first, then make it better a step at a time.' },
       { title: 'AI does the slow parts', detail: 'Reading, sorting, comparing, first drafts. Then a person checks it before it gets to you.' },
     ],
     close: 'That’s how two people can take on this much, for less than hiring someone full time.',
   },
   us: {
-    title: 'Who you’re talking to',
-    people: [
-      {
-        name: 'Charles',
-        role: 'Greater Boston, in person and online',
-        body: [
-          'I read your message, plan the work, and I’m who you call if something’s wrong.',
-          'I wrote software at Wayfair, then ran the operations of a cleaning company. So I’ve built the tools, and I’ve also been the person stuck using them.',
-        ],
-        languages: 'English, Portuguese, Spanish',
-        photo: 'Charles’s photo goes here',
-      },
-      {
-        name: 'Vitor',
-        role: 'Brazil, online',
-        body: [
-          'My partner in this. We’ve worked together since January 2023, and most of what you see here we built between the two of us.',
-          'He comes from programming and data. He built the database a whole company runs on, and he keeps its schedules, invoices and client messages moving.',
-        ],
-        languages: 'Portuguese, English',
-        photo: 'Vitor’s photo goes here',
-      },
+    title: 'Charles and Vitor',
+    body: [
+      'We’re partners, and we’ve worked together since January 2023. Charles is in Greater Boston and can show up in person. Vitor is in Brazil and keeps everything moving online.',
+      'We were building things before AI. Charles wrote software at Wayfair, then ran the operations of a cleaning company. Vitor comes from programming and data, and built the database that company runs on.',
     ],
-    more: 'Clara works with us online too.',
-    language: 'You speak something else? That works too. We use AI to translate, and when the work is steady we can bring in someone who speaks your language.',
+    languages: 'Between us we speak English, Portuguese and Spanish. You speak something else? We use AI to translate, and when the work is steady we can bring in someone who speaks your language.',
+    hours: 'We answer 24/7, every day of the year.',
     privacy: 'What you hand us stays yours. Only the people working on it see it.',
-    hours: 'Hours we answer go here',
+    photo: 'A photo of the two of us goes here',
   },
   ai: {
-    title: 'You don’t have to figure out AI. We did.',
-    body: 'Think of us as the people in between. You say what you need in plain words, we deal with the AI, and you get something you can use.',
+    title: 'People do the work. AI is one of our tools.',
+    body: 'A person reads your message, does the thinking and checks everything before you see it. AI sits in the toolbox, next to the phone and the spreadsheet.',
+    turn: 'Everyone says it will change the world, and you’re still asking it things you could ask Google. We stand in between: you say what you need in plain words, and we get the good out of it for you.',
     items: [
       { title: 'We use it for you', detail: 'Send a voice note. We pick the right tool, do the work and check what comes back.' },
       { title: 'We set it up with you', detail: 'On your own phone or computer, with your own kind of work. You leave knowing what to ask it.' },
@@ -85,6 +69,7 @@ export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school'> = {
     quote: 'Ask the coach to spot you, not to lift the weight for you.',
     quoteBy: 'Charles, to a student this fall',
     items: [
+      { title: 'We start where the student is', detail: 'Maybe AI is doing most of the homework right now. No lecture. We start from there and hand a little more back to them each week, until they can do it and know they can.' },
       { title: 'Practice from their own mistakes', detail: 'Send the old quizzes. We make new problems out of what went wrong.' },
       { title: 'The practice final, on paper first', detail: 'New numbers, and no peeking at the answers until they’ve tried.' },
       { title: 'AI that explains', detail: 'They ask it about the question they missed. Not for the answer to the one that’s due.' },

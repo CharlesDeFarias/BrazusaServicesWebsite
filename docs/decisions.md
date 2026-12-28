@@ -315,14 +315,22 @@ When a decision is made, add it here before the session ends. Format:
 - Section order locked as of 04/30/2026. See Section Architecture section above.
 - The CSS variable `--font-ibm-plex-sans` loads Geist — this is an intentional alias kept for backwards compat. Do not rename the variable.
 
-**Decision:** `/hub` (English) and `/hub/pt` (Portuguese) hold the candidate for the new brazusa.com home page: the Brazusa Services front page, for business owners and families (Charles, 12/27/2026).
+**Decision:** `/hub` (English), `/hub/pt` (Portuguese) and `/hub/es` (Spanish) hold the candidate for the new brazusa.com home page: the Brazusa Services front page, for business owners and families (Charles, 12/27/2026).
 **Why:** `/` shows the cleaning page, which also lives at `/clean`. The home page should show everything Brazusa does. It is reviewed at its own address first; `/` changes only on Charles's separate yes.
 **Constraints:** Unlisted until then (`noindex`, not in the sitemap). Own `bh-` tokens, `app/hub/hub.css` and fonts; it does not touch the cleaning palette. Words live in `lib/copy/brazusa-hub/`, one file per language, kept in step by a test. No claim of being registered, insured, vetted, no years, client counts, reviews or prices. `contact.ts` holds the phone, email and WhatsApp number Charles chose 12/28/2026. Case list approved by Charles 12/28/2026: people in it are never named.
-**Movement (12/28/2026):** all of it is in `app/hub/hub-motion.css` and off for people who ask their device for less motion. The top of the page turns through five scenes once, then rests; picking a scene stops it. Sections slide over each other only in browsers with scroll-driven animations; others scroll normally.
+**Movement (12/28/2026):** all of it is in `app/hub/hub-motion.css` and off for people who ask their device for less motion. The top of the page turns through seven scenes once, then rests; picking a scene stops it. Sections slide over each other only in browsers with scroll-driven animations; others scroll normally.
 
-**Decision:** The hub page separates what was done from what could be done (Charles, 12/28/2026). "Work we've done" holds finished work only, checked against records. The long list under it (`HubIdeas`) is what people can ask for, and says so. Picks get a prepared reply per group; no AI runs on the page.
+**Decision:** The hub page separates what was done from what could be done (Charles, 12/28/2026). "Work we've done" holds finished work only, checked against records; unfinished work goes under "On our desk right now". The long list under it (`HubIdeas`) is what people can ask for, and says so. Picks get a prepared reply per group; no AI runs on the page.
 **Why:** The list has to be long enough for people to find themselves in it without claiming work that never happened.
 **Constraints:** No results, grades, hours saved, prices or client names in either. No legal, immigration, tax, benefits or medical advice. A smarter version that answers typed questions needs its own decision (cost, privacy, wrong answers).
+
+**Decision:** Languages are listed once, in `lib/copy/brazusa-hub/helpers/languages.ts`, and each has its own full set of words (Charles, 12/28/2026).
+**Why:** More languages are coming, and a language may later say something different, not only a translation.
+**Constraints:** A test keeps the same sections and links in every language.
+
+**Decision:** Emails sent through `lib/integrations/resend.ts` throw when Resend refuses them.
+**Why:** Resend returns a refused email instead of throwing it, so the quote form could show success for an email nobody got.
+**Constraints:** Any new email goes through the same check.
 
 **Decision:** AI, help with a job and school are sections with their own address: `/hub#ai`, `/hub#job`, `/hub#school`.
 **Why:** A pitch can link straight to the part that is about that person.
@@ -330,7 +338,7 @@ When a decision is made, add it here before the session ends. Format:
 
 **Decision:** Every contact button on the hub page opens one drawer (`components/hub/HubDrawer.tsx`): phone or email, then optional topics, note and name, and two buttons, send here or send on WhatsApp (Charles, 12/28/2026). Only the phone or email is needed; more topics show after "something else".
 **Why:** With WhatsApp, people often open the app and never press send. So the same press emails the lead first (`/api/hub-lead`), with details of the visit, and WhatsApp opens with the note typed in.
-**Constraints:** The line under the button must keep saying the note is sent when they press, and that city and device come with it. No IP address is kept. The email goes to the inbox that gets quote requests; nothing is written to Airtable or the Sheet. Resend returns a failed send instead of throwing, so `hub-lead-email.ts` checks for it. Before the page's script loads, the buttons are plain WhatsApp links.
+**Constraints:** The WhatsApp button just says "Send on WhatsApp" (Charles, 12/28/2026); the screen after it says we have the note. No IP address is kept. The email goes to the inbox that gets quote requests; nothing is written to Airtable or the Sheet. Resend returns a failed send instead of throwing, so `hub-lead-email.ts` checks for it. Before the page's script loads, the buttons are plain WhatsApp links.
 **Pitch links:** add `?ref=some-name` to the address and the lead email says which link brought the person. Do not put a person's name in it: they can see it.
 **Draft blanks:** `draft` on `HubPage` shows dashed boxes for Charles's photo and hours. The home page must not pass it.
 

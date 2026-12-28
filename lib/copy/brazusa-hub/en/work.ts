@@ -1,7 +1,7 @@
 import type { HubCopy } from '../types'
 
 // People are never named. Every line was checked against Charles's records on
-// 12/28/2026. Keep it to what was finished: no results, grades, hours or money.
+// 12/28/2026. Keep it to what was finished: no results, grades, hours or money. Unfinished work goes under `now`.
 export const work: HubCopy['work'] = {
   title: 'Work we’ve done',
   cases: [
@@ -9,7 +9,7 @@ export const work: HubCopy['work'] = {
       name: 'Brazusa Cleaning',
       summary: 'We run the office side of a cleaning company, in an app we built for it.',
       done: [
-        'Invoicing moved off QuickBooks and into our own tools',
+        'QuickBooks replaced: we keep the day-to-day books, the accountant does the rest',
         'Most of the day-to-day messages with clients',
         'The job app a big client requires, so the crews don’t have to deal with it',
         'The next day’s cleaning lists',
@@ -46,6 +46,17 @@ export const work: HubCopy['work'] = {
       ],
     },
     {
+      name: 'A family’s photos',
+      summary: 'Decades of old prints and years of phone pictures, scattered everywhere.',
+      done: [
+        'Thousands of old prints scanned',
+        'Over 30,000 photos and videos brought into one archive',
+        'More than 12,000 duplicates taken out',
+        'Sorted by date, place and event',
+        'Our own app for picking the keepers',
+      ],
+    },
+    {
       name: 'Two college students',
       summary: 'Finals were coming, in accounting, computers and science.',
       done: [
@@ -65,6 +76,16 @@ export const work: HubCopy['work'] = {
         'A daily report, sent on time',
         'Hundreds of rental extensions followed up',
         'A guide written for whoever came next',
+      ],
+    },
+    {
+      name: 'The front desk of an apartment building',
+      summary: 'Charles worked the desk, and fixed what kept going wrong.',
+      done: [
+        'Keys matched back up with their records',
+        'Out-of-date resident records corrected',
+        'Piles of old notes cut down to what people would read',
+        'Desk logs rebuilt so anyone could fill them in',
       ],
     },
     {
@@ -89,4 +110,12 @@ export const work: HubCopy['work'] = {
       ],
     },
   ],
+  now: {
+    title: 'On our desk right now',
+    items: [
+      'A studio’s website, designed and waiting for the owner’s notes',
+      'A website for a small practice, in two languages',
+      'The rest of those family photos: dates fixed, keepers picked',
+    ],
+  },
 }

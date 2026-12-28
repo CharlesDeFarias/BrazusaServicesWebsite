@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { en } from '@/lib/copy/brazusa-hub/en'
+import { es } from '@/lib/copy/brazusa-hub/es'
 import { pt } from '@/lib/copy/brazusa-hub/pt'
 import { hubMetadata } from '@/lib/copy/brazusa-hub/helpers/hub-metadata'
 import { hubContact } from '@/lib/copy/brazusa-hub/contact'
@@ -7,7 +8,7 @@ import { messageLink } from '@/lib/copy/brazusa-hub/helpers/message-link'
 import sitemap from '../sitemap'
 
 describe('hub page while it is under review', () => {
-  it.each([en, pt])('asks search engines not to list it', (copy) => {
+  it.each([en, pt, es])('asks search engines not to list it', (copy) => {
     expect(hubMetadata(copy).robots).toEqual({ index: false, follow: false })
   })
   it('is not in the sitemap', () => {

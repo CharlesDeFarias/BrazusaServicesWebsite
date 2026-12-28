@@ -18,7 +18,7 @@ export const en: HubCopy = {
       'Help for business owners, office workers, students and families, in Greater Boston and online. In English, Portuguese and Spanish.',
   },
   greeting: 'Hi! I saw your website.',
-  header: { otherLanguage: 'Português', otherLanguageShort: 'PT', contact: 'Contact us' },
+  header: { language: 'Language', contact: 'Contact us' },
   hero,
   asks,
   work,
@@ -50,7 +50,7 @@ export const en: HubCopy = {
   },
   contact: {
     title: 'What’s first?',
-    body: 'Send one thing. We’ll write back and take it from there.',
+    body: 'Send one thing, any time of day. We’ll write back and take it from there.',
     whatsapp: 'Message us on WhatsApp',
     call: 'Call',
   },

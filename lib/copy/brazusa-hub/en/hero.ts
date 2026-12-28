@@ -27,6 +27,16 @@ export const hero: HubCopy['hero'] = {
       lines: ['The deadlines,', 'the studying,', 'the forms.'],
       pile: ['Test on Friday', 'Application due Sunday', 'Can I use AI for this?', 'Notes from three classes', 'Pick next semester’s classes'],
     },
+    {
+      tab: 'AI',
+      lines: ['The chatbots,', 'the settings,', 'the hype.'],
+      pile: ['Which AI do I need?', 'Is this answer right?', 'Set it up on my phone', 'Is it safe to paste this?', 'Do more than Google with it'],
+    },
+    {
+      tab: 'Life',
+      lines: ['The therapist,', 'the career,', 'the trip.'],
+      pile: ['Find a therapist', 'Book that checkup', 'Do I still want this job?', 'One fun thing this month', 'Ask me on Friday if I did it'],
+    },
   ],
   lastLine: 'Give it to us.',
   intro:

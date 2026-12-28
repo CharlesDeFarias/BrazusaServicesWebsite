@@ -9,6 +9,7 @@ const topicNames: Record<HubTopic, string> = {
   family: 'family',
   school: 'school',
   ai: 'using AI',
+  life: 'my life',
   website: 'a website',
   office: 'invoices and books',
   hiring: 'hiring and payroll',

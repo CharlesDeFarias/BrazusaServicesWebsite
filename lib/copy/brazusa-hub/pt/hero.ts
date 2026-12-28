@@ -27,6 +27,16 @@ export const hero: HubCopy['hero'] = {
       lines: ['Os prazos,', 'os estudos,', 'os formulários.'],
       pile: ['Prova na sexta', 'Inscrição até domingo', 'Posso usar IA nisso?', 'Anotações de três aulas', 'Escolher as matérias'],
     },
+    {
+      tab: 'IA',
+      lines: ['Os aplicativos,', 'os ajustes,', 'a novidade.'],
+      pile: ['Qual IA serve para mim?', 'Essa resposta está certa?', 'Configurar no meu celular', 'Posso colar isso aqui?', 'Usar para mais que o Google'],
+    },
+    {
+      tab: 'Vida',
+      lines: ['O terapeuta,', 'a carreira,', 'a viagem.'],
+      pile: ['Achar um terapeuta', 'Marcar o check-up', 'Ainda quero este emprego?', 'Uma coisa divertida no mês', 'Me cobra na sexta'],
+    },
   ],
   lastLine: 'Deixa com a gente.',
   intro:

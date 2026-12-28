@@ -10,28 +10,31 @@ import HubHeader from './HubHeader'
 import HubHero from './HubHero'
 import HubHow from './HubHow'
 import HubIdeas from './HubIdeas'
-import HubOffers from './HubOffers'
+import { HubAi, HubJob, HubSchool } from './HubOffers'
 import HubUs from './HubUs'
 import HubWhy from './HubWhy'
 import HubWork from './HubWork'
 
-type Props = { copy: HubCopy; homeHref: string; otherLanguageHref: string; draft?: boolean }
+type Props = { copy: HubCopy; base: string; draft?: boolean }
 
-// `draft` shows marked blanks for what Charles still has to give (HubUs).
+// `base` is where the page lives: '/hub', or '' as the home page.
+// `draft` shows a marked blank for the photo still to come (HubUs).
 // The root layout says lang="en" for every page, so the page's own language is set here.
-export default function HubPage({ copy, homeHref, otherLanguageHref, draft = false }: Props): JSX.Element {
+export default function HubPage({ copy, base, draft = false }: Props): JSX.Element {
   return (
     <div lang={copy.lang}>
       <HubDrawer copy={{ drawer: copy.drawer, greeting: copy.greeting, lang: copy.lang }}>
-        <HubHeader header={copy.header} lang={copy.lang} greeting={copy.greeting} homeHref={homeHref} otherLanguageHref={otherLanguageHref} />
+        <HubHeader header={copy.header} lang={copy.lang} greeting={copy.greeting} base={base} />
         <main>
           <HubHero hero={copy.hero} greeting={copy.greeting} />
           <HubAsks asks={copy.asks} greeting={copy.greeting} />
           <HubWhy why={copy.why} />
           <HubUs us={copy.us} draft={draft} />
+          <HubAi copy={copy} />
           <HubWork work={copy.work} />
           <HubIdeas ideas={copy.ideas} greeting={copy.greeting} />
-          <HubOffers copy={copy} />
+          <HubJob copy={copy} />
+          <HubSchool copy={copy} />
           <HubHow copy={copy} />
           <HubFaq faq={copy.faq} greeting={copy.greeting} />
           <HubDoors doors={copy.doors} />

@@ -77,6 +77,20 @@
 }
 
 /* Bright orange is under 3:1 on chalk; the darker accent keeps the ring visible */
-.zy-chalk-surface .zy-focus:focus-visible {
+.zy-chalk-surface .zy-focus:focus-visible,
+.zy-sheet .zy-focus:focus-visible {
   outline-color: var(--color-zy-signal-text);
+}
+
+/* Capability sheet (/zyon/capabilities): printed or saved as PDF from the browser.
+   The ink header band and the tape must print, so color adjust is forced. */
+@media print {
+  @page { size: letter; margin: 0.4in; }
+  .zy-root { background-color: var(--color-zy-chalk); color-scheme: light; }
+  .zy-root .zy-blueprint { background-image: none; }
+  .zy-screen-only { display: none; }
+  /* Scaled so the two-column sheet stays on one Letter page (measured 12/28: ~1086px at full size vs ~979px printable) */
+  .zy-sheet { box-shadow: none; max-width: none; zoom: 0.88; }
+  .zy-sheet li, .zy-sheet dl > div { break-inside: avoid; }
+  .zy-sheet, .zy-sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

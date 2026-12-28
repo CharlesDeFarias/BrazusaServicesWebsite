@@ -102,3 +102,7 @@ Built as 1f049cf, rebased onto main adae15c as c961624 and f86eeb4, pushed on Ch
   "Cleaned after hours. Ready by morning.", buyer-specific service lines, sharper schedule and step lines, two FAQs
   (who to call if something is missed; big contracts). Only `lib/copy/zyon-pro/content.ts` and `faq.ts` change. Waits
   on his read and his yes to push.
+- Capability sheet (2026-12-28, BUTLER day round): `/zyon/capabilities`, a one-page statement for City Wide, KBS, Lessen and
+  bids, printable to PDF from the browser (fits one Letter page). Noindex, not linked from /zyon. On the branch, NOT live.
+  To check before use: the Brazusa "Room to grow" line (network-first clause not agreed with Jean) and the web address shown
+  (www.zyonservices.com, which redirects to /zyon today).

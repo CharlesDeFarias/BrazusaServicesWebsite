@@ -54,6 +54,7 @@
 | `app/zyon/layout.tsx` | /zyon metadata (canonical brazusa.com/zyon, indexed) and route-scoped fonts (Big Shoulders, Instrument Sans) |
 | `app/zyon/zyon.css` | /zyon route styles — blueprint grid, lamp glow, hazard tape, chalk surface, rise animations; colors only from `zy-` tokens |
 | `app/zyon/opengraph-image.tsx` | Link-preview card for /zyon built with next/og (repeats zy- hex values, commented) |
+| `app/zyon/capabilities/page.tsx` | Printable one-page capability statement at `/zyon/capabilities` for facility firms and bids; noindex, not in the sitemap, not linked from /zyon |
 | `app/api/quote/route.ts` | Quote form submission handler — writes to Resend + Airtable + Google Sheets in parallel |
 | `app/api/quote/route.test.ts` | Tests for quote API route |
 | `app/api/newsletter/route.ts` | Newsletter signup handler — writes to Resend + Airtable + Google Sheets in parallel |
@@ -106,6 +107,7 @@ Zyon Pro Services page (`/zyon`), `zy-` tokens only:
 | `components/zyon/QuoteRequestForm.tsx` | Quote form (client) — posts to /api/quote as brazusa-cleaning, tagged ZYON PAGE LEAD; honeypot |
 | `components/zyon/ZyonFooter.tsx` | Footer — tagline, section links, phone/email/area, copyright and Brazusa line |
 | `components/zyon/StickyCallBar.tsx` | Mobile bottom bar (Call / Free estimate), hidden over the hero and the form |
+| `components/zyon/ZyonCapabilitySheet.tsx` | The capability sheet itself: paper sheet on the blueprint on screen, one Letter page in print (print rules in zyon.css) |
 | `components/zyon/helpers/build-zyon-lead-payload.ts` | Builds the /api/quote payload from the Zyon form; maps place type to the validator's spaceType |
 | `components/zyon/helpers/build-zyon-lead-payload.test.ts` | Tests the payload passes the live validator, routing, tagging, trimming, honeypot |
 
@@ -136,6 +138,8 @@ Zyon Pro Services page (`/zyon`), `zy-` tokens only:
 | `lib/copy/zyon-pro/content.test.ts` | Copy rules: no em dashes, Jean named only in About, no Thatch, contact details intact |
 | `lib/copy/zyon-pro/faq.ts` | /zyon FAQ questions and answers |
 | `lib/copy/zyon-pro/photos.ts` | Photo slots (crew, job strip); empty slots show graphics, never placeholders |
+| `lib/copy/zyon-pro/capabilities.ts` | Capability statement copy (services, company data with state ID and NAICS 561720, insurance, contact); header lists sources and what is left out |
+| `lib/copy/zyon-pro/capabilities.test.ts` | Sheet rules: no em dash, no home address, no client names, no registration not yet held, NAICS and state ID present, same contact as the page |
 
 ### Integrations
 

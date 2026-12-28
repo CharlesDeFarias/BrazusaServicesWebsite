@@ -4,25 +4,24 @@ import localFont from 'next/font/local'
 import './zyon.css'
 
 // Scoped to /zyon only, exposed as CSS variables that app/zyon/zyon.css reads
-// into the `zy-` font tokens. Big Shoulders (Google merged its Display cut into
-// it) is a condensed signage face: working-building, not boutique, which fits a
-// night-shift commercial crew.
-const bigShoulders = localFont({
+// into the `zy-` font tokens. v2 (12/28): Zilla Slab is a sturdy slab serif,
+// the face of a painted van door or a printed trade notice: old school and
+// hands-on, still crisp. Libre Franklin revives Franklin Gothic, the plain
+// American workhorse of invoices and newspapers. They replace Big Shoulders and
+// Instrument Sans, which read as tech. Files live in app/fonts (no build fetch).
+const zillaSlab = localFont({
   src: [
-    { path: '../fonts/big-shoulders.woff2', weight: '600', style: 'normal' },
-    { path: '../fonts/big-shoulders.woff2', weight: '800', style: 'normal' },
+    { path: '../fonts/zilla-slab-600.woff2', weight: '600', style: 'normal' },
+    { path: '../fonts/zilla-slab-700.woff2', weight: '700', style: 'normal' },
   ],
-  variable: '--font-big-shoulders',
+  variable: '--font-zilla-slab',
   display: 'swap',
 })
 
-const instrumentSans = localFont({
-  src: [
-    { path: '../fonts/instrument-sans.woff2', weight: '400', style: 'normal' },
-    { path: '../fonts/instrument-sans.woff2', weight: '500', style: 'normal' },
-    { path: '../fonts/instrument-sans.woff2', weight: '600', style: 'normal' },
-  ],
-  variable: '--font-instrument-sans',
+// One variable file covers 400 to 700
+const libreFranklin = localFont({
+  src: [{ path: '../fonts/libre-franklin.woff2', weight: '400 700', style: 'normal' }],
+  variable: '--font-libre-franklin',
   display: 'swap',
 })
 
@@ -41,5 +40,5 @@ export const metadata: Metadata = {
 }
 
 export default function ZyonLayout({ children }: { children: ReactNode }): JSX.Element {
-  return <div className={`zy-root ${bigShoulders.variable} ${instrumentSans.variable}`}>{children}</div>
+  return <div className={`zy-root ${zillaSlab.variable} ${libreFranklin.variable}`}>{children}</div>
 }

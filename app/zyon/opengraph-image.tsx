@@ -10,10 +10,11 @@ export const contentType = 'image/png'
 
 // ImageResponse renders outside the browser and cannot read CSS variables, so
 // the zy- token values are repeated here. Keep in step with globals.css.
-const ink = '#0D1014' /* --color-zy-ink */
-const chalk = '#F3F0E8' /* --color-zy-chalk */
-const fog = '#A6ADB8' /* --color-zy-fog */
-const signal = '#FF7A1A' /* --color-zy-signal */
+// v2 (12/28) warm palette: ink is the paper base, chalk the shop-green text.
+const ink = '#F6F0E4' /* --color-zy-ink */
+const chalk = '#1F3A2E' /* --color-zy-chalk */
+const fog = '#5B665F' /* --color-zy-fog */
+const signal = '#A63D22' /* --color-zy-signal */
 
 export default function ZyonOpenGraphImage(): ImageResponse {
   return new ImageResponse(

@@ -14,7 +14,7 @@ const contactMethodOptions: { value: ContactMethod; label: string }[] = [
 
 const labelClass = 'block text-xs font-semibold uppercase tracking-[0.18em] text-zy-fog mb-2'
 const fieldClass =
-  'zy-focus w-full bg-zy-ink border border-zy-steel px-4 py-3 text-zy-chalk placeholder:text-zy-fog focus:border-zy-signal outline-none transition-colors'
+  'zy-focus w-full bg-zy-ink border border-zy-fog px-4 py-3 text-zy-chalk placeholder:text-zy-fog focus:border-zy-signal outline-none transition-colors'
 
 export default function QuoteRequestForm(): JSX.Element {
   const [name, setName] = useState('')
@@ -56,14 +56,13 @@ export default function QuoteRequestForm(): JSX.Element {
 
   return (
     <section id="get-a-quote" className="relative overflow-hidden bg-zy-ink scroll-mt-28">
-      <div className="zy-lamp" style={{ width: 640, height: 640, bottom: -320, left: -240 }} aria-hidden="true" />
       <div className="relative max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 grid lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-20">
         <div>
           <p className="text-xs uppercase tracking-[0.22em] text-zy-signal font-semibold">{quoteRequestFormCopy.eyebrow}</p>
           <h2 className="mt-4 font-zy-display font-extrabold uppercase leading-[0.95] text-4xl sm:text-6xl text-zy-chalk">
             {quoteRequestFormCopy.headline}
           </h2>
-          <p className="mt-6 text-lg leading-relaxed text-zy-chalk-60">{quoteRequestFormCopy.intro}</p>
+          <p className="mt-6 text-lg leading-relaxed text-zy-chalk-80">{quoteRequestFormCopy.intro}</p>
           <div className="mt-10 pt-8 border-t border-zy-steel">
             <p className="text-sm text-zy-fog">{quoteRequestFormCopy.prefer}</p>
             <a
@@ -78,7 +77,7 @@ export default function QuoteRequestForm(): JSX.Element {
         {wasSent ? (
           <div className="bg-zy-panel border border-zy-signal p-8 sm:p-10 self-start" role="status">
             <p className="font-zy-display font-extrabold uppercase text-3xl text-zy-chalk">{quoteRequestFormCopy.successTitle}</p>
-            <p className="mt-4 leading-relaxed text-zy-chalk-60">{quoteRequestFormCopy.successBody}</p>
+            <p className="mt-4 leading-relaxed text-zy-chalk-80">{quoteRequestFormCopy.successBody}</p>
           </div>
         ) : (
           <form onSubmit={submitQuoteRequest} noValidate className="bg-zy-panel border border-zy-steel p-6 sm:p-9 space-y-5">
@@ -105,7 +104,7 @@ export default function QuoteRequestForm(): JSX.Element {
                     className={`zy-focus py-3 text-sm font-semibold border transition-colors ${
                       contactMethod === option.value
                         ? 'bg-zy-signal border-zy-signal text-zy-ink'
-                        : 'border-zy-steel text-zy-chalk hover:border-zy-signal'
+                        : 'border-zy-fog text-zy-chalk hover:border-zy-signal'
                     }`}
                   >
                     {option.label}

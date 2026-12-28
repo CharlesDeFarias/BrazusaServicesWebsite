@@ -10,7 +10,9 @@ All are under the SIL Open Font License 1.1: https://openfontlicense.org
 | `syne` | whole site | 2019 The Syne Project Authors (https://gitlab.com/bonjour-monde/fonderie/syne-typeface) |
 | `gabarito` | `/hub` | 2023 The Gabarito Project Authors (https://github.com/naipefoundry/gabarito) |
 | `golos-text` | `/hub` | 2019 The Golos Text Project Authors (https://github.com/googlefonts/golos-text) |
-| `big-shoulders` | `/zyon` | 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders) |
-| `instrument-sans` | `/zyon` | 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans) |
+| `big-shoulders` | none since `/zyon` v2 (kept until v2 is live) | 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders) |
+| `instrument-sans` | none since `/zyon` v2 (kept until v2 is live) | 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans) |
+| `zilla-slab-600`, `zilla-slab-700` | `/zyon` (v2, 12/28) | 2017 The Mozilla Foundation (https://github.com/mozilla/zilla-slab) |
+| `libre-franklin` | `/zyon` (v2, 12/28) | 2015 Impallari Type (https://github.com/impallari/Libre-Franklin) |
 | `cormorant-garamond`, `cormorant-garamond-italic` | `/nurse-aloane` | 2015 The Cormorant Project Authors (https://github.com/CatharsisFonts/Cormorant) |
 | `jost` | `/nurse-aloane` | 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost) |

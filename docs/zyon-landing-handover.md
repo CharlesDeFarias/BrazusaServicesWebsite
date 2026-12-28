@@ -86,6 +86,35 @@ Built as 1f049cf, rebased onto main adae15c as c961624 and f86eeb4, pushed on Ch
 - Before the push, after the rebase: 123/123 tests, tsc clean, production build passes. Live check 12/28: page 200,
   canonical intact, link-preview card 200 image/png, contactzyon.com lands on the page, new header and hero render.
 
+## Design v2: warm and old school (built 2026-12-28, branch `c/zyon-design-warm`, NOT live)
+
+His words 12/28: "too techy/futuristic/ai-looking/impersonal ... professional and modern, but should feel more personal
+and hands on and a little more old school to reflect Jean himself." Held for his read; it sits on top of copy pass 2 and the
+capability sheet, which ship separately on his click.
+
+- **Read it as a family trade shop, not a night-shift console.** The reference points are a painted van door, a printed
+  invoice, a union-hall notice: things a man who works the job himself would hand you.
+- **Color.** Cream paper base (#F6F0E4), deep shop green for text and the dark sections (#1F3A2E), one brick accent
+  (#A63D22) for buttons and marks. It replaces near-black, chalk and safety orange, which read as tech. Green and brick are
+  old-school trade colors and stay clear of Brazusa's navy and gold. The `zy-` tokens were remapped by role (ink = page
+  base, chalk = text), so no component class changed. Their names now describe roles, not hues; a rename is a follow-up.
+- **Type.** Zilla Slab (sturdy slab serif, sentence case) for headings. Libre Franklin (a revival of Franklin Gothic, the
+  American workhorse of newspapers and invoices) for text. They replace Big Shoulders in all caps plus Instrument Sans.
+  The files are in `app/fonts` (downloaded 12/28 on his yes), because a build must not fetch fonts.
+- **Texture and motifs.** The blueprint grid became faint laid-paper lines, the hazard tape became a letterhead rule (a
+  heavy and a thin brick line), and the lamp glows are gone.
+- **Rhythm.** The page alternates paper and green sections, like the pages of a ledger. Small tracked capitals stay for
+  labels, the way a letterhead uses them.
+- **Hero.** A brick rule before the eyebrow, a sentence-case slab headline, rounded buttons, and the "At a glance" card set
+  like a business card left on a desk (brick top edge, a slight tilt on wide screens).
+- **Imagery direction (for when photos come).** Real people at real work, in daylight or warm interior light: Jean and
+  the crew with equipment, a finished lobby, a hallway mid-clean. No stock, no staged smiles, no blue-tinted night
+  shots. Shot on a phone is fine. The building drawing in About is now a daytime building and stays until a crew photo
+  replaces it.
+- The capability sheet follows suit: a green header band, paper body and brick labels. It still fits one Letter page.
+- Not changed: copy, layout structure and every section's content. The design and the words can each be judged on
+  their own.
+
 ## Open
 
 - Test lead sent 12/25 on Charles's yes (name "TEST LEAD - Claude (delete me)", test@example.com, town "Test"):

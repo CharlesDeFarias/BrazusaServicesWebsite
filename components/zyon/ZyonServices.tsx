@@ -6,7 +6,7 @@ import ZyonServiceIcon from './ZyonServiceIcon'
 
 export default function ZyonServices(): JSX.Element {
   return (
-    <section id="services" className="bg-zy-ink zy-blueprint scroll-mt-28">
+    <section id="services" className="bg-zy-ink zy-paper scroll-mt-28">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
         <div className="grid lg:grid-cols-[1fr_1fr] gap-6 lg:gap-16 items-end">
           <div>
@@ -15,7 +15,7 @@ export default function ZyonServices(): JSX.Element {
               {servicesCopy.headline}
             </h2>
           </div>
-          <p className="text-lg leading-relaxed text-zy-chalk-60 max-w-md">{servicesCopy.intro}</p>
+          <p className="text-lg leading-relaxed text-zy-chalk-80 max-w-md">{servicesCopy.intro}</p>
         </div>
 
         <ul className="mt-14 grid md:grid-cols-2 gap-5">

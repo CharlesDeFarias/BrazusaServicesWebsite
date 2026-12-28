@@ -93,28 +93,32 @@
 
   /* ─────────────────────────────────────────────────────────────
      Zyon Pro Services (/zyon) — isolated, `zy-` namespaced.
-     Night-shift scheme: ink base, chalk text, one signal-orange accent
-     (the lamp left on in an empty building). Does NOT touch the locked
-     Brazusa palette. Safe to remove with the route.
+     v2 (12/28, Charles: "more personal and hands on and a little more old
+     school to reflect Jean"): a family trade shop, not a night-shift console.
+     Cream paper base, deep shop-green text, one brick accent. The token
+     NAMES are v1's and describe ROLES, not hues: ink = page base,
+     chalk = main text and the dark section base, signal = the accent.
+     Kept so no component class had to change; renaming is a follow-up.
+     Does NOT touch the locked Brazusa palette. Safe to remove with the route.
      ───────────────────────────────────────────────────────────── */
-  --color-zy-ink:         #0D1014; /* page base */
-  --color-zy-panel:       #151A21; /* raised sections and cards */
-  --color-zy-steel:       #2A313B; /* rules and borders */
-  --color-zy-chalk:       #F3F0E8; /* primary text, light section base */
-  --color-zy-fog:         #A6ADB8; /* muted text on ink */
-  --color-zy-slate:       #4A525E; /* muted text on chalk */
-  --color-zy-signal:      #FF7A1A; /* the one accent: CTAs, key figures */
-  --color-zy-signal-deep: #D95F06; /* hover/pressed fills */
-  --color-zy-signal-text: #A84500; /* accent text on chalk (AA at small sizes) */
+  --color-zy-ink:         #F6F0E4; /* page base: warm paper */
+  --color-zy-panel:       #FFFCF6; /* raised cards on the page base */
+  --color-zy-steel:       #DCD1BD; /* rules and borders on the page base */
+  --color-zy-chalk:       #1F3A2E; /* main text; base of the dark sections */
+  --color-zy-fog:         #5B665F; /* muted text on the page base (5.3:1) */
+  --color-zy-slate:       #C6D0C8; /* muted text on the dark sections */
+  --color-zy-signal:      #A63D22; /* the one accent: CTAs, key marks (5.6:1 on paper) */
+  --color-zy-signal-deep: #86301A; /* hover/pressed fills */
+  --color-zy-signal-text: #F2A487; /* accent text on the dark sections */
 
   /* Zyon opacity scales, numeric naming */
-  --color-zy-chalk-5:   rgba(243, 240, 232, 0.05); /* blueprint grid lines */
-  --color-zy-chalk-10:  rgba(243, 240, 232, 0.10); /* hairline borders on ink */
-  --color-zy-chalk-60:  rgba(243, 240, 232, 0.60); /* secondary text on ink */
-  --color-zy-ink-5:     rgba(13, 16, 20, 0.05);    /* ruled-paper lines on chalk sections */
-  --color-zy-ink-10:    rgba(13, 16, 20, 0.10);    /* hairline borders on chalk */
-  --color-zy-signal-15: rgba(255, 122, 26, 0.15);  /* lamp glow in the hero */
-  --color-zy-ink-90:    rgba(13, 16, 20, 0.90);    /* sticky header over scrolling content */
+  --color-zy-chalk-5:   rgba(31, 58, 46, 0.05);    /* faint paper grain on the page base */
+  --color-zy-chalk-10:  rgba(31, 58, 46, 0.10);    /* hairline borders on the page base */
+  --color-zy-chalk-80:  rgba(31, 58, 46, 0.80);    /* secondary text on the page base (AA) */
+  --color-zy-ink-5:     rgba(246, 240, 228, 0.05); /* ruled lines on dark sections */
+  --color-zy-ink-10:    rgba(246, 240, 228, 0.10); /* hairline borders on dark sections */
+  --color-zy-signal-15: rgba(166, 61, 34, 0.15);   /* tinted icon wells */
+  --color-zy-ink-90:    rgba(246, 240, 228, 0.90); /* sticky header over scrolling content */
 
   /* Fallbacks only: var() resolves where declared (:root), before next/font's
      variables exist. app/zyon/zyon.css redeclares both on .zy-root. */
@@ -210,10 +214,6 @@ h1, h2, h3 {
 @keyframes zy-rise {
   from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes zy-lamp {
-  0%, 100% { opacity: 0.85; }
-  50%      { opacity: 1; }
 }
 
 @keyframes na-float {

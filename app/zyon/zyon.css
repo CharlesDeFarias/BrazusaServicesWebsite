@@ -2,48 +2,38 @@
 
 .zy-root {
   /* Redeclared here because next/font sets its variables on this element, not :root */
-  --font-zy-display: var(--font-big-shoulders), Impact, 'Arial Narrow', sans-serif;
-  --font-zy-body: var(--font-instrument-sans), ui-sans-serif, sans-serif;
+  --font-zy-display: var(--font-zilla-slab), Rockwell, Georgia, serif;
+  --font-zy-body: var(--font-libre-franklin), 'Franklin Gothic', ui-sans-serif, sans-serif;
   background-color: var(--color-zy-ink);
   color: var(--color-zy-chalk);
   font-family: var(--font-zy-body);
-  /* Native form controls (the place-type dropdown) render dark to match */
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 /* The site-wide h1-h3 rule in globals.css is unlayered, so it beats Tailwind's
-   layered font utilities. Win it back for this route only. */
+   layered font utilities. Win it back for this route only. v2 also undoes the
+   components' all-caps and tight leading here: a slab serif in sentence case
+   reads like a painted trade sign, the caps read like a control panel. */
 .zy-root :is(h1, h2, h3) {
   font-family: var(--font-zy-display);
-  font-weight: 800;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
 }
 
-/* Blueprint grid: the floor plan of a building after hours */
-.zy-blueprint {
-  background-image:
-    linear-gradient(var(--color-zy-chalk-5) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-zy-chalk-5) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-position: -1px -1px;
+/* Laid paper: faint lines in one direction only, like a letterhead stock.
+   Crossed lines read as graph paper, which is the techy look we left. */
+.zy-paper {
+  background-image: repeating-linear-gradient(0deg, var(--color-zy-chalk-5) 0 1px, transparent 1px 6px);
 }
 
-/* The lamp left on: one warm glow in an otherwise dark hero */
-.zy-lamp {
-  position: absolute;
-  pointer-events: none;
-  border-radius: 9999px;
-  background: radial-gradient(circle, var(--color-zy-signal-15) 0%, transparent 65%);
-  animation: zy-lamp 6s ease-in-out infinite;
-}
-
-/* Diagonal hazard-tape rule used as a section divider */
+/* Letterhead rule: a heavy and a thin line, the way a printed invoice or a
+   shop sign is underlined. Replaces v1's hazard tape. */
 .zy-tape {
-  height: 10px;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    var(--color-zy-signal) 0 14px,
-    var(--color-zy-ink) 14px 28px
-  );
+  height: 9px;
+  border-top: 4px solid var(--color-zy-signal);
+  border-bottom: 1px solid var(--color-zy-signal);
 }
 
 /* Chalk sections get a faint paper texture instead of a flat fill */
@@ -62,7 +52,7 @@
 .zy-rise-4 { animation: zy-rise 0.7s 0.48s ease both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .zy-rise, .zy-rise-1, .zy-rise-2, .zy-rise-3, .zy-rise-4, .zy-lamp { animation: none; }
+  .zy-rise, .zy-rise-1, .zy-rise-2, .zy-rise-3, .zy-rise-4 { animation: none; }
 }
 
 /* globals.css turns on smooth scrolling for everyone; on this route, people
@@ -76,18 +66,17 @@
   outline-offset: 3px;
 }
 
-/* Bright orange is under 3:1 on chalk; the darker accent keeps the ring visible */
-.zy-chalk-surface .zy-focus:focus-visible,
-.zy-sheet .zy-focus:focus-visible {
+/* On the dark sections the brick ring is too dark; the light accent keeps it visible */
+.zy-chalk-surface .zy-focus:focus-visible {
   outline-color: var(--color-zy-signal-text);
 }
 
 /* Capability sheet (/zyon/capabilities): printed or saved as PDF from the browser.
-   The ink header band and the tape must print, so color adjust is forced. */
+   The green header band and the letterhead rule must print, so color adjust is forced. */
 @media print {
   @page { size: letter; margin: 0.4in; }
-  .zy-root { background-color: var(--color-zy-chalk); color-scheme: light; }
-  .zy-root .zy-blueprint { background-image: none; }
+  .zy-root { background-color: var(--color-zy-panel); }
+  .zy-root .zy-paper { background-image: none; }
   .zy-screen-only { display: none; }
   /* Scaled so the two-column sheet stays on one Letter page (measured 12/28: ~1086px at full size vs ~979px printable) */
   .zy-sheet { box-shadow: none; max-width: none; zoom: 0.88; }

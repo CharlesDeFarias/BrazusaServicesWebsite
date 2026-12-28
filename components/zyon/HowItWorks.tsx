@@ -4,7 +4,6 @@ import { howItWorksCopy } from '@/lib/copy/zyon-pro/content'
 export default function HowItWorks(): JSX.Element {
   return (
     <section id="how-it-works" className="relative overflow-hidden bg-zy-ink scroll-mt-28">
-      <div className="zy-lamp" style={{ width: 560, height: 560, top: -280, left: '40%' }} aria-hidden="true" />
       <div className="relative max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
         <p className="text-xs uppercase tracking-[0.22em] text-zy-signal font-semibold">{howItWorksCopy.eyebrow}</p>
         <h2 className="mt-4 font-zy-display font-extrabold uppercase leading-[0.95] text-4xl sm:text-6xl text-zy-chalk">

@@ -15,7 +15,7 @@ export default function ZyonFaq(): JSX.Element {
           </h2>
           <p className="mt-6 text-zy-slate">
             Something else?{' '}
-            <a href={zyonContact.phoneHref} className="zy-focus font-semibold text-zy-ink underline decoration-zy-signal decoration-2 underline-offset-4">
+            <a href={zyonContact.phoneHref} className="zy-focus font-semibold text-zy-ink underline decoration-zy-signal-text decoration-2 underline-offset-4">
               Call {zyonContact.phoneDisplay}
             </a>
           </p>

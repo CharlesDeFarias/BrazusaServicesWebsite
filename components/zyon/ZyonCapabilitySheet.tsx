@@ -1,19 +1,19 @@
 import type { JSX } from 'react'
 import { capabilitySheetCopy as sheet } from '@/lib/copy/zyon-pro/capabilities'
 
-// A Letter-size sheet: on screen it sits on the blueprint like paper on a desk,
+// A Letter-size sheet: on screen it sits on the paper texture like a page on a desk,
 // in print it is the whole page (zyon.css .zy-sheet print rules). Two columns
 // because vendor managers scan for the data block, not read top to bottom.
 export default function ZyonCapabilitySheet(): JSX.Element {
   return (
-    <main className="zy-blueprint min-h-screen py-10 sm:py-16 px-4 print:p-0 print:min-h-0">
-      <p className="zy-screen-only max-w-[8.5in] mx-auto mb-4 text-sm text-zy-chalk-60">{sheet.printHint}</p>
+    <main className="zy-paper min-h-screen py-10 sm:py-16 px-4 print:p-0 print:min-h-0">
+      <p className="zy-screen-only max-w-[8.5in] mx-auto mb-4 text-sm text-zy-chalk-80">{sheet.printHint}</p>
 
-      <article className="zy-sheet max-w-[8.5in] mx-auto bg-zy-chalk text-zy-ink">
-        <header className="bg-zy-panel print:bg-zy-ink text-zy-chalk px-8 pt-6 pb-5">
-          <p className="text-xs uppercase tracking-[0.24em] font-semibold text-zy-signal">{sheet.documentTitle}</p>
+      <article className="zy-sheet max-w-[8.5in] mx-auto bg-zy-panel text-zy-chalk border border-zy-steel">
+        <header className="bg-zy-chalk text-zy-ink px-8 pt-6 pb-5">
+          <p className="text-xs uppercase tracking-[0.24em] font-semibold text-zy-signal-text">{sheet.documentTitle}</p>
           <h1 className="mt-2 font-zy-display font-extrabold uppercase leading-none text-4xl sm:text-5xl">{sheet.legalName}</h1>
-          <p className="mt-2 text-sm text-zy-chalk-60">{sheet.tagline}</p>
+          <p className="mt-2 text-sm text-zy-slate">{sheet.tagline}</p>
         </header>
         <div className="zy-tape" aria-hidden="true" />
 
@@ -23,11 +23,11 @@ export default function ZyonCapabilitySheet(): JSX.Element {
             <p className="mt-2 text-sm leading-relaxed">{sheet.overview}</p>
 
             <h2 className="mt-6 font-zy-display font-extrabold uppercase text-xl">{sheet.servicesTitle}</h2>
-            <ul className="mt-2 border-t-2 border-zy-ink">
+            <ul className="mt-2 border-t-2 border-zy-chalk">
               {sheet.services.map((service) => (
-                <li key={service.name} className="py-2 border-b border-zy-ink-10 text-sm">
+                <li key={service.name} className="py-2 border-b border-zy-steel text-sm">
                   <span className="font-semibold">{service.name}.</span>{' '}
-                  <span className="text-zy-slate">{service.detail}</span>
+                  <span className="text-zy-fog">{service.detail}</span>
                 </li>
               ))}
             </ul>
@@ -49,19 +49,19 @@ export default function ZyonCapabilitySheet(): JSX.Element {
             <p className="mt-2 text-sm leading-relaxed">{sheet.capacity}</p>
           </div>
 
-          <aside className="sm:border-l print:border-l border-zy-ink-10 sm:pl-6 print:pl-6">
+          <aside className="sm:border-l print:border-l border-zy-steel sm:pl-6 print:pl-6">
             <h2 className="font-zy-display font-extrabold uppercase text-xl">{sheet.companyTitle}</h2>
-            <dl className="mt-2 border-t-2 border-zy-ink text-sm">
+            <dl className="mt-2 border-t-2 border-zy-chalk text-sm">
               {sheet.company.map((row) => (
-                <div key={row.label} className="py-2 border-b border-zy-ink-10">
-                  <dt className="text-[0.72rem] uppercase tracking-[0.18em] font-semibold text-zy-signal-text">{row.label}</dt>
+                <div key={row.label} className="py-2 border-b border-zy-steel">
+                  <dt className="text-[0.72rem] uppercase tracking-[0.18em] font-semibold text-zy-signal">{row.label}</dt>
                   <dd className="mt-0.5">{row.value}</dd>
                 </div>
               ))}
             </dl>
 
             <h2 className="mt-6 font-zy-display font-extrabold uppercase text-xl">{sheet.contactTitle}</h2>
-            <address className="not-italic mt-2 border-t-2 border-zy-ink pt-2 text-sm leading-relaxed">
+            <address className="not-italic mt-2 border-t-2 border-zy-chalk pt-2 text-sm leading-relaxed">
               <p className="font-semibold">
                 {sheet.contact.name}, {sheet.contact.role}
               </p>

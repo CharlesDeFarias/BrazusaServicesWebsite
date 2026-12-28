@@ -6,8 +6,8 @@ import type { JSX } from 'react'
 export default function ZyonWordmark({ onChalk = false }: { onChalk?: boolean }): JSX.Element {
   return (
     <span className="inline-flex items-baseline gap-2 font-zy-display uppercase leading-none">
-      <span className={`font-extrabold text-2xl tracking-tight ${onChalk ? 'text-zy-ink' : 'text-zy-chalk'}`}>Zyon Pro</span>
-      <span className={`font-semibold text-sm tracking-[0.2em] ${onChalk ? 'text-zy-signal-text' : 'text-zy-signal'}`}>Services</span>
+      <span className={`font-extrabold text-xl sm:text-2xl tracking-tight ${onChalk ? 'text-zy-ink' : 'text-zy-chalk'}`}>Zyon Pro</span>
+      <span className={`font-semibold text-xs sm:text-sm tracking-[0.14em] sm:tracking-[0.2em] ${onChalk ? 'text-zy-signal-text' : 'text-zy-signal'}`}>Services</span>
     </span>
   )
 }

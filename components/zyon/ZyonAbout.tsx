@@ -11,7 +11,7 @@ export default function ZyonAbout(): JSX.Element {
   const crewPhoto = zyonPhotos.crew
 
   return (
-    <section id="about" className="relative bg-zy-panel zy-blueprint scroll-mt-28">
+    <section id="about" className="relative bg-zy-panel zy-paper scroll-mt-28">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20 items-center">
         <div className="relative aspect-[4/3] lg:aspect-[4/5] border border-zy-steel overflow-hidden">
           {crewPhoto ? (
@@ -26,7 +26,7 @@ export default function ZyonAbout(): JSX.Element {
           <h2 className="mt-4 font-zy-display font-extrabold uppercase leading-[0.95] text-4xl sm:text-6xl text-zy-chalk">
             {aboutCopy.headline}
           </h2>
-          <p className="mt-6 text-lg leading-relaxed text-zy-chalk-60 max-w-xl">{aboutCopy.body}</p>
+          <p className="mt-6 text-lg leading-relaxed text-zy-chalk-80 max-w-xl">{aboutCopy.body}</p>
 
           <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-zy-steel pt-8">
             {aboutCopy.stats.map((stat) => (

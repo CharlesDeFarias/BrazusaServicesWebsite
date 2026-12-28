@@ -1,0 +1,93 @@
+/* The pitch, the two people, the long list, the three offers and the questions. The rest is in hub.css. */
+
+.bh-lead { max-width: 34em; margin-top: 24px; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); }
+.bh-section > .bh-lead { max-width: 1240px; }
+.bh-section[id] { scroll-margin-top: 62px; }
+
+/* More than an assistant */
+.bh-why { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 40px clamp(32px, 6vw, 96px); }
+.bh-why li { padding: 24px 0; border-top: 2px solid var(--color-bh-navy); }
+.bh-why li p { margin-top: 8px; color: var(--color-bh-slate); }
+.bh-why-close { margin-top: clamp(32px, 4vw, 56px); padding: 22px 26px; background: var(--color-bh-yellow); border-radius: 8px; font-family: var(--bh-display); font-size: clamp(1.25rem, 2.2vw, 1.75rem); font-weight: 700; line-height: 1.25; }
+
+/* Charles and Vitor. Dashed boxes are blanks still to fill, on the draft page only. */
+.bh-us { padding-top: 0; }
+.bh-people { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: clamp(32px, 4vw, 56px); }
+.bh-one { padding: clamp(24px, 3vw, 40px); border-radius: 10px; background: var(--color-bh-mist); }
+.bh-one h3 { font-size: clamp(2rem, 3.4vw, 2.75rem); }
+.bh-one p + p { margin-top: 14px; }
+.bh-role { margin-top: 6px; color: var(--color-bh-slate); }
+.bh-speaks { padding-top: 14px; border-top: 1px solid var(--color-bh-navy-20); font-weight: 600; }
+.bh-blank { display: grid; place-items: center; padding: 14px 20px; border: 2px dashed var(--color-bh-slate); border-radius: 8px; color: var(--color-bh-slate); text-align: center; }
+.bh-photo { aspect-ratio: 16 / 9; margin-bottom: 24px; }
+.bh-us-more { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; margin-top: 32px; }
+.bh-privacy { font-weight: 600; }
+.bh-hours { display: inline-grid; margin-top: 16px; }
+
+/* Pills to pick from, here and in the drawer. Real checkboxes underneath, so the keyboard and screen readers work. */
+.bh-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.bh-chips label { position: relative; }
+.bh-chips input { position: absolute; inset: 0; opacity: 0; }
+.bh-chips span { display: block; padding: 10px 16px; border-radius: 99px; background: var(--color-bh-mist); font-weight: 600; line-height: 1.55; cursor: pointer; transition: background-color .15s, color .15s; }
+.bh-chips label:hover span { background: var(--color-bh-navy-20); }
+.bh-chips :checked + span, .bh-chips label:hover :checked + span { background: var(--color-bh-navy); color: var(--color-bh-paper); }
+.bh-chips :focus-visible + span { outline: 3px solid var(--color-bh-navy); outline-offset: 3px; }
+
+/* The long list */
+.bh-idea-tabs { display: none; }
+.bh-idea-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(28px, 5vw, 72px); margin-top: clamp(36px, 5vw, 64px); }
+.bh-idea-groups fieldset { min-width: 0; }
+.bh-idea-groups legend { margin-bottom: 16px; font-family: var(--bh-display); font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 800; line-height: 1.1; }
+.bh-reply { margin-top: 16px; padding: 18px 20px; border-radius: 8px; background: var(--color-bh-navy); color: var(--color-bh-paper); }
+.bh-reply b { display: block; margin-bottom: 4px; color: var(--color-bh-yellow); }
+.bh-picked { position: sticky; bottom: 14px; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; margin-top: 32px; padding: 8px; border-radius: 12px; background: var(--color-bh-navy); }
+.bh-picked button { min-height: 48px; padding: 0 16px; color: var(--color-bh-paper); font-weight: 600; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+
+/* AI, your job, school */
+.bh-dark { background: var(--color-bh-navy); color: var(--color-bh-paper); }
+.bh-offer-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 48px clamp(32px, 6vw, 96px); }
+.bh-root .bh-offer h2 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); }
+.bh-offer-list { margin-bottom: 32px; }
+.bh-offer-list li { padding: 20px 0; border-top: 1px solid var(--color-bh-navy-20); }
+.bh-offer-list li:first-child { padding-top: 0; border-top: 0; }
+.bh-root .bh-offer-list h3 { font-size: 1.4375rem; }
+.bh-offer-list p { margin-top: 6px; color: var(--color-bh-slate); }
+.bh-dark .bh-offer-list li { border-color: var(--color-bh-navy-raised); }
+.bh-dark .bh-offer-list p { color: var(--color-bh-sky); }
+.bh-offer:not(.bh-dark) .bh-btn-yellow:hover { background: var(--color-bh-navy); border-color: var(--color-bh-navy); color: var(--color-bh-yellow); }
+.bh-root .bh-built-title { margin-top: 44px; font-size: 1.4375rem; }
+.bh-built { margin-top: 12px; }
+.bh-built li { display: flex; gap: 14px; padding: 8px 0; line-height: 1.4; }
+.bh-built svg { flex: none; width: 24px; height: 24px; padding: 2px; border-radius: 50%; background: var(--color-bh-green); stroke: var(--color-bh-paper); }
+.bh-rule { margin-top: 36px; padding: 24px 26px; border-radius: 8px; background: var(--color-bh-yellow); }
+.bh-root .bh-rule h3 { margin-bottom: 8px; font-size: 1.4375rem; }
+.bh-aside { max-width: 34em; margin-top: 24px; font-weight: 600; }
+.bh-quote { margin-top: 36px; padding: 26px 28px; border-radius: 10px; background: var(--color-bh-paper); }
+.bh-quote blockquote { font-family: var(--bh-display); font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.bh-quote figcaption { margin-top: 14px; color: var(--color-bh-slate); }
+
+/* Questions */
+.bh-faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px clamp(32px, 6vw, 96px); align-items: start; }
+.bh-faq .bh-btn { margin-top: 28px; }
+.bh-faq .bh-btn:hover { background: var(--color-bh-navy); color: var(--color-bh-paper); }
+.bh-faq details { border-bottom: 1px solid var(--color-bh-navy-20); }
+.bh-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 14px 0; font-size: 1.25rem; font-weight: 700; line-height: 1.3; list-style: none; cursor: pointer; }
+.bh-faq summary::-webkit-details-marker { display: none; }
+.bh-faq summary svg { flex: none; width: 24px; height: 24px; }
+.bh-faq [open] .bh-plus { transform: scaleY(0); }
+.bh-faq details p { max-width: 38em; padding-bottom: 22px; color: var(--color-bh-slate); }
+
+@media (max-width: 860px) {
+  .bh-why, .bh-people, .bh-us-more, .bh-idea-groups, .bh-offer-in, .bh-faq { grid-template-columns: minmax(0, 1fr); }
+  .bh-offer .bh-btn { width: 100%; }
+}
+@media (max-width: 760px) {
+  .bh-idea-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 28px; }
+  .bh-idea-tabs button { min-height: 48px; padding: 4px 8px; border: 2px solid var(--color-bh-navy); border-radius: 6px; font-weight: 600; cursor: pointer; }
+  .bh-idea-tabs [aria-pressed='true'] { background: var(--color-bh-yellow); }
+  .bh-idea-groups { margin-top: 24px; }
+  .bh-idea-groups fieldset:not([data-shown]) { display: none; }
+  .bh-idea-groups legend { position: absolute; clip-path: inset(50%); }
+  .bh-offer-in, .bh-why { gap: 32px; }
+  .bh-offer-list li, .bh-why li { padding: 16px 0; }
+}

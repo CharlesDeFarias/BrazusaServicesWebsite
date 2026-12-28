@@ -17,7 +17,7 @@
 .bh-root :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .bh-root :is(.bh-btn, .bh-call):focus-visible { outline-color: var(--color-bh-navy); }
 
-.bh-section { background: var(--color-bh-paper); padding: clamp(64px, 9vw, 128px) var(--bh-pad); }
+.bh-section { background: var(--color-bh-paper); padding: clamp(52px, 9vw, 128px) var(--bh-pad); }
 .bh-section > * { max-width: 1240px; margin-inline: auto; }
 
 .bh-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 28px; border: 2px solid var(--color-bh-navy); border-radius: 6px; font-weight: 600; text-align: center; transition: background-color .15s, color .15s; }
@@ -39,7 +39,7 @@
 .bh-short { display: none; }
 
 /* Hero */
-.bh-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(40px, 6vw, 96px); padding: clamp(48px, 7vw, 104px) var(--bh-pad); background: var(--color-bh-yellow); overflow: hidden; }
+.bh-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(40px, 6vw, 96px); padding: clamp(16px, 2.6vw, 40px) var(--bh-pad) clamp(48px, 6vw, 88px); background: var(--color-bh-yellow); overflow: hidden; }
 .bh-hero h1 { font-size: clamp(3rem, 5.8vw, 6rem); font-weight: 900; line-height: .94; letter-spacing: -0.03em; text-wrap: nowrap; }
 .bh-hero h1 span { display: block; }
 .bh-hero-intro { max-width: 34em; margin-top: 28px; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); }
@@ -48,7 +48,7 @@
 /* Scene buttons over the pile. The bar under the current one fills while the scenes turn. */
 .bh-scenes { width: 100%; max-width: 430px; justify-self: center; }
 .bh-tabs { display: flex; margin-bottom: 22px; }
-.bh-tabs button { position: relative; flex: 1 1 auto; min-height: 48px; padding: 0 8px; font-weight: 600; cursor: pointer; }
+.bh-tabs button { position: relative; flex: 1 1 auto; min-height: 48px; padding: 0 clamp(3px, 1vw, 8px); font-size: clamp(.9375rem, 4vw, 1.0625rem); font-weight: 600; cursor: pointer; }
 .bh-tabs button::before, .bh-tabs button::after { content: ''; position: absolute; inset: auto 0 6px; height: 3px; background: var(--color-bh-navy-20); }
 .bh-tabs button::after { background: var(--color-bh-navy); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
 .bh-tabs button:hover::after, .bh-tabs button[aria-pressed='true']::after { transform: none; }
@@ -78,12 +78,6 @@
 .bh-answer ol li { counter-increment: step; padding-top: 14px; border-top: 4px solid var(--color-bh-yellow); font-size: 1.1875rem; line-height: 1.45; }
 .bh-answer ol li::before { content: counter(step); display: block; margin-bottom: 6px; color: var(--color-bh-yellow); font-family: var(--bh-display); font-size: 1.5rem; font-weight: 800; }
 
-/* What we take over */
-.bh-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px clamp(28px, 4vw, 64px); margin-top: clamp(36px, 5vw, 72px); }
-.bh-groups h3 { padding-bottom: 20px; }
-.bh-groups dt { padding-top: 20px; border-top: 1px solid var(--color-bh-navy-20); font-weight: 700; font-size: 1.1875rem; }
-.bh-groups dd { padding: 4px 0 20px; color: var(--color-bh-slate); }
-
 /* Work: like folders. The open name is a tab joined to its white sheet; on a phone each case is its own sheet. Text only ever sits on white or light gray. */
 .bh-mist, .bh-work { background: var(--color-bh-mist); }
 .bh-work { scroll-margin-top: 62px; overflow: clip; }
@@ -103,24 +97,17 @@
 .bh-link { display: inline-flex; align-items: center; min-height: 48px; margin-top: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; }
 .bh-link:hover { text-decoration-thickness: 4px; }
 
-/* Who does the work. Dashed boxes are blanks still to fill, on the draft page only. */
-.bh-person { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; gap: clamp(32px, 5vw, 80px); }
-.bh-person-says { max-width: 36em; margin-top: 20px; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); }
-.bh-blank { display: grid; place-items: center; padding: 14px 20px; border: 2px dashed var(--color-bh-slate); border-radius: 8px; color: var(--color-bh-slate); text-align: center; }
-.bh-photo { aspect-ratio: 4 / 5; }
-.bh-hours { display: inline-grid; margin-top: 20px; }
-.bh-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px clamp(20px, 3vw, 40px); margin-top: 40px; }
-.bh-ways li { padding-top: 14px; border-top: 4px solid var(--color-bh-yellow); }
-.bh-ways h3 { margin-bottom: 6px; font-size: 1.375rem; }
-.bh-privacy { margin-top: 32px; font-weight: 600; }
-
 /* How it works */
 .bh-how { border-top: 1px solid var(--color-bh-navy-20); }
 .bh-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px clamp(20px, 3vw, 44px); margin-top: clamp(36px, 5vw, 64px); counter-reset: step; }
 .bh-steps li { counter-increment: step; padding-top: 18px; border-top: 6px solid var(--color-bh-yellow); }
 .bh-steps li::before { content: counter(step); display: block; margin-bottom: 14px; font-family: var(--bh-display); font-size: 1.5rem; font-weight: 800; }
 .bh-steps p { margin-top: 10px; color: var(--color-bh-slate); }
-.bh-payment { margin-top: 44px; font-weight: 600; font-size: 1.25rem; }
+.bh-ways { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; border: 2px solid var(--color-bh-navy); border-radius: 8px; }
+.bh-ways li { padding: 22px 26px; }
+.bh-ways li + li { border-left: 2px solid var(--color-bh-navy); }
+.bh-ways h3 { margin-bottom: 6px; font-size: 1.375rem; }
+.bh-payment { margin-top: 32px; font-weight: 600; font-size: 1.25rem; }
 
 /* The way to the cleaning pages */
 .bh-split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(32px, 6vw, 96px); }
@@ -135,7 +122,7 @@
 .bh-contact h2 { font-size: clamp(3.25rem, 11vw, 9rem); font-weight: 900; letter-spacing: -0.035em; line-height: .9; }
 .bh-contact p { margin-top: 24px; font-size: 1.25rem; }
 .bh-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 24px var(--bh-pad); background: var(--color-bh-navy); color: var(--color-bh-sky); font-size: 1rem; }
-.bh-footer a { text-decoration: underline; text-underline-offset: .25em; }
+.bh-footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .25em; }
 
 @media (max-width: 960px) {
   .bh-hero { grid-template-columns: 1fr; }
@@ -143,12 +130,8 @@
   .bh-scenes { justify-self: start; }
   .bh-steps { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 1000px) {
-  .bh-groups { grid-template-columns: 1fr; }
-  .bh-groups dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
-}
 @media (max-width: 760px) {
-  .bh-split, .bh-answer ol, .bh-person, .bh-ways, .bh-groups dl { grid-template-columns: 1fr; }
+  .bh-split, .bh-answer ol { grid-template-columns: 1fr; }
   .bh-cases { display: block; }
   .bh-case { display: block; margin-top: 12px; border-radius: 10px; background: var(--color-bh-paper); }
   .bh-case h3 button { padding: 18px 20px 18px 16px; border-radius: 10px; color: var(--color-bh-navy); }
@@ -156,11 +139,15 @@
   .bh-case-open { display: none; padding: 0 24px 26px; }
   .bh-case-open[data-open] { display: block; }
   .bh-case-open > p { padding-bottom: 16px; color: var(--color-bh-slate); font: 400 1.125rem/1.45 var(--bh-body); }
-  .bh-photo { aspect-ratio: 4 / 3; }
+  .bh-ways { grid-template-columns: 1fr; }
+  .bh-ways li + li { border-top: 2px solid var(--color-bh-navy); border-left: 0; }
   .bh-actions .bh-btn, .bh-answer .bh-btn { width: 100%; }
 }
 @media (max-width: 480px) {
-  .bh-steps { grid-template-columns: 1fr; }
+  .bh-steps { grid-template-columns: 1fr; gap: 20px; }
+  .bh-steps li { display: grid; grid-template-columns: 34px 1fr; padding-top: 14px; border-top-width: 4px; }
+  .bh-steps li::before { grid-row: span 2; margin: 0; line-height: 1.1; }
+  .bh-steps p { margin-top: 4px; }
   .bh-long { display: none; }
   .bh-short { display: inline; }
 }

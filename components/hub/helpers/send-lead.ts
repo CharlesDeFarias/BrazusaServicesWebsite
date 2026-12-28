@@ -1,3 +1,4 @@
+import type { HubChannel } from '@/lib/validators/hub-lead'
 import type { LeadFields } from './lead-message'
 
 const KEY = 'bh-first-visit'
@@ -17,11 +18,12 @@ export function rememberArrival(): FirstVisit {
 }
 
 /** Emails the lead to us. `keepalive` lets it finish while WhatsApp takes over the screen. */
-export async function sendLead(fields: LeadFields, button: string, lang: string): Promise<boolean> {
+export async function sendLead(fields: LeadFields, channel: HubChannel, button: string, lang: string): Promise<boolean> {
   const arrival = rememberArrival()
   const minutes = Math.round((Date.now() - arrival.at) / 6000) / 10
   const body = {
     ...fields,
+    channel,
     button,
     lang: `${lang} page, ${navigator.language} browser`,
     page: location.pathname,

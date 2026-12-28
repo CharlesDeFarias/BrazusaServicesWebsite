@@ -18,6 +18,14 @@ export type HubItem = { title: string; detail: string }
 
 export type HubCase = { name: string; summary: string; done: string[]; link?: { href: string; label: string }; picture?: { src: string; alt: string } }
 
+export type HubPersonCopy = { name: string; role: string; body: string[]; languages: string; photo: string }
+
+/** `reply` is what we would do first, shown once someone picks anything in the group. */
+export type HubIdeaGroup = { name: string; topic: HubTopic; items: string[]; reply: string }
+
+/** A section with its own offer. `ask` is typed into the message when someone uses its button. */
+export type HubPitch = { title: string; body: string; items: HubItem[]; send: string; ask: string }
+
 export type HubCopy = {
   lang: 'en' | 'pt-BR'
   meta: { title: string; description: string }
@@ -25,37 +33,32 @@ export type HubCopy = {
   header: { otherLanguage: string; otherLanguageShort: string; contact: string }
   hero: { scenes: HubScene[]; lastLine: string; intro: string; tellUs: string; seeWork: string; scenesLabel: string; pileLabel: string }
   asks: { title: string; intro: string; send: string; items: HubAsk[] }
-  services: { title: string; groups: { title: string; items: HubItem[] }[] }
+  why: { title: string; body: string; reasons: HubItem[]; close: string }
+  /** Charles and Vitor get the same space. `photo` and `hours` show only while the page is a draft. */
+  us: { title: string; people: HubPersonCopy[]; more: string; language: string; privacy: string; hours: string }
   work: { title: string; cases: HubCase[] }
-  how: { title: string; steps: HubItem[]; payment: string }
-  person: {
-    title: string
-    body: string[]
-    ways: HubItem[]
-    privacy: string
-    /** Shown only while the page is a draft, in place of what Charles still has to give. */
-    blanks: { photo: string; hours: string }
-  }
+  ideas: { title: string; intro: string; groups: HubIdeaGroup[]; replyTitle: string; send: string; clear: string; note: string }
+  ai: HubPitch & { builtTitle: string; built: string[] }
+  job: HubPitch & { ruleTitle: string; rule: string; inside: string }
+  school: HubPitch & { quote: string; quoteBy: string; rule: string }
+  how: { title: string; steps: HubItem[]; ways: HubItem[]; payment: string }
+  faq: { title: string; items: HubItem[]; other: string }
   doors: { title: string; items: { href: string; name: string; detail: string }[]; other: string }
-  contact: { title: string; body: string; whatsapp: string; call: string; email: string }
+  contact: { title: string; body: string; whatsapp: string; call: string }
   drawer: {
     title: string
     close: string
-    topicLabel: string
-    topics: { key: HubTopic; label: string }[]
-    name: string
     contact: string
+    topicLabel: string
+    optional: string
+    topics: Record<HubTopic, string>
     note: string
-    channelLabel: string
-    channels: Record<HubChannel, string>
+    name: string
     send: Record<HubChannel, string>
     sending: string
-    /** Tells people, before they press, that we get the note at once and what comes with it. */
-    fine: Record<HubChannel, string>
     rather: string
-    call: string
-    errors: { name: string; contact: string; email: string }
-    inMessage: { name: string; topic: string; contact: string }
+    errors: { missing: string; email: string; phone: string }
+    inMessage: { name: string; topics: string; contact: string }
     after: {
       sent: Record<HubChannel, { title: string; body: string }>
       failed: Record<HubChannel, { title: string; body: string }>

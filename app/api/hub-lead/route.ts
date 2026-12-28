@@ -12,7 +12,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   if (typeof trap === 'string' && trap.trim()) return NextResponse.json({ success: true })
 
   const lead = readHubLead(body)
-  if (!lead) return NextResponse.json({ success: false, error: 'A name and a way to reach you are needed' }, { status: 400 })
+  if (!lead) return NextResponse.json({ success: false, error: 'A phone number or an email is needed' }, { status: 400 })
 
   try {
     await sendHubLead(lead, visitFromHeaders(request.headers))

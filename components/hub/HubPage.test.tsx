@@ -13,6 +13,12 @@ describe('hub page before any script runs', () => {
     for (const ask of copy.asks.items) for (const line of [ask.text, ...ask.steps]) expect(html).toContain(line)
   })
 
+  it('shows the email address, so people can write without the drawer', () => {
+    const html = renderToStaticMarkup(<HubPage copy={en} homeHref="/hub" otherLanguageHref="/hub/pt" />)
+    expect(html).toContain('href="mailto:info@brazusa.com"')
+    expect(html).toContain('>info@brazusa.com<')
+  })
+
   it('has one case and one answer open', () => {
     const html = renderToStaticMarkup(<HubPage copy={en} homeHref="/hub" otherLanguageHref="/hub/pt" />)
     expect(html.match(/aria-expanded="true"/g)).toHaveLength(2)
@@ -22,14 +28,16 @@ describe('hub page before any script runs', () => {
   it('gives every contact button a WhatsApp link, so it works before the script loads', () => {
     const html = renderToStaticMarkup(<HubPage copy={en} homeHref="/hub" otherLanguageHref="/hub/pt" />)
     const buttons = html.match(/<a[^>]*aria-haspopup="dialog"[^>]*>/g) ?? []
-    expect(buttons).toHaveLength(en.asks.items.length + 4)
+    expect(buttons).toHaveLength(en.asks.items.length + 7)
     for (const button of buttons) expect(button).toContain('https://wa.me/')
   })
 
-  it('shows the blanks for Charles only on the draft', () => {
+  it('shows the blanks only on the draft', () => {
     const page = (draft: boolean): string => strip(renderToStaticMarkup(<HubPage copy={en} homeHref="/hub" otherLanguageHref="/hub/pt" draft={draft} />))
-    expect(page(true)).toContain(en.person.blanks.photo)
-    expect(page(false)).not.toContain(en.person.blanks.photo)
+    for (const blank of [en.us.hours, ...en.us.people.map((person) => person.photo)]) {
+      expect(page(true)).toContain(blank)
+      expect(page(false)).not.toContain(blank)
+    }
     expect(page(false)).not.toContain('bh-blank')
   })
 })

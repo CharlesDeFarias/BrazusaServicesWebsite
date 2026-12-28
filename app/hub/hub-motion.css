@@ -29,13 +29,14 @@
   @supports (animation-timeline: view()) {
     .bh-root main > * { position: relative; }
     .bh-root main > :not(:last-child) { animation: bh-under linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-    .bh-section h2, .bh-groups dl > div, .bh-door { animation: bh-rise cubic-bezier(.2, .8, .3, 1) both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
-    .bh-groups dl > div, .bh-door { --from: 36px; }
+    .bh-section h2, .bh-why li, .bh-offer-list li, .bh-door { animation: bh-rise cubic-bezier(.2, .8, .3, 1) both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .bh-why li, .bh-offer-list li, .bh-door { --from: 36px; }
     .bh-contact h2 { --from: 120px; }
     .bh-root .bh-steps li { position: relative; border-top-color: transparent; }
     .bh-steps li::after { content: ''; position: absolute; inset: -6px 0 auto; height: 6px; background: var(--color-bh-yellow); transform-origin: left; animation: bh-draw linear both; animation-timeline: view(); animation-range: entry 20% cover 35%; }
   }
 }
+@media (max-width: 480px) { .bh-steps li::after { inset: -4px 0 auto !important; height: 4px !important; } }
 @media (prefers-reduced-motion: reduce) {
   .bh-root * { transition: none !important; }
   html:has(.bh-root) { scroll-behavior: auto; }

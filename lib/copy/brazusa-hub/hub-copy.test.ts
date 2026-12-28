@@ -1,5 +1,4 @@
 import { describe, it, expect } from 'vitest'
-import { HUB_TOPICS } from '@/lib/validators/hub-lead'
 import { en } from './en'
 import { pt } from './pt'
 
@@ -13,7 +12,7 @@ describe('hub copy', () => {
     expect(pt.work.cases.map((c) => c.link?.href)).toEqual(en.work.cases.map((c) => c.link?.href))
     expect(pt.asks.items.map((a) => a.steps.length)).toEqual(en.asks.items.map((a) => a.steps.length))
     expect(pt.asks.items.map((a) => a.topic)).toEqual(en.asks.items.map((a) => a.topic))
-    expect(pt.drawer.topics.map((t) => t.key)).toEqual(en.drawer.topics.map((t) => t.key))
+    expect(pt.ideas.groups.map((g) => [g.topic, g.items.length])).toEqual(en.ideas.groups.map((g) => [g.topic, g.items.length]))
     expect(pt.work.cases.map((c) => c.done.length)).toEqual(en.work.cases.map((c) => c.done.length))
   })
 
@@ -40,8 +39,9 @@ describe('hub copy', () => {
     expect(all).not.toContain('\u2014')
   })
 
-  it.each([['en', en], ['pt', pt]])('offers every topic the lead email knows, and tells people the note is sent when they press (%s)', (_lang, copy) => {
-    expect(copy.drawer.topics.map((t) => t.key)).toEqual([...HUB_TOPICS])
-    expect(copy.drawer.fine.whatsapp).toMatch(/as soon as you press|assim que você toca/)
+  it.each([['en', en], ['pt', pt]])('gives Charles and Vitor the same space, Charles first, and Spanish to Charles only (%s)', (_lang, copy) => {
+    expect(copy.us.people.map((person) => person.name)).toEqual(['Charles', 'Vitor'])
+    expect(copy.us.people.map((person) => person.body.length)).toEqual([2, 2])
+    expect(copy.us.people.map((person) => /spanish|espanhol/i.test(person.languages))).toEqual([true, false])
   })
 })

@@ -1,12 +1,17 @@
-export const HUB_TOPICS = ['business', 'job', 'home', 'family', 'college', 'other'] as const
-export type HubTopic = (typeof HUB_TOPICS)[number]
-export type HubChannel = 'whatsapp' | 'email'
+/** The pills in the contact drawer. The first group is always on show; the rest appear after "something else". */
+export const HUB_MAIN_TOPICS = ['business', 'job', 'home', 'family', 'school', 'ai'] as const
+export const HUB_MORE_TOPICS = ['website', 'office', 'hiring', 'letters', 'bills', 'doctors', 'tech', 'move', 'trip', 'photos', 'research', 'goals', 'language'] as const
+export type HubTopic = (typeof HUB_MAIN_TOPICS)[number] | (typeof HUB_MORE_TOPICS)[number] | 'other'
+/** `direct` is the plain send button. Both ways email us. */
+export type HubChannel = 'whatsapp' | 'direct'
+
+const ALL_TOPICS: HubTopic[] = [...HUB_MAIN_TOPICS, ...HUB_MORE_TOPICS, 'other']
 
 /** What the contact drawer sends: what the person typed, plus what the browser knows about the visit. */
 export type HubLead = {
   name: string
   contact: string
-  topic: HubTopic | ''
+  topics: HubTopic[]
   note: string
   channel: HubChannel
   lang: string
@@ -30,18 +35,24 @@ function line(value: unknown, max = 200): string {
   return typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, max) : ''
 }
 
+/** An email address, or a phone number long enough to call. The one thing every lead needs. */
+export function isReachable(contact: string): boolean {
+  if (contact.includes('@')) return /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>.]{2,}$/.test(contact)
+  return contact.replace(/\D/g, '').length >= 7
+}
+
 /** The lead with every field cleaned, or null when there is no way to answer it. */
 export function readHubLead(body: unknown): HubLead | null {
   if (!body || typeof body !== 'object') return null
   const raw = body as Record<string, unknown>
-  const name = line(raw.name, 120)
   const contact = line(raw.contact)
-  if (!name || !contact) return null
-  if (raw.channel !== 'whatsapp' && raw.channel !== 'email') return null
+  if (!isReachable(contact)) return null
+  if (raw.channel !== 'whatsapp' && raw.channel !== 'direct') return null
+  const picked: unknown[] = Array.isArray(raw.topics) ? raw.topics : []
   return {
-    name,
+    name: line(raw.name, 120),
     contact,
-    topic: HUB_TOPICS.find((topic) => topic === raw.topic) ?? '',
+    topics: ALL_TOPICS.filter((topic) => picked.includes(topic)),
     note: typeof raw.note === 'string' ? raw.note.trim().slice(0, NOTE_MAX) : '',
     channel: raw.channel,
     lang: line(raw.lang, 10),

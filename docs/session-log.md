@@ -9821,3 +9821,4 @@ proceed
 3. *in general want the use cases/examples area more flesheed out as well. this is a great start, now let's make it more fluid/snazzier*
 4. *Build it* (12/28: fuller examples, answers under each line, movement, fonts stored in the repo)
 5. *looks great, build it and push it once its done* (12/28: calmer work section and header, contact drawer with lead email, help with a job or college, who does the work)
+6. *another aspect i think is majorly missing from here is how much of a middleman we can be for all things related to AI usage ...* (12/28: a long list of notes. AI, job and school sections, Charles and Vitor side by side, more case studies, a list to pick from, questions, simpler drawer)

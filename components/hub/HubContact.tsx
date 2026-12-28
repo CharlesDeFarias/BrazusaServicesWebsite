@@ -10,8 +10,8 @@ export default function HubContact({ copy }: { copy: HubCopy }): JSX.Element {
       <h2 id="contact-title">{contact.title}</h2>
       <p>{contact.body}</p>
       <div className="bh-actions">
-        <HubContactLink greeting={greeting} button={`${contact.whatsapp} (bottom of the page)`} channel="whatsapp" className="bh-btn bh-btn-solid">{contact.whatsapp}</HubContactLink>
-        <HubContactLink greeting={greeting} button={`${contact.email} (bottom of the page)`} channel="email" className="bh-btn bh-btn-line">{contact.email}</HubContactLink>
+        <HubContactLink greeting={greeting} button={`${contact.whatsapp} (bottom of the page)`} className="bh-btn bh-btn-solid">{contact.whatsapp}</HubContactLink>
+        <a href={`mailto:${hubContact.email}`} className="bh-btn bh-btn-line">{hubContact.email}</a>
         <a href={`tel:${hubContact.phone}`} className="bh-btn bh-btn-line">{contact.call} {hubContact.phoneDisplay}</a>
       </div>
     </section>

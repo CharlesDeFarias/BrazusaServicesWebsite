@@ -7,7 +7,21 @@ const topicNames: Record<HubTopic, string> = {
   job: 'my job',
   home: 'home',
   family: 'family',
-  college: 'college',
+  school: 'school',
+  ai: 'using AI',
+  website: 'a website',
+  office: 'invoices and books',
+  hiring: 'hiring and payroll',
+  letters: 'letters and forms',
+  bills: 'bills and money',
+  doctors: 'doctors and appointments',
+  tech: 'phones, TV and Wi-Fi',
+  move: 'a move',
+  trip: 'a trip',
+  photos: 'photos',
+  research: 'research and big decisions',
+  goals: 'goals and getting organized',
+  language: 'another language',
   other: 'something else',
 }
 
@@ -34,8 +48,8 @@ export function replyAddress(contact: string): string | undefined {
 }
 
 export function formatHubLead(lead: HubLead, visit: HubVisit): { subject: string; text: string } {
-  const topic = lead.topic ? topicNames[lead.topic] : ''
-  const channel = lead.channel === 'whatsapp' ? 'WhatsApp' : 'Email'
+  const topics = lead.topics.map((topic) => topicNames[topic]).join(', ')
+  const channel = lead.channel === 'whatsapp' ? 'WhatsApp' : 'the site'
   const received = visit.receivedAt.toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' })
   const about: [string, string][] = [
     ['Received', `${received} (Boston time)`],
@@ -50,11 +64,11 @@ export function formatHubLead(lead: HubLead, visit: HubVisit): { subject: string
     ['Device', visit.device],
   ]
   const text = [
-    `Name: ${lead.name}`,
+    lead.name ? `Name: ${lead.name}` : null,
     `Reach them at: ${lead.contact}`,
-    topic && `About: ${topic}`,
-    `Wants to talk on: ${channel}`,
-    lead.channel === 'whatsapp' && 'WhatsApp opened for them with this note typed in. They may not have pressed send, so if nothing arrived there, write first.',
+    topics ? `About: ${topics}` : null,
+    `Sent through: ${channel}`,
+    lead.channel === 'whatsapp' ? 'WhatsApp opened for them with this note typed in. They may not have pressed send, so if nothing arrived there, write first.' : null,
     '',
     'Their note:',
     lead.note || '(they left it empty)',
@@ -63,7 +77,7 @@ export function formatHubLead(lead: HubLead, visit: HubVisit): { subject: string
     ...about.filter(([, value]) => value).map(([label, value]) => `  ${label}: ${value}`),
   ]
   return {
-    subject: `Brazusa lead: ${[lead.name, topic].filter(Boolean).join(', ')} (${channel})`,
-    text: text.filter((part) => part !== false && part !== undefined).join('\n'),
+    subject: `Brazusa lead: ${[lead.name || lead.contact, topics].filter(Boolean).join(', ').slice(0, 120)} (${channel})`,
+    text: text.filter((part) => part !== null).join('\n'),
   }
 }

@@ -2,20 +2,25 @@ import { describe, it, expect } from 'vitest'
 import { readHubLead, type HubLead } from '@/lib/validators/hub-lead'
 import { formatHubLead, replyAddress, visitFromHeaders } from './format-hub-lead'
 
-const lead = readHubLead({ name: 'Dana', contact: '617-555-0142', topic: 'job', note: 'Sundays\nand Mondays', channel: 'whatsapp', page: '/hub', ref: 'pitch-1' }) as HubLead
+const lead = readHubLead({ name: 'Dana', contact: '617-555-0142', topics: ['job', 'ai'], note: 'Sundays\nand Mondays', channel: 'whatsapp', page: '/hub', ref: 'pitch-1' }) as HubLead
 const visit = { place: 'São Paulo, SP, BR', device: 'Phone', receivedAt: new Date('2026-12-28T17:05:00Z') }
 
 describe('formatHubLead', () => {
   const { subject, text } = formatHubLead(lead, visit)
   it('says who, about what and where they want to talk in the subject', () => {
-    expect(subject).toBe('Brazusa lead: Dana, my job (WhatsApp)')
+    expect(subject).toBe('Brazusa lead: Dana, my job, using AI (WhatsApp)')
   })
   it('holds the note as typed and the details of the visit', () => {
     for (const part of ['617-555-0142', 'Sundays\nand Mondays', 'pitch-1', 'São Paulo, SP, BR', 'Dec 28, 2026']) expect(text).toContain(part)
   })
   it('warns that the WhatsApp message may never have been sent', () => {
     expect(text).toContain('may not have pressed send')
-    expect(formatHubLead({ ...lead, channel: 'email' }, visit).text).not.toContain('may not have pressed send')
+    expect(formatHubLead({ ...lead, channel: 'direct' }, visit).text).not.toContain('may not have pressed send')
+  })
+  it('uses the phone or email in the subject when they left no name', () => {
+    const { subject: unnamed, text: body } = formatHubLead({ ...lead, name: '', topics: [] }, visit)
+    expect(unnamed).toBe('Brazusa lead: 617-555-0142 (WhatsApp)')
+    expect(body).not.toContain('Name:')
   })
   it('leaves out lines with nothing to say', () => {
     expect(text).not.toContain('Came from')

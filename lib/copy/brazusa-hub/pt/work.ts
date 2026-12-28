@@ -1,0 +1,91 @@
+import type { HubCopy } from '../types'
+
+// Same facts and same limits as en/work.ts; see the note there.
+export const work: HubCopy['work'] = {
+  title: 'O que já fizemos',
+  cases: [
+    {
+      name: 'Brazusa Cleaning',
+      summary: 'Cuidamos da parte do escritório de uma empresa de limpeza, num aplicativo que fizemos para ela.',
+      done: [
+        'Os invoices saíram do QuickBooks e vieram para as nossas ferramentas',
+        'A maior parte das mensagens do dia a dia com os clientes',
+        'O aplicativo que um cliente grande exige, para as equipes não precisarem lidar com ele',
+        'As listas de limpeza do dia seguinte',
+        'Anúncios de vaga, entrevistas e dias de teste',
+        'As horas da equipe somadas toda semana para o pagamento',
+        'O vai e vem com o contador, o seguro e o banco',
+        'Um site com pedido de orçamento',
+      ],
+      link: { href: '/clean', label: 'Ver a Brazusa Cleaning (em inglês)' },
+    },
+    {
+      name: 'Um dono de negócio, fora do expediente',
+      summary: 'Ele cuida das equipes o dia inteiro. As cartas em casa não esperam.',
+      done: [
+        'Cartas abertas, separadas e escaneadas',
+        'Contas da casa e vencimentos acompanhados',
+        'Cartas do seguro do carro vistas e resolvidas',
+        'Contratos e cartas de imposto lidos e explicados',
+        'Descontos de luz e gás pesquisados',
+        'Plano de internet de casa escolhido',
+      ],
+    },
+    {
+      name: 'A mudança de um casal para o Brasil',
+      summary: 'Duas pessoas, dois países, e muita coisa que precisava acontecer antes.',
+      done: [
+        'Médicos marcados, com alguém junto que fala as duas línguas',
+        'Perguntas escritas antes de cada consulta, e um resumo simples depois',
+        'Papéis preparados, assinados e com notário',
+        'Celulares, planos e uma TV mais simples escolhidos',
+        'Tudo que vai no contêiner numa lista só',
+        'Um carro antigo vendido e contas esquecidas encontradas',
+        'Preços de frete e de passagem comparados',
+      ],
+    },
+    {
+      name: 'Dois alunos de faculdade',
+      summary: 'As provas finais estavam chegando: contabilidade, computação e ciências.',
+      done: [
+        'Provas antigas viraram questões novas para treinar',
+        'Simulados feitos no papel',
+        'Anotações de aula viraram jogo de perguntas',
+        'Excel, uma fórmula de cada vez',
+        'Apresentações ensaiadas em voz alta antes da aula',
+        'Todos os prazos numa lista só',
+      ],
+    },
+    {
+      name: 'Uma mesa numa empresa grande',
+      summary: 'Alguém saiu de licença, e o Charles cobriu o trabalho por dois meses.',
+      done: [
+        'Milhares de fotos conferidas com os registros',
+        'Um relatório por dia, enviado na hora',
+        'Centenas de renovações de aluguel acompanhadas',
+        'Um guia escrito para quem viesse depois',
+      ],
+    },
+    {
+      name: 'Zyon Pro Services',
+      summary: 'Uma empresa de limpeza comercial que precisava de um lugar para mandar os clientes.',
+      done: [
+        'Site escrito, desenhado e feito',
+        'Botão para ligar e formulário de orçamento',
+        'Endereço próprio na internet',
+        'Cadastrado para o Google encontrar',
+      ],
+      link: { href: '/zyon', label: 'Ver o site da Zyon (em inglês)' },
+      picture: { src: '/hub/zyon-site.webp', alt: 'O começo do site da Zyon Pro Services' },
+    },
+    {
+      name: 'Um consultório pequeno',
+      summary: 'A dona cuida dos pacientes. A papelada ia ficando para depois.',
+      done: [
+        'Relatório anual do estado enviado',
+        'Uma lista só com tudo que o negócio precisa manter em dia',
+        'Tudo explicado em áudios curtos, em duas línguas',
+      ],
+    },
+  ],
+}

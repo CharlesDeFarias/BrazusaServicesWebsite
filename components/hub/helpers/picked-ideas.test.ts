@@ -1,0 +1,20 @@
+import { describe, it, expect } from 'vitest'
+import { en } from '@/lib/copy/brazusa-hub/en'
+import { pt } from '@/lib/copy/brazusa-hub/pt'
+import { NOTE_MAX } from '@/lib/validators/hub-lead'
+import { pickedRequest } from './picked-ideas'
+
+describe('pickedRequest', () => {
+  it('types the picks in page order and marks what they are about', () => {
+    expect(pickedRequest(en.ideas, ['Planning a trip', 'Mail and bills', 'A move'])).toEqual({
+      button: 'Send us these',
+      topics: ['home', 'family', 'goals'],
+      note: 'I picked: Mail and bills, A move, Planning a trip',
+    })
+  })
+  it.each([['en', en], ['pt', pt]])('still fits in the note if someone picks everything, and no two picks share a name (%s)', (_lang, copy) => {
+    const all = copy.ideas.groups.flatMap((group) => group.items)
+    expect(new Set(all).size).toBe(all.length)
+    expect(pickedRequest(copy.ideas, all).note?.length).toBeLessThan(NOTE_MAX)
+  })
+})

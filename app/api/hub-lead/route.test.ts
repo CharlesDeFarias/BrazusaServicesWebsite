@@ -6,7 +6,7 @@ vi.mock('resend', () => ({ Resend: class { emails = { send } } }))
 
 import { POST } from './route'
 
-const lead = { name: 'Dana', contact: 'dana@example.com', topic: 'college', note: 'Hi', channel: 'email', page: '/hub' }
+const lead = { name: 'Dana', contact: 'dana@example.com', topics: ['school'], note: 'Hi', channel: 'direct', page: '/hub' }
 const post = (body: unknown): Promise<Response> =>
   POST(new NextRequest('http://localhost/api/hub-lead', { method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body) }))
 
@@ -18,7 +18,7 @@ describe('POST /api/hub-lead', () => {
 
   it('emails the lead, with replies going to the person', async () => {
     expect((await post(lead)).status).toBe(200)
-    expect(send).toHaveBeenCalledWith(expect.objectContaining({ subject: 'Brazusa lead: Dana, college (Email)', replyTo: 'dana@example.com' }))
+    expect(send).toHaveBeenCalledWith(expect.objectContaining({ subject: 'Brazusa lead: Dana, school (the site)', replyTo: 'dana@example.com' }))
   })
   it('refuses a lead nobody could answer', async () => {
     expect((await post({ ...lead, contact: '' })).status).toBe(400)

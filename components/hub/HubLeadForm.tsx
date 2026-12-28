@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type Dispatch, type FormEvent, type JSX, t
 import { hubContact } from '@/lib/copy/brazusa-hub/contact'
 import { messageLink } from '@/lib/copy/brazusa-hub/helpers/message-link'
 import type { HubCopy } from '@/lib/copy/brazusa-hub/types'
-import { NOTE_MAX, type HubChannel } from '@/lib/validators/hub-lead'
-import { fieldErrors, whatsappMessage, type FieldErrors, type LeadFields } from './helpers/lead-message'
+import { HUB_MAIN_TOPICS, HUB_MORE_TOPICS, NOTE_MAX, type HubChannel, type HubTopic } from '@/lib/validators/hub-lead'
+import { contactError, toggleTopic, whatsappMessage, type LeadFields } from './helpers/lead-message'
 import { sendLead } from './helpers/send-lead'
 
 type Props = {
@@ -15,95 +15,79 @@ type Props = {
   button: string
 }
 
-const channels: HubChannel[] = ['whatsapp', 'email']
-
 export default function HubLeadForm({ copy, fields, setFields, button }: Props): JSX.Element {
   const { drawer } = copy
-  const form = useRef<HTMLFormElement>(null)
+  const contact = useRef<HTMLInputElement>(null)
   const result = useRef<HTMLDivElement>(null)
-  const [errors, setErrors] = useState<FieldErrors>({})
+  const [error, setError] = useState<ReturnType<typeof contactError>>(null)
   const [state, setState] = useState<'typing' | 'sending' | 'sent' | 'failed'>('typing')
+  const [channel, setChannel] = useState<HubChannel>('direct')
   const [link, setLink] = useState('')
   const set = (part: Partial<LeadFields>): void => setFields((now) => ({ ...now, ...part }))
+  const more = fields.topics.some((topic) => topic === 'other' || (HUB_MORE_TOPICS as readonly HubTopic[]).includes(topic))
+  const pills: HubTopic[] = [...HUB_MAIN_TOPICS, 'other', ...(more ? HUB_MORE_TOPICS : [])]
 
   useEffect(() => { if (state === 'sent' || state === 'failed') result.current?.focus() }, [state])
 
-  async function submit(event: FormEvent): Promise<void> {
-    event.preventDefault()
+  async function send(by: HubChannel): Promise<void> {
     if (state === 'sending') return
-    const found = fieldErrors(fields)
-    setErrors(found)
-    if (found.name || found.contact) {
-      form.current?.querySelector<HTMLInputElement>(found.name ? '#lead-name' : '#lead-contact')?.focus()
+    const wrong = contactError(fields.contact)
+    setError(wrong)
+    if (wrong) {
+      contact.current?.focus()
       return
     }
     const whatsapp = messageLink(hubContact, whatsappMessage(fields, copy))
     setLink(whatsapp)
+    setChannel(by)
     setState('sending')
-    const sent = sendLead(fields, button, copy.lang)
+    const sending = sendLead(fields, by, button, copy.lang)
     // Opened right away, inside the tap: phones block a window that opens after waiting.
-    if (fields.channel === 'whatsapp' && !window.open(whatsapp, '_blank')) location.assign(whatsapp)
-    const arrived = await sent
-    if (arrived) set({ topic: '', note: '' })
-    setState(arrived ? 'sent' : 'failed')
+    if (by === 'whatsapp' && !window.open(whatsapp, '_blank')) location.assign(whatsapp)
+    const sent = await sending
+    if (sent) setFields((now) => (now === fields ? { ...now, topics: [], note: '' } : now))
+    setState(sent ? 'sent' : 'failed')
   }
 
   if (state === 'sent' || state === 'failed') {
-    const words = drawer.after[state][fields.channel]
+    const words = drawer.after[state][channel]
     return (
       <div ref={result} tabIndex={-1} className="bh-after">
         <h3>{words.title}</h3>
         <p>{words.body}</p>
-        {(fields.channel === 'whatsapp' || state === 'failed') && <a href={link} target="_blank" rel="noopener noreferrer" className="bh-btn bh-btn-yellow">{drawer.after.whatsapp}</a>}
-        {state === 'failed' && <button type="button" className="bh-btn" onClick={() => setState('typing')}>{drawer.after.retry}</button>}
-        {state === 'sent' && <button type="button" className="bh-btn" onClick={() => setState('typing')}>{drawer.after.another}</button>}
+        {(channel === 'whatsapp' || state === 'failed') && <a href={link} target="_blank" rel="noopener noreferrer" className="bh-btn bh-btn-yellow">{drawer.after.whatsapp}</a>}
+        <button type="button" className="bh-btn" onClick={() => setState('typing')}>{state === 'failed' ? drawer.after.retry : drawer.after.another}</button>
       </div>
     )
   }
 
   return (
-    <form ref={form} onSubmit={submit} noValidate>
+    <form onSubmit={(event: FormEvent) => { event.preventDefault(); void send('direct') }} noValidate>
+      <label htmlFor="lead-contact">{drawer.contact}</label>
+      <input ref={contact} id="lead-contact" name="contact" autoComplete="on" autoCapitalize="none" spellCheck={false} required maxLength={200} value={fields.contact} onChange={(e) => { set({ contact: e.target.value }); setError(null) }} aria-invalid={Boolean(error)} aria-describedby={error ? 'lead-contact-error' : undefined} />
+      {error && <p id="lead-contact-error" className="bh-error">{drawer.errors[error]}</p>}
       <fieldset>
-        <legend>{drawer.topicLabel}</legend>
+        <legend>{drawer.topicLabel} <small>{drawer.optional}</small></legend>
         <div className="bh-chips">
-          {drawer.topics.map((topic) => (
-            <label key={topic.key}>
-              <input type="radio" name="topic" value={topic.key} checked={fields.topic === topic.key} onChange={() => set({ topic: topic.key })} />
-              <span>{topic.label}</span>
+          {pills.map((topic) => (
+            <label key={topic}>
+              <input type="checkbox" name="topics" value={topic} checked={fields.topics.includes(topic)} onChange={() => set({ topics: toggleTopic(fields.topics, topic) })} />
+              <span>{drawer.topics[topic]}</span>
             </label>
           ))}
         </div>
       </fieldset>
-      <div className="bh-pair">
-        <div>
-          <label htmlFor="lead-name">{drawer.name}</label>
-          <input id="lead-name" name="name" autoComplete="name" required maxLength={120} value={fields.name} onChange={(e) => set({ name: e.target.value })} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name && 'lead-name-error'} />
-          {errors.name && <p id="lead-name-error" className="bh-error">{drawer.errors.name}</p>}
-        </div>
-        <div>
-          <label htmlFor="lead-contact">{drawer.contact}</label>
-          <input id="lead-contact" name="contact" autoComplete={fields.channel === 'email' ? 'email' : 'tel'} required maxLength={200} value={fields.contact} onChange={(e) => set({ contact: e.target.value })} aria-invalid={Boolean(errors.contact)} aria-describedby={errors.contact && 'lead-contact-error'} />
-          {errors.contact && <p id="lead-contact-error" className="bh-error">{drawer.errors[errors.contact]}</p>}
-        </div>
-      </div>
-      <label htmlFor="lead-note">{drawer.note}</label>
+      <label htmlFor="lead-note">{drawer.note} <small>{drawer.optional}</small></label>
       <textarea id="lead-note" name="note" rows={3} maxLength={NOTE_MAX} value={fields.note} onChange={(e) => set({ note: e.target.value })} />
+      <label htmlFor="lead-name">{drawer.name} <small>{drawer.optional}</small></label>
+      <input id="lead-name" name="name" autoComplete="name" maxLength={120} value={fields.name} onChange={(e) => set({ name: e.target.value })} />
       {/* Bots fill this in. People never see it. */}
       <div className="bh-trap" aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" value={fields.website} onChange={(e) => set({ website: e.target.value })} /></div>
-      <fieldset>
-        <legend>{drawer.channelLabel}</legend>
-        <div className="bh-either">
-          {channels.map((channel) => (
-            <label key={channel}>
-              <input type="radio" name="channel" value={channel} checked={fields.channel === channel} onChange={() => { set({ channel }); setErrors({}) }} />
-              <span>{drawer.channels[channel]}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <button type="submit" className="bh-btn bh-btn-yellow bh-send" disabled={state === 'sending'}>{state === 'sending' ? drawer.sending : drawer.send[fields.channel]}</button>
-      <p className="bh-fine">{drawer.fine[fields.channel]}</p>
-      <p className="bh-fine bh-or-call">{drawer.rather} <a href={`tel:${hubContact.phone}`}>{drawer.call} {hubContact.phoneDisplay}</a></p>
+      <div className="bh-sends">
+        <button type="submit" className="bh-btn bh-btn-yellow" disabled={state === 'sending'}>{state === 'sending' ? drawer.sending : drawer.send.direct}</button>
+        <button type="button" className="bh-btn bh-btn-solid" disabled={state === 'sending'} onClick={() => void send('whatsapp')}>{drawer.send.whatsapp}</button>
+      </div>
+      <p className="bh-or">{drawer.rather} <a href={`tel:${hubContact.phone}`}>{hubContact.phoneDisplay}</a> <a href={`mailto:${hubContact.email}`}>{hubContact.email}</a></p>
     </form>
   )
 }

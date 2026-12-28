@@ -3,7 +3,7 @@ import type { HubCopy } from '@/lib/copy/brazusa-hub/types'
 
 export default function HubDoors({ doors }: Pick<HubCopy, 'doors'>): JSX.Element {
   return (
-    <section className="bh-section bh-mist" aria-labelledby="doors-title">
+    <section className="bh-section" aria-labelledby="doors-title">
       <div className="bh-split">
         <div>
           <h2 id="doors-title">{doors.title}</h2>

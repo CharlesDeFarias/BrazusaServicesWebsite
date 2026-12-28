@@ -18,7 +18,7 @@ export default function HubAsks({ asks, greeting }: Props): JSX.Element {
         {asks.items.map((ask, i) => (
           <li key={ask.text}>
             {ask.steps.length === 0 ? (
-              <HubContactLink greeting={greeting} button={ask.text} topic={ask.topic} className="bh-ask">{ask.text}<MessageIcon /></HubContactLink>
+              <HubContactLink greeting={greeting} button={ask.text} topics={[ask.topic]} className="bh-ask">{ask.text}<MessageIcon /></HubContactLink>
             ) : (
               <>
                 <h3>
@@ -30,7 +30,7 @@ export default function HubAsks({ asks, greeting }: Props): JSX.Element {
                   <ol>
                     {ask.steps.map((step, n) => <li key={step} style={{ '--i': n } as CSSProperties}>{step}</li>)}
                   </ol>
-                  <HubContactLink greeting={greeting} button={`${asks.send}: ${ask.text}`} topic={ask.topic} note={ask.inMessage ? ask.text : undefined} className="bh-btn bh-btn-yellow">{asks.send}</HubContactLink>
+                  <HubContactLink greeting={greeting} button={`${asks.send}: ${ask.text}`} topics={[ask.topic]} note={ask.inMessage ? ask.text : undefined} className="bh-btn bh-btn-yellow">{asks.send}</HubContactLink>
                 </div>
               </>
             )}

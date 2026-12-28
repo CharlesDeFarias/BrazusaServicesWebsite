@@ -1,6 +1,7 @@
 import type { ReactNode, JSX } from 'react'
 import localFont from 'next/font/local'
 import './hub.css'
+import './hub-sections.css'
 import './hub-drawer.css'
 import './hub-motion.css'
 

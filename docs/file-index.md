@@ -21,9 +21,10 @@
 | `components/hub/helpers/` | `use-scenes.ts` turns the scenes at the top of the hub page; `use-one-open.ts` opens one item at a time without the page jumping; `lead-message.ts` the drawer's rules and WhatsApp text; `send-lead.ts` how someone arrived, and the send |
 | `app/api/hub-lead/` | Receives a lead from the hub page's drawer and emails it. Checked by `lib/validators/hub-lead.ts`, worded by `lib/helpers/format-hub-lead.ts`, sent by `lib/integrations/hub-lead-email.ts` |
 | `public/hub/` | Pictures on the hub page: a screenshot of the live /zyon page |
+| `app/hub/hub-sections.css` | Styles for the pitch, the two people, the long list, the three offers and the questions |
 | `app/hub/hub-motion.css` | All movement on the hub page |
 | `app/fonts/` | The site's font files, their licences and who uses them |
-| `lib/copy/brazusa-hub/` | Its words in English and Portuguese, contact details, link and metadata helpers, tests |
+| `lib/copy/brazusa-hub/` | Its words in English and Portuguese (`en/` and `pt/` hold one file per part of the page), contact details, link and metadata helpers, tests |
 | `tsconfig.json` | TypeScript config — strict mode enabled |
 | `vitest.config.ts` | Vitest test runner config |
 | `eslint.config.mjs` | ESLint rules |

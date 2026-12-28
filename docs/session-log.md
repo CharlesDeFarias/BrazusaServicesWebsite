@@ -9797,6 +9797,12 @@ proceed
 8. *it doesnt need a good profile for now. Also the current site ... looks very bland and hard to navigate ... also talks about Jean too much* (12/27: answers: company first; English, Portuguese, Spanish; supplies not by default; daily/weekly/one-time; free on-site estimate; he gets photos; keep the look, richer. Redesign built and committed on the branch as 1f049cf. Removed MeetJean and BrazusaBackingAndServiceArea, folded into ZyonAbout.)
 9. *(12/28 night round, BUTLER order, no deploy)* Production build of the redesign branch checked; handover and decisions updated on the branch. Still waits on Charles's yes to push.
 10. *Push it live* (12/28: rebased onto main adae15c and pushed.)
+11. *(12/28 day round, BUTLER order: "zyon pro landing page needs much better copy")* Copy pass 2 drafted (819db90), copy-review agent run.
+12. *(BUTLER order: understand Zyon and make it its own thing in the network)* Positioning brief held in the seat: websites/zyon/BRIEF-2026-12-28.md.
+13. *(BUTLER order: capability sheet)* /zyon/capabilities built, tested, design-reviewed.
+14. *(BUTLER relayed his yes; held until he confirmed here)* Design brief, his words: "too techy/futuristic/ai-looking/impersonal ... more personal and hands on and a little more old school to reflect Jean himself." Design v2 built on branch c/zyon-design-warm.
+15. *Yes, download them* (Zilla Slab and Libre Franklin into app/fonts; fonts now live in the repo since a Google fetch broke a deploy 12/28).
+16. *Push both live* (copy pass 2 and the capability sheet live, main 3be9408; docs 9cadca7). Design v2 rebased and held for his read.
 
 ## Session: 2026-12-27 (/phoenix, temporary client draft; Claude, BU WEBSITES seat)
 

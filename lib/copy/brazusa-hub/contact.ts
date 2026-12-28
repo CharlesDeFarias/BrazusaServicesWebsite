@@ -1,7 +1,8 @@
 // How people reach Brazusa from the hub page.
 // The phone and email are the ones already public on /clean and /condos.
-// `whatsapp` stays null until Charles says which number should answer it. While
-// it is null, every message button opens a text message to `phone` instead.
+// `whatsapp` is the number Charles chose on 12/28/2026 to answer the message
+// buttons. Set it to null and they go back to text messages (phones) and email
+// (computers).
 export type HubContact = {
   phone: string
   phoneDisplay: string
@@ -13,6 +14,6 @@ export type HubContact = {
 export const hubContact: HubContact = {
   phone: '+17816867189',
   phoneDisplay: '781-686-7189',
-  whatsapp: null,
+  whatsapp: '16175797682',
   email: 'info@brazusa.com',
 }

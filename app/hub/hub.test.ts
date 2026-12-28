@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest'
 import { en } from '@/lib/copy/brazusa-hub/en'
 import { pt } from '@/lib/copy/brazusa-hub/pt'
 import { hubMetadata } from '@/lib/copy/brazusa-hub/helpers/hub-metadata'
+import { hubContact } from '@/lib/copy/brazusa-hub/contact'
+import { messageLink } from '@/lib/copy/brazusa-hub/helpers/message-link'
 import sitemap from '../sitemap'
 
 describe('hub page while it is under review', () => {
@@ -10,5 +12,11 @@ describe('hub page while it is under review', () => {
   })
   it('is not in the sitemap', () => {
     expect(sitemap().some((entry) => entry.url.includes('/hub'))).toBe(false)
+  })
+})
+
+describe('message buttons', () => {
+  it('open WhatsApp on the number Charles chose, with the greeting typed in', () => {
+    expect(messageLink(hubContact, 'Oi')).toBe('https://wa.me/16175797682?text=Oi')
   })
 })

@@ -10,9 +10,9 @@ type Props = {
   emailChildren?: ReactNode
 }
 
-// A text-message link does nothing on most computers. Until there is a WhatsApp
-// number, phones get the text link and computers get an email with the same
-// words. hub.css shows one of the two; the hidden one is out of the tab order.
+// With a WhatsApp number every device gets the same link. Without one, a
+// text-message link does nothing on most computers, so phones get the text link
+// and computers get an email with the same words. hub.css shows one of the two; the hidden one is out of the tab order.
 export default function HubMessageLink({ message, className, children, emailChildren }: Props): JSX.Element {
   const primary = messageLink(hubContact, message)
   if (hubContact.whatsapp) return <a href={primary} className={className}>{children}</a>

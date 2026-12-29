@@ -86,7 +86,7 @@ Built as 1f049cf, rebased onto main adae15c as c961624 and f86eeb4, pushed on Ch
 - Before the push, after the rebase: 123/123 tests, tsc clean, production build passes. Live check 12/28: page 200,
   canonical intact, link-preview card 200 image/png, contactzyon.com lands on the page, new header and hero render.
 
-## Design v2: warm and old school (built 2026-12-28, branch `c/zyon-design-warm`, NOT live)
+## Design v2: warm and old school (built 2026-12-28, LIVE 2026-12-28 on Charles's yes after a second look at the real v2)
 
 His words 12/28: "too techy/futuristic/ai-looking/impersonal ... professional and modern, but should feel more personal
 and hands on and a little more old school to reflect Jean himself." Held for his read; it sits on top of copy pass 2 and the
@@ -114,6 +114,23 @@ capability sheet, which ship separately on his click.
 - The capability sheet follows suit: a green header band, paper body and brick labels. It still fits one Letter page.
 - Not changed: copy, layout structure and every section's content. The design and the words can each be judged on
   their own.
+- Preview gotcha (12/28): after switching branches the dev server kept serving v1's colors with v2's fonts until it was
+  restarted. If the page looks half-changed, restart `npm run dev` before judging it.
+
+## Lessons from the Brazusa Cleaning site (2026-12-28, Charles picked all four; LIVE with v2)
+
+Compared `/` and `/condos` with /zyon. Taken over:
+- schema.org `LocalBusiness` data (`lib/copy/zyon-pro/structured-data.ts`), built from the page copy: name, phone, email,
+  towns, services, founding date, languages. No address (Jean's home), no ratings or prices. Google's local rich result
+  wants an address, so expect a warning in its Rich Results Test; that is accepted for a service-area business.
+- "What sets the price" list under The details: size, how often, when, how much cleaning, whose supplies. No numbers.
+- Thank-you says "The owner will get back to you": a real person, but not Jean by name (company first, 12/27) and no
+  reply-time promise until Jean confirms one.
+- Towns: Boston, Norwood, North Reading plus Dedham, Westwood, Canton, Walpole, Needham, Quincy.
+Not taken (needs Jean): Google rating and reviews, named case studies with prices, a trial month or no-contract offer,
+a same-day reply promise, real photos. Brazusa's own gaps seen on the way (no FAQ, no text link, `/` and `/clean`
+duplicate with a generic title, quote drawer without a spam trap or dialog roles, no structured data) belong to the
+Brazusa site, not this page.
 
 ## Open
 

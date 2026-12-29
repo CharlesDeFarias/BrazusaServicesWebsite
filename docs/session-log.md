@@ -9803,6 +9803,7 @@ proceed
 14. *(BUTLER relayed his yes; held until he confirmed here)* Design brief, his words: "too techy/futuristic/ai-looking/impersonal ... more personal and hands on and a little more old school to reflect Jean himself." Design v2 built on branch c/zyon-design-warm.
 15. *Yes, download them* (Zilla Slab and Libre Franklin into app/fonts; fonts now live in the repo since a Google fetch broke a deploy 12/28).
 16. *Push both live* (copy pass 2 and the capability sheet live, main 3be9408; docs 9cadca7). Design v2 rebased and held for his read.
+17. *Capability sheet for Brazusa Cleaning too (note to bu cleaning); new design looks good; compare with the Brazusa Cleaning site before finishing tonight.* Handoff HO-FBUW502 to brazusa-ops. Found the preview stale (v2 fonts on v1 colors) and restarted it; he confirmed the real v2. He picked all four lessons (search data, price factors, owner reply, more towns); built test-first, design-reviewed, pushed with v2.
 
 ## Session: 2026-12-27 (/phoenix, temporary client draft; Claude, BU WEBSITES seat)
 

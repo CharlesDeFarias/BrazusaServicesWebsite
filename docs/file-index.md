@@ -139,6 +139,8 @@ Zyon Pro Services page (`/zyon`), `zy-` tokens only:
 | `lib/copy/zyon-pro/faq.ts` | /zyon FAQ questions and answers |
 | `lib/copy/zyon-pro/photos.ts` | Photo slots (crew, job strip); empty slots show graphics, never placeholders |
 | `lib/copy/zyon-pro/capabilities.ts` | Capability statement copy (services, company data with state ID and NAICS 561720, insurance, contact); header lists sources and what is left out |
+| `lib/copy/zyon-pro/structured-data.ts` | schema.org LocalBusiness JSON-LD for /zyon, built from the page copy; never an address, rating or price |
+| `lib/copy/zyon-pro/structured-data.test.ts` | JSON-LD rules: canonical URL, same phone and email as the page, no address, every town and service, nothing beyond the record |
 | `lib/copy/zyon-pro/capabilities.test.ts` | Sheet rules: no em dash, no home address, no client names, no registration not yet held, NAICS and state ID present, same contact as the page |
 
 ### Integrations

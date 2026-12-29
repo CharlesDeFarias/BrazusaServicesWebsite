@@ -32,6 +32,18 @@ export default function ZyonSchedules(): JSX.Element {
             ))}
           </dl>
         </div>
+
+        <div className="mt-10 grid lg:grid-cols-[14rem_1fr] gap-4 lg:gap-16">
+          <h3 className="font-zy-display font-extrabold uppercase text-2xl text-zy-ink">{schedulesCopy.priceFactorsTitle}</h3>
+          <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3">
+            {schedulesCopy.priceFactors.map((factor) => (
+              <li key={factor} className="flex gap-3 leading-relaxed text-zy-ink">
+                <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 bg-zy-signal-text" />
+                {factor}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )

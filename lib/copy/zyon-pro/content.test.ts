@@ -29,6 +29,24 @@ describe('Zyon page copy rules', () => {
     expect(pageStrings.filter((line) => /thatch/i.test(line))).toEqual([])
   })
 
+  // Charles 12/28 (from the Brazusa comparison): a real person answers, but no
+  // reply-time promise until Jean confirms one.
+  it('says the owner replies, without promising a reply time', () => {
+    expect(content.quoteRequestFormCopy.successBody).toMatch(/\bowner\b/)
+    expect(content.quoteRequestFormCopy.successBody).not.toMatch(/same day|within|minutes|hours/i)
+  })
+
+  it('explains what sets the price without quoting numbers', () => {
+    expect(content.schedulesCopy.priceFactors.length).toBeGreaterThanOrEqual(4)
+    expect(collectVisibleStrings(content.schedulesCopy.priceFactors).filter((line) => /\$|\d/.test(line))).toEqual([])
+  })
+
+  it('lists the towns Charles approved on 12/28', () => {
+    expect(content.serviceAreaCopy.towns).toEqual(
+      expect.arrayContaining(['Boston', 'Norwood', 'North Reading', 'Dedham', 'Westwood', 'Canton', 'Walpole', 'Needham', 'Quincy']),
+    )
+  })
+
   it('keeps the contact details Jean gave', () => {
     expect(zyonContact.phoneHref).toBe('tel:+16173084448')
     expect(zyonContact.email).toBe('jeanlfarias@hotmail.com')

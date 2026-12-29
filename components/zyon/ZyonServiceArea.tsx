@@ -13,8 +13,14 @@ export default function ZyonServiceArea(): JSX.Element {
             {serviceAreaCopy.headline}
           </h2>
         </div>
-        <p className="font-zy-display font-semibold uppercase text-2xl sm:text-3xl leading-tight">
-          {serviceAreaCopy.towns.join(' \u00B7 ')}
+        <p className="font-zy-display font-semibold uppercase text-xl sm:text-2xl leading-snug">
+          {/* Each town stays on one line ("North Reading" must not split); lines break only between towns */}
+          {serviceAreaCopy.towns.map((town, index) => (
+            <span key={town}>
+              {index > 0 && <span aria-hidden="true">{'\u00A0\u00B7 '}</span>}
+              <span className="whitespace-nowrap">{town}</span>
+            </span>
+          ))}
           <span className="block mt-1 normal-case font-zy-body font-medium text-lg">{serviceAreaCopy.rest}</span>
         </p>
         <p className="font-medium lg:max-w-[14rem]">{serviceAreaCopy.note}</p>

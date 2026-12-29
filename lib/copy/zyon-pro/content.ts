@@ -124,6 +124,16 @@ export const schedulesCopy = {
     { label: 'Pricing', body: 'A clear price after the free on-site estimate. Bigger jobs get a better rate.' },
     { label: 'Paperwork', body: 'A certificate of insurance (liability and workers\u2019 comp) and a W-9 before the first shift.' },
   ],
+  // Charles 12/28, from the Brazusa comparison: say what moves the price,
+  // never a number (prices come from the on-site estimate).
+  priceFactorsTitle: 'What sets the price',
+  priceFactors: [
+    'How big the space is',
+    'How often we clean',
+    'When we clean: days, nights or after hours',
+    'How much cleaning it needs',
+    'Whose supplies we use',
+  ],
 } as const
 
 export const howItWorksCopy = {
@@ -156,7 +166,8 @@ export const aboutCopy = {
 export const serviceAreaCopy = {
   eyebrow: 'Service area',
   headline: 'Greater Boston.',
-  towns: ['Boston', 'Norwood', 'North Reading'],
+  // Charles 12/28 approved the towns around Norwood and Boston beyond the first three.
+  towns: ['Boston', 'Norwood', 'North Reading', 'Dedham', 'Westwood', 'Canton', 'Walpole', 'Needham', 'Quincy'],
   rest: 'and the towns around them',
   note: 'Farther out? Ask. We travel for the right job.',
 } as const
@@ -167,7 +178,8 @@ export const quoteRequestFormCopy = {
   intro: 'A few details is enough. We\u2019ll get back to you to set up the free on-site estimate.',
   prefer: 'Rather talk now?',
   successTitle: 'Got it. Thank you.',
-  successBody: 'We\u2019ll be in touch. If it\u2019s urgent, call or text 617-308-4448.',
+  // "The owner", not Jean by name: company first (12/27). No reply-time promise until Jean confirms one.
+  successBody: 'The owner will get back to you to set up the free estimate. If it\u2019s urgent, call or text 617-308-4448.',
   errorMessage: 'Something went wrong. Please call or text 617-308-4448.',
   submitLabel: 'Request my free estimate',
 } as const

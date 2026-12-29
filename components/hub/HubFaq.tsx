@@ -5,7 +5,7 @@ import { PlusIcon } from './HubIcons'
 
 export default function HubFaq({ faq, greeting }: Pick<HubCopy, 'faq' | 'greeting'>): JSX.Element {
   return (
-    <section id="faq" className="bh-section bh-mist" aria-labelledby="faq-title">
+    <section id="faq" className="bh-section bh-quiet" aria-labelledby="faq-title">
       <div className="bh-faq">
         <div>
           <h2 id="faq-title">{faq.title}</h2>

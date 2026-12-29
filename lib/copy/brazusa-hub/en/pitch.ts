@@ -1,43 +1,21 @@
 import type { HubCopy } from '../types'
 
-// Why it works, who does it, and the three kinds of help that need explaining.
+// Why it works, who does it, and the kinds of help that need explaining.
 // Facts about Charles and Vitor were checked against Charles's records on
 // 12/28/2026. Do not add job titles, results, hours saved or prices.
-export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school' | 'creative'> = {
-  why: {
-    title: 'More than an assistant',
-    body: 'An assistant has two hands and so many hours in a day. With us you get a small team of real people, and whatever tool the job calls for.',
-    reasons: [
-      { title: 'One of us can show up', detail: 'Charles doesn’t work a nine to five. He can sit at your kitchen table on a Tuesday, or spend a whole day on one problem.' },
-      { title: 'One of us keeps it moving', detail: 'Vitor works online from Brazil and stays on top of the daily things. If a job needs more hands, we bring in someone who fits.' },
-      { title: 'We start where you are', detail: 'A notebook, WhatsApp, a drawer full of mail. You don’t have to change how you do things for us to begin. We work your way first, then make it better a step at a time.' },
-      { title: 'We use the right tool for each job', detail: 'Sometimes that’s a phone call, a spreadsheet or a drive across town. Sometimes it’s an app we built, or AI. A person decides, and a person checks the result.' },
-    ],
-    close: 'That’s how a small team can take on this much, for less than hiring someone full time.',
-  },
-  us: {
-    title: 'Charles and Vitor',
-    body: [
-      'We’re partners, and we’ve worked together since January 2023. Charles is in Greater Boston and can show up in person. Vitor is in Brazil and keeps everything moving online.',
-      'We were building things before AI. Charles wrote software at Wayfair, then ran the operations of a cleaning company. Vitor comes from programming and data, and built the database that company runs on.',
-    ],
-    languages: 'Between us we speak English, Portuguese and Spanish. You speak something else? We use AI to translate, and when the work is steady we can bring in someone who speaks your language.',
-    hours: 'We answer 24/7, every day of the year.',
-    privacy: 'What you hand us stays yours. Only the people working on it see it.',
-    team: 'Our team grew this year. Clara, Vitor’s sister, makes sure each day’s jobs are checked and closed out, and we plan to keep growing.',
-    photo: 'A photo of the two of us goes here',
-  },
-  ai: {
-    title: 'People do the work. AI is just one of our tools.',
-    body: 'A person reads your message, does the thinking and checks everything before you see it. AI sits in the toolbox, next to the phone and the spreadsheet.',
-    turn: 'Everyone says it will change the world, and you’re still asking it things you could ask Google. We stand in between: you say what you need in plain words, and we get the good out of it for you.',
-    before: 'This company was the plan before AI. The idea was always a small team of good people in different countries, paid and treated well, with real work in front of them instead of hours to fill. That’s how good help stays affordable. It’s still the plan, and AI is one more tool in their hands.',
+export const pitch: Pick<HubCopy, 'more' | 'us' | 'job' | 'school' | 'creative'> = {
+  more: {
+    title: 'More than an assistant. Much more than AI.',
+    body: 'You get a small team of real people, and whatever tool the job calls for. A person reads your message, does the thinking and checks the work before you see it. AI is just one of our tools, next to the phone and the spreadsheet.',
     items: [
-      { title: 'We use it for you', detail: 'Send a voice note. We pick the right tool, do the work and check what comes back.' },
-      { title: 'We set it up with you', detail: 'On your own phone or computer, with your own kind of work. You leave knowing what to ask it.' },
-      { title: 'We build with it', detail: 'A website, a small app, a spreadsheet that fills itself in. We made these before AI, and now we make them faster.' },
-      { title: 'We tell you when not to', detail: 'Some things shouldn’t go into an AI, and sometimes it’s wrong and sounds sure. We know where to look.' },
+      { title: 'We start where you are', detail: 'A notebook, WhatsApp, a drawer full of mail. You don’t have to change how you do things for us to begin. We work your way first, then make it better a step at a time.' },
+      { title: 'The right tool for each job', detail: 'Sometimes that’s a phone call, a spreadsheet or a drive across town. Sometimes it’s an app we built, or AI. A person decides.' },
+      { title: 'We make tools just for you', detail: 'A dashboard, a small app, one page that shows only what you need today. When things get too complicated, we build you a simpler way to see them.' },
+      { title: 'We use AI so you don’t have to', detail: 'Send a voice note. We pick the tool, do the work and check what comes back.' },
+      { title: 'Or we set it up with you', detail: 'On your own phone or computer, with your own kind of work. You leave knowing what to ask it.' },
+      { title: 'We tell you when not to use it', detail: 'Some things shouldn’t go into an AI, and sometimes it’s wrong and sounds sure. We know where to look.' },
     ],
+    turn: 'Everyone says AI will change the world, and you’re still asking it things you could ask Google. We stand in between: you say what you need in plain words, and we get the good out of it for you.',
     builtTitle: 'Things we’ve built and use',
     built: [
       'The app a cleaning company runs its days on',
@@ -47,8 +25,23 @@ export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school' | 'crea
       'An app for sorting over 30,000 of our own family photos',
       'Websites, this one included',
     ],
+    close: 'That’s how a small team can take on this much, for less than hiring someone full time.',
     send: 'Ask us about AI',
     ask: 'I’d like help with AI.',
+  },
+  us: {
+    title: 'Charles and Vitor',
+    body: 'We’re partners, and we’ve worked together since January 2023. We were building software before AI. So when the tool you need doesn’t exist, or the one you have got too complicated, we can make you a better one.',
+    people: [
+      { title: 'Charles shows up', detail: 'He’s in Greater Boston and doesn’t work a nine to five. He can sit at your kitchen table on a Tuesday, or spend a whole day on one problem. He worked in software engineering at Wayfair, then ran the operations of a cleaning company.' },
+      { title: 'Vitor keeps it moving', detail: 'He works online from Brazil and stays on top of the daily things. He comes from programming and data, and built the database that cleaning company runs on.' },
+      { title: 'Clara closes the day', detail: 'Our team grew this year. Clara, Vitor’s sister, makes sure each day’s jobs are checked and closed out. If a job needs more hands, we bring in someone who fits.' },
+    ],
+    before: 'This company was the plan before AI. The idea was always a small team of good people in different countries, paid and treated well, with real work in front of them instead of hours to fill. That’s how good help stays affordable. It’s still the plan, and AI is one more tool in their hands.',
+    languages: 'Between us we speak English, Portuguese and Spanish. You speak something else? We use AI to translate, and when the work is steady we can bring in someone who speaks your language.',
+    hours: 'We answer 24/7, every day of the year.',
+    privacy: 'What you hand us stays yours. Only the people working on it see it.',
+    photo: 'A photo of the two of us goes here',
   },
   job: {
     title: 'Too much on your desk?',

@@ -127,7 +127,7 @@
 
   /* ─────────────────────────────────────────────────────────────
      Brazusa hub (/hub, meant to become the home page), `bh-` namespaced.
-     The logo's own yellow and navy, with its green as "done".
+     Yellow and navy, with green as "done". app/hub/hub-theme.css gives each color its job.
      Does NOT touch the locked cleaning palette.
      ───────────────────────────────────────────────────────────── */
   --color-bh-yellow:      #FFC727; /* hero and contact fields, hover fills */
@@ -141,6 +141,15 @@
   --color-bh-navy-20:     rgba(10, 31, 51, 0.20); /* hairlines on light, shadows */
   --color-bh-navy-60:     rgba(10, 31, 51, 0.60); /* behind the contact drawer */
   --color-bh-red:         #B3261E; /* what is missing in the contact drawer */
+  --color-bh-night:       #0B1622; /* the dark look: page */
+  --color-bh-night-deep:  #060E17; /* the dark look: sections set apart */
+  --color-bh-night-quiet: #101F30; /* the dark look: quiet sections */
+  --color-bh-night-card:  #1A2E45; /* the dark look: sheets and cards */
+  --color-bh-cream:       #F1F5F9; /* the dark look: text */
+  --color-bh-fog:         #AFC0D0; /* the dark look: secondary text */
+  --color-bh-white-18:    rgba(255, 255, 255, 0.18); /* the dark look: hairlines */
+  --color-bh-leaf:        #5CCB93; /* the dark look: done marks */
+  --color-bh-coral:       #FFA396; /* the dark look: what is missing in the contact drawer */
 }
 
 html {

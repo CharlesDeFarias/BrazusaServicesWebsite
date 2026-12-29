@@ -1,35 +1,58 @@
 /* The contact drawer: from the right on a computer, the whole screen on a phone. */
 
-.bh-drawer { position: fixed; inset: 0 0 0 auto; width: min(540px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--color-bh-paper); color: var(--color-bh-navy); font-size: 1.0625rem; line-height: 1.45; }
+.bh-drawer { position: fixed; inset: 0 0 0 auto; width: min(540px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--page); color: var(--ink); font-size: 1.0625rem; line-height: 1.45; }
 .bh-drawer::backdrop { background: var(--color-bh-navy-60); }
 html:has(.bh-drawer[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .bh-drawer-in { min-height: 100%; padding: clamp(16px, 3vw, 32px) clamp(20px, 4vw, 40px) 32px; }
 .bh-drawer-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .bh-root .bh-drawer h2 { font-size: clamp(1.875rem, 4vw, 2.5rem); animation: none; }
 .bh-root .bh-drawer h2:focus-visible, .bh-root .bh-after:focus-visible { outline: none; }
-.bh-close { display: grid; flex: none; place-items: center; width: 48px; height: 48px; margin-right: -12px; border-radius: 6px; cursor: pointer; }
-.bh-close:hover { background: var(--color-bh-mist); }
+.bh-close { display: grid; flex: none; place-items: center; width: 48px; height: 48px; margin-right: -12px; border-radius: 6px; }
+.bh-close:hover { background: var(--quiet); }
 .bh-close svg { width: 24px; height: 24px; }
 
 /* A legend ignores its own top margin, so its fieldset carries it. */
 .bh-drawer fieldset { margin-top: 18px; }
 .bh-drawer legend { margin-top: 0 !important; }
 .bh-drawer :is(legend, label[for]) { display: block; margin: 18px 0 7px; font-weight: 600; }
-.bh-drawer :is(input:not([type='checkbox']), textarea) { display: block; width: 100%; padding: 11px 14px; border: 1.5px solid var(--color-bh-slate); border-radius: 6px; background: var(--color-bh-paper); font-size: 1.0625rem; line-height: 1.45; }
+.bh-drawer :is(input:not([type='checkbox']), textarea) { display: block; width: 100%; padding: 11px 14px; border: 1.5px solid var(--soft); border-radius: 6px; background: var(--quiet); color: var(--ink); font-size: 1.0625rem; line-height: 1.45; }
+[data-theme='gold'] .bh-drawer :is(input:not([type='checkbox']), textarea) { background: var(--page); }
 .bh-drawer textarea { resize: vertical; }
-.bh-drawer [aria-invalid='true'] { border-color: var(--color-bh-red); }
-.bh-error { margin-top: 6px; color: var(--color-bh-red); font-size: 1rem; font-weight: 600; }
+.bh-drawer [aria-invalid='true'] { border-color: var(--wrong); }
+.bh-error { margin-top: 6px; color: var(--wrong); font-size: 1rem; font-weight: 600; }
 .bh-trap { position: absolute; left: -9999px; }
 
-.bh-drawer small { color: var(--color-bh-slate); font-size: .9375rem; font-weight: 400; }
+/* What they ticked on the page, and the way back to tick more */
+.bh-list { margin-top: 14px; }
+.bh-root .bh-list h3 { font-family: var(--bh-body); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; }
+.bh-list ul { margin-top: 6px; border: 1.5px solid var(--line); border-radius: 6px; }
+.bh-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-left: 14px; line-height: 1.3; }
+.bh-list li + li { border-top: 1px solid var(--line); }
+.bh-list button { display: grid; flex: none; place-items: center; width: 44px; height: 44px; color: var(--soft); }
+.bh-list button:hover { color: var(--ink); }
+.bh-list svg { width: 16px; height: 16px; }
+.bh-list > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+
+/* Topics. Real checkboxes underneath, so the keyboard and screen readers work. */
+.bh-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.bh-chips label { position: relative; }
+.bh-chips input { position: absolute; inset: 0; opacity: 0; }
+.bh-chips span { display: block; padding: 9px 15px; border-radius: 99px; background: var(--card); font-weight: 600; line-height: 1.5; cursor: pointer; transition: background-color .15s, color .15s; }
+[data-theme='gold'] .bh-chips span { background: var(--quiet); }
+.bh-chips label:hover span { box-shadow: inset 0 0 0 2px var(--soft); }
+.bh-chips :checked + span, [data-theme='gold'] .bh-chips :checked + span { background: var(--ink); color: var(--page); }
+.bh-chips :focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.bh-drawer small { color: var(--soft); font-size: .9375rem; font-weight: 400; }
 .bh-sends { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
-.bh-sends .bh-btn { padding-inline: 12px; font-size: 1.0625rem; cursor: pointer; }
+.bh-sends .bh-btn { padding-inline: 12px; font-size: 1.0625rem; }
+.bh-sends .bh-btn[type='button'] { border-color: var(--edge); background: none; color: var(--ink); }
+.bh-sends .bh-btn[type='button']:hover { border-color: var(--ink); }
 .bh-sends .bh-btn:disabled { opacity: .6; cursor: default; }
-.bh-drawer .bh-btn-yellow:hover { background: var(--color-bh-navy); border-color: var(--color-bh-navy); color: var(--color-bh-yellow); }
-.bh-or { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--color-bh-navy-20); color: var(--color-bh-slate); }
-.bh-or a { display: inline-block; margin-right: 14px; padding-block: 8px; color: var(--color-bh-navy); font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+.bh-or { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--soft); }
+.bh-or a { display: inline-block; margin-right: 14px; padding-block: 8px; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
 .bh-after { display: grid; gap: 16px; margin-top: 40px; }
-.bh-after .bh-btn { width: 100%; cursor: pointer; }
+.bh-after .bh-btn { width: 100%; }
 
 @media (max-width: 380px) {
   .bh-sends { grid-template-columns: 1fr; }

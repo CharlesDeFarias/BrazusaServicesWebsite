@@ -25,6 +25,18 @@ export function PlusIcon(): JSX.Element {
   )
 }
 
+export function PlayIcon(): JSX.Element {
+  return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg>
+}
+
+export function ListenIcon(): JSX.Element {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+      <path d="M4 10v4M8.5 6v12M13 9v6M17.5 4v16M21.5 10v4" />
+    </svg>
+  )
+}
+
 export function CloseIcon(): JSX.Element {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">

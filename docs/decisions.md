@@ -318,9 +318,9 @@ When a decision is made, add it here before the session ends. Format:
 **Decision:** `/hub` (English), `/hub/pt` (Portuguese) and `/hub/es` (Spanish) hold the candidate for the new brazusa.com home page: the Brazusa Services front page, for business owners and families (Charles, 12/27/2026).
 **Why:** `/` shows the cleaning page, which also lives at `/clean`. The home page should show everything Brazusa does. It is reviewed at its own address first; `/` changes only on Charles's separate yes.
 **Constraints:** Unlisted until then (`noindex`, not in the sitemap). Own `bh-` tokens, `app/hub/hub.css` and fonts; it does not touch the cleaning palette. Words live in `lib/copy/brazusa-hub/`, one file per language, kept in step by a test. No claim of being registered, insured, vetted, no years, client counts, reviews or prices. `contact.ts` holds the phone, email and WhatsApp number Charles chose 12/28/2026. Case list approved by Charles 12/28/2026: people in it are never named.
-**Movement (12/28/2026):** all of it is in `app/hub/hub-motion.css` and off for people who ask their device for less motion. The top of the page turns through seven scenes once, then rests; picking a scene stops it. Sections slide over each other only in browsers with scroll-driven animations; others scroll normally.
+**Movement (12/28/2026):** all of it is in `app/hub/hub-motion.css` and off for people who ask their device for less motion. The top of the page turns through seven tabs once, then rests; picking a tab or using a line stops it. Titles and cards rise as they come in, only in browsers with scroll-driven animations. Sections no longer slide over each other: with the tighter spacing that hid the end of a section.
 
-**Decision:** The hub page separates what was done from what could be done (Charles, 12/28/2026). In "Work we've done", `done` lines are finished work, checked against records. `planned` lines are worded as finished so the draft shows where the page is going (Charles, 12/28/2026). They show only while the page is a `draft`, under the line "A draft for planning."; without `draft` they disappear. Move a line to `done` once it is true. The long list under it (`HubIdeas`) is what people can ask for, and says so. Picks get a prepared reply per group; no AI runs on the page.
+**Decision:** The hub page separates what was done from what could be done (Charles, 12/28/2026). In "Work we've done", `done` lines are finished work, checked against records. `planned` lines are worded as finished so the draft shows where the page is going (Charles, 12/28/2026). They show only while the page is a `draft`; without `draft` they disappear. Charles had the note above the list removed 12/28/2026, so nothing on the draft says which lines are planned: the page must lose `draft`, or those lines must be true, before it goes to the public. Move a line to `done` once it is true. The long list under it (`HubIdeas`) is what people can ask for, and says so. Picks get a prepared reply per group; no AI runs on the page.
 **Why:** The list has to be long enough for people to find themselves in it without claiming work that never happened.
 **Constraints:** No results, grades, hours saved, prices or client names in either. No legal, immigration, tax, benefits or medical advice. A smarter version that answers typed questions needs its own decision (cost, privacy, wrong answers).
 
@@ -332,7 +332,7 @@ When a decision is made, add it here before the session ends. Format:
 **Why:** Resend returns a refused email instead of throwing it, so the quote form could show success for an email nobody got.
 **Constraints:** Any new email goes through the same check.
 
-**Decision:** AI, help with a job and school are sections with their own address: `/hub#ai`, `/hub#job`, `/hub#school`.
+**Decision:** Sections have their own address, listed in the menu bar (`nav.items`): `/hub#ai` (more than an assistant, more than AI), `/hub#us`, `/hub#work`, `/hub#ideas`, `/hub#job`, `/hub#school` and the rest. One case is `/hub#case-<id>` and one part of the long list is `/hub#ideas-<topic>`; both open when linked.
 **Why:** A pitch can link straight to the part that is about that person.
 **Constraints:** Keep the ids. The job section keeps the company's rules next to the offer.
 
@@ -340,7 +340,14 @@ When a decision is made, add it here before the session ends. Format:
 **Why:** With WhatsApp, people often open the app and never press send. So the same press emails the lead first (`/api/hub-lead`), with details of the visit, and WhatsApp opens with the note typed in.
 **Constraints:** The WhatsApp button just says "Send on WhatsApp" (Charles, 12/28/2026); the screen after it says we have the note. No IP address is kept. The email goes to the inbox that gets quote requests; nothing is written to Airtable or the Sheet. Resend returns a failed send instead of throwing, so `hub-lead-email.ts` checks for it. Before the page's script loads, the buttons are plain WhatsApp links.
 **Pitch links:** add `?ref=some-name` to the address and the lead email says which link brought the person. Do not put a person's name in it: they can see it.
-**Draft blanks:** `draft` on `HubPage` shows dashed boxes for Charles's photo and hours. The home page must not pass it.
+**Draft blanks:** `draft` on `HubPage` shows dashed boxes for the logo, the video, the audio, the photo and case details not written yet. The home page must not pass it.
+
+**Decision:** The hub page has two looks, dark by default and the yellow one behind a small switch (Charles, 12/28/2026).
+**Why:** He found the all-yellow page too much. He wants both while he decides.
+**How to apply:** `app/hub/hub-theme.css` says what each color does in each look. Styles use those names, never a `--color-bh-` token directly for text or backgrounds. The choice is kept in the browser's local storage; a small script in the layout applies it before the page is drawn.
+
+**Decision:** One list follows people through the hub page. Lines at the top, on the plate and in the long list have a box that adds them to it and words that open them (`HubRow`, `HubPicks`). Every contact button brings the list into the drawer (Charles, 12/28/2026).
+**Constraints:** The list goes at the top of the note, so the email and WhatsApp needed no change. If it runs too long, the end of the list becomes a count; what the person typed is never cut. A longer form with more to fill in is planned for after the first finished version.
 
 **Decision:** Fonts are files in `app/fonts/`, loaded with `next/font/local`, on every page (Charles, 12/28/2026).
 **Why:** A production build failed on 12/28 while fetching Google fonts, on a commit that only changed docs. Builds no longer need Google.

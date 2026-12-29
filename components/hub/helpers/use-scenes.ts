@@ -2,12 +2,12 @@ import { useEffect, useState, type RefObject } from 'react'
 
 export const SCENE_MS = 6500
 
-type Scenes = { scene: number; moved: boolean; running: boolean; pick: (index: number) => void }
+type Scenes = { scene: number; moved: boolean; running: boolean; pick: (index: number) => void; stop: () => void }
 
 /**
  * Turns the scenes at the top of the page once around, then rests on the first.
  * It waits while the section is off screen or the pointer or focus is inside it,
- * and stops for good when someone picks a scene. It never starts for people who
+ * and stops for good when someone picks a scene or uses a line in it. It never starts for people who
  * ask their device for less motion.
  */
 export function useScenes(count: number, section: RefObject<HTMLElement | null>): Scenes {
@@ -52,5 +52,5 @@ export function useScenes(count: number, section: RefObject<HTMLElement | null>)
     setScene(index)
   }
 
-  return { scene, moved, running, pick }
+  return { scene, moved, running, pick, stop: () => setDone(true) }
 }

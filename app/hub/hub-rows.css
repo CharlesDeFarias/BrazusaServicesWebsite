@@ -1,0 +1,102 @@
+/* Lines people can tick and open: the pile at the top, the plate and the long list. Same parts everywhere (HubRow). */
+
+.bh-row { display: flex; align-items: stretch; min-height: 48px; }
+.bh-tick { position: relative; display: grid; flex: none; place-items: center; width: 48px; cursor: pointer; }
+.bh-tick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.bh-tick span { width: 24px; height: 24px; border: 2px solid var(--soft); border-radius: 5px; }
+.bh-tick:hover span { border-color: var(--ink); }
+.bh-tick svg { display: block; width: 24px; height: 24px; margin: -2px; border-radius: 5px; background: var(--done); stroke: var(--on-done); opacity: 0; transform: scale(.4); transition: opacity .15s, transform .2s cubic-bezier(.3, 1.6, .5, 1); }
+.bh-tick :checked + span { border-color: var(--done); }
+.bh-tick :checked + span svg { opacity: 1; transform: none; }
+.bh-tick :focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.bh-row button { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; padding: 8px 14px 8px 0; font-weight: 600; line-height: 1.25; text-align: left; }
+.bh-row button svg { flex: none; width: 18px; height: 18px; color: var(--soft); }
+.bh-row button:hover svg, .bh-row [aria-expanded='true'] svg { color: var(--ink); }
+.bh-plus { transform-origin: center; transition: transform .25s; }
+[aria-expanded='true'] .bh-plus, details[open] > summary .bh-plus { transform: scaleY(0); }
+.bh-row-open { padding: 0 16px 14px 48px; }
+.bh-row-open p { color: var(--soft); }
+.bh-row-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 4px; }
+.bh-row-links a:not(.bh-btn) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+
+/* The pile at the top, with its tabs. The bar under the current tab fills while they turn. */
+.bh-scenes { width: 100%; max-width: 500px; justify-self: end; }
+.bh-tabs { display: flex; margin-bottom: 12px; }
+.bh-tabs button { position: relative; flex: 1 1 auto; min-height: 44px; padding: 0 3px; font-size: 1rem; font-weight: 600; }
+.bh-tabs button::before, .bh-tabs button::after { content: ''; position: absolute; inset: auto 0 4px; height: 3px; background: var(--line); }
+.bh-tabs button::after { background: var(--mark); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+[data-theme='gold'] .bh-tabs button::after { background: var(--ink); }
+.bh-tabs button:hover::after, .bh-tabs button[aria-pressed='true']::after { transform: none; }
+.bh-sheet { border: 2px solid var(--edge); background: var(--card); box-shadow: 0 5px 0 var(--shade); }
+.bh-sheet + .bh-sheet { margin-top: -2px; }
+.bh-sheet .bh-row button { font-family: var(--bh-display); font-size: clamp(1.0625rem, 1.4vw, 1.25rem); font-weight: 700; }
+.bh-pile-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; margin-top: 10px; }
+.bh-hint { color: var(--soft); font-size: 1rem; line-height: 1.4; text-wrap: balance; }
+[data-theme='gold'] .bh-hint { color: var(--ink); }
+[data-theme='gold'] .bh-pile-foot .bh-link { text-decoration-color: var(--ink); }
+/* How many lines show: all eight when the screen is tall enough, fewer when it is short or narrow. "Show all" brings the rest. */
+.bh-pile-all { display: none; }
+@media (max-height: 860px) or (max-width: 960px) {
+  .bh-pile:not([data-all]) .bh-sheet:nth-child(n + 8) { display: none; }
+  .bh-pile-all { display: inline-flex; }
+}
+@media (max-height: 740px) or (max-width: 960px) { .bh-pile:not([data-all]) .bh-sheet:nth-child(n + 7) { display: none; } }
+@media (max-width: 760px) { .bh-pile:not([data-all]) .bh-sheet:nth-child(n + 6) { display: none; } }
+@media (max-width: 480px) { .bh-pile:not([data-all]) .bh-sheet:nth-child(n + 5) { display: none; } }
+
+/* The plate: short tiles in columns. What opens takes the whole width right under its row. */
+.bh-plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 10px; margin-top: var(--bh-gap); }
+.bh-root .bh-plate { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); letter-spacing: 0; }
+.bh-plate > * { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: 100%; min-height: 60px; padding: 10px 16px; border: 2px solid var(--line); border-radius: 8px; font-family: var(--bh-display); font-weight: 700; line-height: 1.15; text-align: left; transition: background-color .15s, border-color .15s; }
+.bh-plate svg { flex: none; width: 22px; height: 22px; color: var(--mark); }
+.bh-plate > :hover { border-color: var(--mark); }
+.bh-plate [aria-expanded='true'] { border-color: var(--mark); background: var(--card); }
+.bh-plate-open { grid-column: 1 / -1; padding: 6px 18px 10px 6px; border-radius: 8px; background: var(--card); }
+.bh-plate-open li + li { border-top: 1px solid var(--line); }
+.bh-plate-open > .bh-link { margin-left: 12px; }
+.bh-plate-open ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; padding-top: 4px; counter-reset: step; }
+.bh-plate-open ol li { counter-increment: step; padding-top: 10px; border-top: 3px solid var(--mark); line-height: 1.4; }
+.bh-plate-open ol li::before { content: counter(step) '. '; color: var(--mark); font-weight: 700; }
+
+/* The long list: a name and three pills per row, until it is opened */
+.bh-idea-groups { margin-top: var(--bh-gap); }
+.bh-idea-group { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 4px 28px; padding: 14px 0; border-top: 1px solid var(--line); }
+.bh-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; align-content: start; gap: 10px; }
+.bh-pills > li:not([hidden]) { display: contents; }
+.bh-pills .bh-row { overflow: hidden; border: 2px solid var(--line); border-radius: 27px; transition: border-color .15s, background-color .15s; }
+.bh-pills .bh-row:hover { border-color: var(--soft); }
+.bh-pills .bh-row[data-picked] { border-color: var(--done); }
+.bh-pills .bh-row:has([aria-expanded='true']) { border-color: var(--ink); background: var(--quiet); }
+.bh-pills .bh-row button { padding-right: 18px; }
+.bh-pills .bh-row-open { grid-column: 1 / -1; padding: 14px 20px; border-radius: 12px; background: var(--quiet); }
+.bh-reply { max-width: 52em; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.bh-row-open .bh-reply b { display: block; color: var(--ink); }
+
+/* What is on their list, following them down the page */
+.bh-picked { position: fixed; bottom: 14px; left: 50%; z-index: 9; display: none; align-items: center; gap: 4px; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: 0 8px 28px var(--color-bh-navy-60); transform: translateX(-50%); white-space: nowrap; }
+.bh-picked[data-on] { display: flex; }
+.bh-picked > button { min-height: 48px; padding: 0 16px; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+.bh-root:has(.bh-picked[data-on]) .bh-footer { padding-bottom: 92px; }
+
+@media (max-width: 960px) {
+  .bh-scenes { justify-self: start; }
+  .bh-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .bh-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .bh-plate > * { padding: 8px 10px 8px 12px; gap: 6px; }
+  .bh-plate svg { width: 18px; height: 18px; }
+  .bh-plate:last-child { grid-column: 1 / -1; }
+  .bh-plate-open { padding-right: 6px; }
+  .bh-plate-open ol { grid-template-columns: minmax(0, 1fr); }
+  .bh-idea-group { grid-template-columns: minmax(0, 1fr); padding: 10px 0 14px; }
+  .bh-idea-group > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .bh-pills { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .bh-idea-group:not([data-all]) .bh-pills > li:nth-child(n + 3) { display: none; }
+}
+@media (max-width: 480px) {
+  .bh-tabs button { padding: 0 1px; font-size: .9375rem; }
+  .bh-tick { width: 44px; }
+  .bh-row-open { padding-left: 44px; }
+}
+@media (min-width: 961px) and (max-width: 1240px) { .bh-tabs button { font-size: .875rem; } }

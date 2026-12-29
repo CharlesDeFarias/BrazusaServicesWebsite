@@ -4,7 +4,7 @@ import type { HubCopy } from '@/lib/copy/brazusa-hub/types'
 export default function HubHow({ copy }: { copy: HubCopy }): JSX.Element {
   const { title, steps, ways, payment } = copy.how
   return (
-    <section className="bh-section bh-how" aria-labelledby="how-title">
+    <section id="how" className="bh-section" aria-labelledby="how-title">
       <h2 id="how-title">{title}</h2>
       <ol className="bh-steps">
         {steps.map((step) => (

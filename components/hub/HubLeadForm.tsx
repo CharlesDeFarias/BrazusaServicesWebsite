@@ -6,17 +6,23 @@ import { messageLink } from '@/lib/copy/brazusa-hub/helpers/message-link'
 import type { HubCopy } from '@/lib/copy/brazusa-hub/types'
 import { HUB_MAIN_TOPICS, HUB_MORE_TOPICS, NOTE_MAX, type HubChannel, type HubTopic } from '@/lib/validators/hub-lead'
 import { contactError, toggleTopic, whatsappMessage, type LeadFields } from './helpers/lead-message'
+import { noteWithPicks } from './helpers/picks'
 import { sendLead } from './helpers/send-lead'
+import { CloseIcon } from './HubIcons'
+import { usePicks } from './HubPicks'
 
 type Props = {
-  copy: Pick<HubCopy, 'drawer' | 'greeting' | 'lang'>
+  copy: Pick<HubCopy, 'drawer' | 'greeting' | 'lang' | 'picks'>
   fields: LeadFields
   setFields: Dispatch<SetStateAction<LeadFields>>
   button: string
+  /** Closes the drawer, for the link back to the long list. */
+  onLeave: () => void
 }
 
-export default function HubLeadForm({ copy, fields, setFields, button }: Props): JSX.Element {
+export default function HubLeadForm({ copy, fields, setFields, button, onLeave }: Props): JSX.Element {
   const { drawer } = copy
+  const { picks, toggle, clear } = usePicks()
   const contact = useRef<HTMLInputElement>(null)
   const result = useRef<HTMLDivElement>(null)
   const [error, setError] = useState<ReturnType<typeof contactError>>(null)
@@ -37,15 +43,19 @@ export default function HubLeadForm({ copy, fields, setFields, button }: Props):
       contact.current?.focus()
       return
     }
-    const whatsapp = messageLink(hubContact, whatsappMessage(fields, copy))
+    const lead = { ...fields, note: noteWithPicks(copy.picks.note, picks, fields.note) }
+    const whatsapp = messageLink(hubContact, whatsappMessage(lead, copy))
     setLink(whatsapp)
     setChannel(by)
     setState('sending')
-    const sending = sendLead(fields, by, button, copy.lang)
+    const sending = sendLead(lead, by, button, copy.lang)
     // Opened right away, inside the tap: phones block a window that opens after waiting.
     if (by === 'whatsapp' && !window.open(whatsapp, '_blank')) location.assign(whatsapp)
     const sent = await sending
-    if (sent) setFields((now) => (now === fields ? { ...now, topics: [], note: '' } : now))
+    if (sent) {
+      setFields((now) => (now === fields ? { ...now, topics: [], note: '' } : now))
+      clear()
+    }
     setState(sent ? 'sent' : 'failed')
   }
 
@@ -66,6 +76,22 @@ export default function HubLeadForm({ copy, fields, setFields, button }: Props):
       <label htmlFor="lead-contact">{drawer.contact}</label>
       <input ref={contact} id="lead-contact" name="contact" autoComplete="on" autoCapitalize="none" spellCheck={false} required maxLength={200} value={fields.contact} onChange={(e) => { set({ contact: e.target.value }); setError(null) }} aria-invalid={Boolean(error)} aria-describedby={error ? 'lead-contact-error' : undefined} />
       {error && <p id="lead-contact-error" className="bh-error">{drawer.errors[error]}</p>}
+      <div className="bh-list">
+        {picks.length > 0 && (
+          <>
+            <h3>{copy.picks.title}</h3>
+            <ul>
+              {picks.map((pick) => (
+                <li key={pick.text}>
+                  {pick.text}
+                  <button type="button" aria-label={`${copy.picks.remove}: ${pick.text}`} onClick={() => toggle(pick)}><CloseIcon /></button>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        <a href="#ideas" onClick={onLeave}>{copy.picks.browse}</a>
+      </div>
       <fieldset>
         <legend>{drawer.topicLabel} <small>{drawer.optional}</small></legend>
         <div className="bh-chips">

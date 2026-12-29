@@ -10,15 +10,15 @@ describe('hub copy', () => {
   it.each([['pt', pt], ['es', es]])('has everything English has, in the same order (%s)', (_lang, copy) => {
     // Same shape all the way down: every text, list and link. Topics and links must match exactly.
     const shape = (value: unknown, key = ''): unknown =>
-      Array.isArray(value) ? value.map((item) => shape(item)) : value && typeof value === 'object' ? Object.entries(value).map(([k, v]) => [k, shape(v, k)]) : ['topic', 'href', 'src'].includes(key) ? value : typeof value
+      Array.isArray(value) ? value.map((item) => shape(item)) : value && typeof value === 'object' ? Object.entries(value).map(([k, v]) => [k, shape(v, k)]) : ['topic', 'href', 'src', 'id', 'to'].includes(key) ? value : typeof value
     expect(shape(copy)).toEqual(shape(en))
     expect(strings(copy)).toHaveLength(strings(en).length)
   })
 
-  it.each([['en', en], ['pt', pt], ['es', es]])('gives every scene three headline lines and five different to-dos (%s)', (_lang, copy) => {
+  it.each([['en', en], ['pt', pt], ['es', es]])('gives every scene three headline lines and eight different to-dos (%s)', (_lang, copy) => {
     for (const scene of copy.hero.scenes) {
       expect(scene.lines).toHaveLength(3)
-      expect(new Set(scene.pile).size).toBe(5)
+      expect(new Set(scene.pile.map((task) => task.text)).size).toBe(8)
     }
   })
 
@@ -27,8 +27,19 @@ describe('hub copy', () => {
     expect(longest).toBeLessThanOrEqual(19)
   })
 
-  it.each([['en', en], ['pt', pt], ['es', es]])('says what we would do for every line except "something else" (%s)', (_lang, copy) => {
-    expect(copy.asks.items.map((a) => a.steps.length)).toEqual([...copy.asks.items.slice(1).map(() => 3), 0])
+  it.each([['en', en], ['pt', pt], ['es', es]])('says what we would do for every line on the plate, in three steps (%s)', (_lang, copy) => {
+    expect(copy.asks.groups).toHaveLength(8)
+    for (const group of copy.asks.groups) for (const ask of group.items) expect(ask.steps).toHaveLength(3)
+  })
+
+  it.each([['en', en], ['pt', pt], ['es', es]])('uses each line of the long list and the plate once, since the words are what tells picks apart (%s)', (_lang, copy) => {
+    const all = [...copy.ideas.groups.flatMap((group) => group.items), ...copy.asks.groups.flatMap((group) => group.items)].map((item) => item.text)
+    expect(new Set(all).size).toBe(all.length)
+  })
+
+  it.each([['en', en], ['pt', pt], ['es', es]])('links the top list only to cases with finished work (%s)', (_lang, copy) => {
+    const finished = copy.work.cases.filter((item) => item.done.length > 0).map((item) => item.id)
+    for (const task of copy.hero.scenes.flatMap((scene) => scene.pile)) if (task.to) expect(finished).toContain(task.to)
   })
 
   it.each([['en', en], ['pt', pt], ['es', es]])('makes no unconfirmed claim and uses no em-dash (%s)', (_lang, copy) => {

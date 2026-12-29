@@ -1,0 +1,68 @@
+/* What each color does, in the two looks. Everything else on the hub page uses these names, never a color directly.
+   Dark is the default. [data-theme='gold'] is the yellow look, switched by HubTheme. */
+
+.bh-root {
+  color-scheme: dark;
+  --page: var(--color-bh-night);
+  --deep: var(--color-bh-night-deep);
+  --quiet: var(--color-bh-night-quiet);
+  --card: var(--color-bh-night-card);
+  --ink: var(--color-bh-cream);
+  --soft: var(--color-bh-fog);
+  --line: var(--color-bh-white-18);
+  --edge: var(--color-bh-white-18);   /* borders of sheets and buttons */
+  --mark: var(--color-bh-yellow);     /* small touches: rules, icons, the word that changes */
+  --done: var(--color-bh-leaf);
+  --on-done: var(--color-bh-night-deep);
+  --wrong: var(--color-bh-coral);
+  --btn: var(--color-bh-yellow);      /* the main button */
+  --on-btn: var(--color-bh-navy);
+  --btn-hover: var(--color-bh-cream);
+  --on-btn-hover: var(--color-bh-navy);
+  --hero: var(--color-bh-night);
+  --hero-word: var(--color-bh-yellow);
+  --end: var(--color-bh-night-quiet); /* the last section */
+  --end-title: var(--color-bh-yellow);
+  --shade: var(--color-bh-night-deep);
+}
+.bh-dark { --page: var(--deep); }
+
+.bh-root[data-theme='gold'] {
+  color-scheme: light;
+  --page: var(--color-bh-paper);
+  --deep: var(--color-bh-navy);
+  --quiet: var(--color-bh-mist);
+  --card: var(--color-bh-paper);
+  --ink: var(--color-bh-navy);
+  --soft: var(--color-bh-slate);
+  --line: var(--color-bh-navy-20);
+  --edge: var(--color-bh-navy);
+  --mark: var(--color-bh-yellow);
+  --done: var(--color-bh-green);
+  --on-done: var(--color-bh-paper);
+  --wrong: var(--color-bh-red);
+  --btn: var(--color-bh-navy);
+  --on-btn: var(--color-bh-paper);
+  --btn-hover: var(--color-bh-navy-raised);
+  --on-btn-hover: var(--color-bh-paper);
+  --hero: var(--color-bh-yellow);
+  --hero-word: var(--color-bh-navy);
+  --end: var(--color-bh-yellow);
+  --end-title: var(--color-bh-navy);
+  --shade: var(--color-bh-navy-20);
+}
+[data-theme='gold'] .bh-dark {
+  color-scheme: dark;
+  --card: var(--color-bh-navy-raised);
+  --ink: var(--color-bh-paper);
+  --soft: var(--color-bh-sky);
+  --line: var(--color-bh-white-18);
+  --edge: var(--color-bh-white-18);
+  --btn: var(--color-bh-yellow);
+  --on-btn: var(--color-bh-navy);
+  --btn-hover: var(--color-bh-paper);
+  --on-btn-hover: var(--color-bh-navy);
+}
+/* The rest of the site keeps its own colors past the ends of the page. */
+html:has(.bh-root) body { background: var(--color-bh-night); }
+html:has(.bh-root[data-theme='gold']) body { background: var(--color-bh-paper); }

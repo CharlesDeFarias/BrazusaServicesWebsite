@@ -4,36 +4,33 @@
 @keyframes bh-tick { from { opacity: 0; transform: scale(.4); } }
 @keyframes bh-turn { from { opacity: 0; transform: translateY(.55em) rotate(2deg); } }
 @keyframes bh-fill { from { transform: scaleX(0); } }
-@keyframes bh-drop { from { opacity: 0; transform: translateY(-18px); } }
-@keyframes bh-under { to { transform: translateY(26vh); } }
-@keyframes bh-rise { from { transform: translateY(var(--from, 56px)); } }
+@keyframes bh-drop { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes bh-rise { from { transform: translateY(24px); } }
 @keyframes bh-slide { from { transform: translateX(60px); opacity: 0; } }
+@keyframes bh-up { from { transform: translate(-50%, 90px); } }
 @keyframes bh-shade { from { opacity: 0; } }
 @keyframes bh-draw { from { transform: scaleX(0); } }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The pile. First load waits for the page to settle; later scenes start at once. */
-  .bh-sheet { animation: bh-settle .8s calc(var(--wait, 1.1s) + var(--i) * .09s) cubic-bezier(.3, 1.25, .5, 1) backwards; }
-  .bh-check svg { animation: bh-tick .3s calc(var(--wait, 1.1s) + 1.2s + var(--i) * var(--beat, .45s)) ease-out backwards; }
-  [data-moved] .bh-pile { --wait: 0s; --beat: .5s; }
-  .bh-cases[data-seen] [data-open] .bh-done svg { animation: bh-tick .3s calc(.15s + var(--i) * .14s) ease-out backwards; }
+  /* The pile. First load waits for the page to settle; later tabs start at once. */
+  .bh-sheet { animation: bh-settle .8s calc(var(--wait, .9s) + var(--i) * .07s) cubic-bezier(.3, 1.25, .5, 1) backwards; }
+  [data-moved] .bh-pile { --wait: 0s; }
+  .bh-pile[data-all] .bh-sheet { --wait: 0s; }
+  .bh-cases[data-seen] [data-open] .bh-done svg:first-child { animation: bh-tick .3s calc(.15s + var(--i) * .1s) ease-out backwards; }
 
   [data-moved] .bh-turn { transform-origin: left bottom; animation: bh-turn .5s calc(var(--i) * .09s) cubic-bezier(.2, 1.2, .4, 1) backwards; }
   .bh-tabs [data-running]::after { animation: bh-fill var(--scene) linear; }
-  .bh-answer ol li { animation: bh-drop .4s calc(var(--i) * .1s) cubic-bezier(.2, .8, .2, 1) backwards; }
+  :is(.bh-row-open, .bh-plate-open):not([hidden]) > *, .bh-done details[open] p { animation: bh-drop .25s ease-out backwards; }
+  .bh-picked[data-on] { animation: bh-up .35s cubic-bezier(.2, 1.2, .4, 1); }
 
   .bh-drawer[open] { animation: bh-slide .28s cubic-bezier(.2, .8, .2, 1); }
   .bh-drawer[open]::backdrop { animation: bh-shade .28s; }
 
-  /* Browsers that can tie movement to scrolling: each section slides over the one before it. */
+  /* Browsers that can tie movement to scrolling: titles and cards rise into place. */
   @supports (animation-timeline: view()) {
-    .bh-root main > * { position: relative; }
-    .bh-root main > :not(:last-child) { animation: bh-under linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-    .bh-section h2, .bh-why li, .bh-offer-list li, .bh-door { animation: bh-rise cubic-bezier(.2, .8, .3, 1) both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
-    .bh-why li, .bh-offer-list li, .bh-door { --from: 36px; }
-    .bh-contact h2 { --from: 120px; }
+    .bh-section h2, .bh-cards li, .bh-offer-list li, .bh-door { animation: bh-rise cubic-bezier(.2, .8, .3, 1) both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
     .bh-root .bh-steps li { position: relative; border-top-color: transparent; }
-    .bh-steps li::after { content: ''; position: absolute; inset: -6px 0 auto; height: 6px; background: var(--color-bh-yellow); transform-origin: left; animation: bh-draw linear both; animation-timeline: view(); animation-range: entry 20% cover 35%; }
+    .bh-steps li::after { content: ''; position: absolute; inset: -5px 0 auto; height: 5px; background: var(--mark); transform-origin: left; animation: bh-draw linear both; animation-timeline: view(); animation-range: entry 20% cover 35%; }
   }
 }
 @media (max-width: 480px) { .bh-steps li::after { inset: -4px 0 auto !important; height: 4px !important; } }

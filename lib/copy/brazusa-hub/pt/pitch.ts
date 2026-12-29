@@ -1,41 +1,19 @@
 import type { HubCopy } from '../types'
 
 // Same facts and same limits as en/pitch.ts; see the note there.
-export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school' | 'creative'> = {
-  why: {
-    title: 'Mais do que um assistente',
-    body: 'Um assistente tem duas mãos e um limite de horas no dia. Com a gente é uma equipe pequena de pessoas de verdade, e a ferramenta que o serviço pedir.',
-    reasons: [
-      { title: 'Um de nós vai até você', detail: 'O Charles não trabalha das nove às cinco. Ele pode sentar na sua cozinha numa terça, ou passar o dia inteiro num problema só.' },
-      { title: 'Um de nós mantém tudo andando', detail: 'O Vitor trabalha online do Brasil e cuida do dia a dia. Se o serviço pede mais gente, a gente traz a pessoa certa.' },
-      { title: 'A gente começa de onde você está', detail: 'Um caderno, o WhatsApp, uma gaveta cheia de cartas. Você não precisa mudar o seu jeito para a gente começar. Primeiro do seu jeito, depois melhorando um passo de cada vez.' },
-      { title: 'A ferramenta certa para cada coisa', detail: 'Às vezes é um telefonema, uma planilha ou ir até lá de carro. Às vezes é um aplicativo nosso, ou a IA. Uma pessoa decide, e uma pessoa confere o resultado.' },
-    ],
-    close: 'É assim que uma equipe pequena dá conta de tanta coisa, por menos do que contratar alguém em tempo integral.',
-  },
-  us: {
-    title: 'Charles e Vitor',
-    body: [
-      'Somos parceiros e trabalhamos juntos desde janeiro de 2023. O Charles está na região de Boston e pode ir até você. O Vitor está no Brasil e mantém tudo andando online.',
-      'A gente já criava coisas antes da IA. O Charles fez software na Wayfair e depois cuidou das operações de uma empresa de limpeza. O Vitor vem da programação e dos dados, e fez o banco de dados que essa empresa usa.',
-    ],
-    languages: 'Entre nós dois, falamos português, inglês e espanhol. Fala outro idioma? A gente usa IA para traduzir, e quando o trabalho é constante podemos trazer alguém que fale a sua língua.',
-    hours: 'A gente responde 24 horas por dia, todos os dias do ano.',
-    privacy: 'O que você passa para a gente continua sendo seu. Só vê quem está trabalhando nisso.',
-    team: 'A equipe cresceu este ano. A Clara, irmã do Vitor, cuida para que os serviços de cada dia sejam conferidos e fechados, e a ideia é continuar crescendo.',
-    photo: 'Uma foto de nós dois vai aqui',
-  },
-  ai: {
-    title: 'Quem trabalha são pessoas. A IA é só uma das ferramentas.',
-    body: 'Uma pessoa lê a sua mensagem, pensa no problema e confere tudo antes de chegar em você. A IA fica na caixa de ferramentas, ao lado do telefone e da planilha.',
-    turn: 'Todo mundo diz que ela vai mudar o mundo, e você ainda pergunta para ela o que perguntaria ao Google. A gente fica no meio: você diz o que precisa do seu jeito, e a gente tira o melhor dela para você.',
-    before: 'Esta empresa já era o plano antes da IA. A ideia sempre foi uma equipe pequena de gente boa em países diferentes, bem paga e bem tratada, com trabalho de verdade para fazer em vez de horas para preencher. É assim que uma boa ajuda cabe no bolso. O plano continua o mesmo, e a IA é mais uma ferramenta na mão dessas pessoas.',
+export const pitch: Pick<HubCopy, 'more' | 'us' | 'job' | 'school' | 'creative'> = {
+  more: {
+    title: 'Mais do que um assistente. Muito mais do que IA.',
+    body: 'É uma equipe pequena de pessoas de verdade, com a ferramenta que o serviço pedir. Uma pessoa lê a sua mensagem, pensa no problema e confere o trabalho antes de chegar em você. A IA é só uma das ferramentas, ao lado do telefone e da planilha.',
     items: [
-      { title: 'A gente usa por você', detail: 'Manda um áudio. A gente escolhe a ferramenta, faz o trabalho e confere o que volta.' },
-      { title: 'A gente configura com você', detail: 'No seu celular ou computador, com o seu tipo de trabalho. Você sai sabendo o que perguntar.' },
-      { title: 'A gente cria com ela', detail: 'Um site, um aplicativo pequeno, uma planilha que se preenche sozinha. A gente já fazia antes da IA, e agora faz mais rápido.' },
+      { title: 'A gente começa de onde você está', detail: 'Um caderno, o WhatsApp, uma gaveta cheia de cartas. Você não precisa mudar o seu jeito para a gente começar. Primeiro do seu jeito, depois melhorando um passo de cada vez.' },
+      { title: 'A ferramenta certa para cada coisa', detail: 'Às vezes é um telefonema, uma planilha ou ir até lá de carro. Às vezes é um aplicativo nosso, ou a IA. Uma pessoa decide.' },
+      { title: 'A gente cria ferramentas só para você', detail: 'Um painel, um aplicativo pequeno, uma página que mostra só o que você precisa hoje. Quando fica complicado demais, a gente faz um jeito mais simples de ver.' },
+      { title: 'A gente usa a IA por você', detail: 'Manda um áudio. A gente escolhe a ferramenta, faz o trabalho e confere o que volta.' },
+      { title: 'Ou configura junto com você', detail: 'No seu celular ou computador, com o seu tipo de trabalho. Você sai sabendo o que perguntar.' },
       { title: 'A gente avisa quando não usar', detail: 'Tem coisa que não deve ir para uma IA, e às vezes ela erra com toda a certeza. A gente sabe onde olhar.' },
     ],
+    turn: 'Todo mundo diz que a IA vai mudar o mundo, e você ainda pergunta para ela o que perguntaria ao Google. A gente fica no meio: você diz o que precisa do seu jeito, e a gente tira o melhor dela para você.',
     builtTitle: 'O que a gente criou e usa',
     built: [
       'O aplicativo que uma empresa de limpeza usa no dia a dia',
@@ -45,8 +23,23 @@ export const pitch: Pick<HubCopy, 'why' | 'us' | 'ai' | 'job' | 'school' | 'crea
       'Um aplicativo para organizar mais de 30 mil fotos da nossa própria família',
       'Sites, inclusive este',
     ],
+    close: 'É assim que uma equipe pequena dá conta de tanta coisa, por menos do que contratar alguém em tempo integral.',
     send: 'Pergunte sobre IA',
     ask: 'Quero ajuda com IA.',
+  },
+  us: {
+    title: 'Charles e Vitor',
+    body: 'Somos parceiros e trabalhamos juntos desde janeiro de 2023. A gente já criava software antes da IA. Então, quando a ferramenta que você precisa não existe, ou a que você tem ficou complicada demais, a gente pode fazer uma melhor.',
+    people: [
+      { title: 'O Charles vai até você', detail: 'Ele está na região de Boston e não trabalha das nove às cinco. Pode sentar na sua cozinha numa terça, ou passar o dia inteiro num problema só. Trabalhou com engenharia de software na Wayfair e depois cuidou das operações de uma empresa de limpeza.' },
+      { title: 'O Vitor mantém tudo andando', detail: 'Ele trabalha online do Brasil e cuida do dia a dia. Vem da programação e dos dados, e fez o banco de dados que essa empresa de limpeza usa.' },
+      { title: 'A Clara fecha o dia', detail: 'A equipe cresceu este ano. A Clara, irmã do Vitor, cuida para que os serviços de cada dia sejam conferidos e fechados. Se o serviço pede mais gente, a gente traz a pessoa certa.' },
+    ],
+    before: 'Esta empresa já era o plano antes da IA. A ideia sempre foi uma equipe pequena de gente boa em países diferentes, bem paga e bem tratada, com trabalho de verdade para fazer em vez de horas para preencher. É assim que uma boa ajuda cabe no bolso. O plano continua o mesmo, e a IA é mais uma ferramenta na mão dessas pessoas.',
+    languages: 'Entre nós dois, falamos português, inglês e espanhol. Fala outro idioma? A gente usa IA para traduzir, e quando o trabalho é constante podemos trazer alguém que fale a sua língua.',
+    hours: 'A gente responde 24 horas por dia, todos os dias do ano.',
+    privacy: 'O que você passa para a gente continua sendo seu. Só vê quem está trabalhando nisso.',
+    photo: 'Uma foto de nós dois vai aqui',
   },
   job: {
     title: 'Trabalho demais na sua mesa?',

@@ -1,42 +1,55 @@
 'use client'
 
-import type { CSSProperties, JSX } from 'react'
+import { Fragment, useState, type JSX } from 'react'
+import { placeHref } from '@/lib/copy/brazusa-hub/helpers/places'
 import type { HubCopy } from '@/lib/copy/brazusa-hub/types'
 import { useOneOpen } from './helpers/use-one-open'
-import { MessageIcon, PlusIcon } from './HubIcons'
 import HubContactLink from './HubContactLink'
+import { MessageIcon, PlusIcon } from './HubIcons'
+import HubRow from './HubRow'
 
-type Props = Pick<HubCopy, 'asks' | 'greeting'>
+type Group = HubCopy['asks']['groups'][number]
 
-export default function HubAsks({ asks, greeting }: Props): JSX.Element {
-  const { open, toggle } = useOneOpen(0, true)
+/** What people say about one kind of thing. Each line opens to the steps we'd take. */
+function Plate({ group, index, copy }: { group: Group; index: number; copy: Pick<HubCopy, 'picks' | 'places'> }): JSX.Element {
+  const [open, setOpen] = useState<number | null>(null)
   return (
-    <section className="bh-section bh-asks" aria-labelledby="asks-title">
-      <h2 id="asks-title">{asks.title}</h2>
-      <p className="bh-asks-intro">{asks.intro}</p>
+    <>
       <ul>
-        {asks.items.map((ask, i) => (
+        {group.items.map((ask, i) => (
           <li key={ask.text}>
-            {ask.steps.length === 0 ? (
-              <HubContactLink greeting={greeting} button={ask.text} topics={[ask.topic]} className="bh-ask">{ask.text}<MessageIcon /></HubContactLink>
-            ) : (
-              <>
-                <h3>
-                  <button type="button" className="bh-ask" aria-expanded={open === i} aria-controls={`ask-${i}`} onClick={(e) => toggle(i, e.currentTarget)}>
-                    {ask.text}<PlusIcon />
-                  </button>
-                </h3>
-                <div id={`ask-${i}`} className="bh-answer" hidden={open !== i}>
-                  <ol>
-                    {ask.steps.map((step, n) => <li key={step} style={{ '--i': n } as CSSProperties}>{step}</li>)}
-                  </ol>
-                  <HubContactLink greeting={greeting} button={`${asks.send}: ${ask.text}`} topics={[ask.topic]} note={ask.inMessage ? ask.text : undefined} className="bh-btn bh-btn-yellow">{asks.send}</HubContactLink>
-                </div>
-              </>
-            )}
+            <HubRow id={`plate-${index}-${i}`} pick={{ text: ask.text, topic: group.topic }} add={copy.picks.add} open={open === i} onOpen={() => setOpen(open === i ? null : i)}>
+              <ol>{ask.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+            </HubRow>
           </li>
         ))}
       </ul>
+      <a href={placeHref[group.topic]} className="bh-link">{copy.places[group.topic]}</a>
+    </>
+  )
+}
+
+/** A short way into the page: pick what sounds like you, see what we'd do, jump to the part about it. Nothing is open until someone taps. */
+export default function HubAsks({ copy }: { copy: Pick<HubCopy, 'asks' | 'greeting' | 'picks' | 'places'> }): JSX.Element {
+  const { asks, greeting } = copy
+  const { open, toggle } = useOneOpen(null, true)
+  return (
+    <section id="plate" className="bh-section bh-dark" aria-labelledby="asks-title">
+      <h2 id="asks-title">{asks.title}</h2>
+      <p className="bh-lead">{asks.intro}</p>
+      <div className="bh-plates">
+        {asks.groups.map((group, i) => (
+          <Fragment key={group.title}>
+            <h3 className="bh-plate">
+              <button type="button" aria-expanded={open === i} aria-controls={`plate-${i}`} onClick={(event) => toggle(i, event.currentTarget)}>{group.title}<PlusIcon /></button>
+            </h3>
+            <div id={`plate-${i}`} className="bh-plate-open" hidden={open !== i}><Plate group={group} index={i} copy={copy} /></div>
+          </Fragment>
+        ))}
+        <div className="bh-plate">
+          <HubContactLink greeting={greeting} button={asks.other} topics={['other']} className="bh-plate-other">{asks.other}<MessageIcon /></HubContactLink>
+        </div>
+      </div>
     </section>
   )
 }

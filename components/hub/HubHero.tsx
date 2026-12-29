@@ -6,11 +6,10 @@ import { SCENE_MS, useScenes } from './helpers/use-scenes'
 import HubContactLink from './HubContactLink'
 import HubPile from './HubPile'
 
-type Props = Pick<HubCopy, 'hero' | 'greeting'>
-
-export default function HubHero({ hero, greeting }: Props): JSX.Element {
+export default function HubHero({ copy }: { copy: Pick<HubCopy, 'hero' | 'greeting' | 'picks' | 'places'> }): JSX.Element {
+  const { hero, greeting } = copy
   const section = useRef<HTMLElement>(null)
-  const { scene, moved, running, pick } = useScenes(hero.scenes.length, section)
+  const { scene, moved, running, pick, stop } = useScenes(hero.scenes.length, section)
   const now = hero.scenes[scene] ?? hero.scenes[0]
   return (
     <section ref={section} className="bh-hero" data-moved={moved || undefined}>
@@ -33,7 +32,8 @@ export default function HubHero({ hero, greeting }: Props): JSX.Element {
             </button>
           ))}
         </div>
-        <HubPile key={scene} lines={now?.pile ?? []} label={hero.pileLabel} />
+        {now && <HubPile key={scene} scene={now} copy={copy} onUse={stop} />}
+        <p className="bh-hint">{hero.hint}</p>
       </div>
     </section>
   )

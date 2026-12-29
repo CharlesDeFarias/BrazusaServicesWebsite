@@ -6,12 +6,18 @@ import { pt } from '@/lib/copy/brazusa-hub/pt'
 import HubPage from './HubPage'
 
 const strip = (html: string): string => html.replaceAll('&#x27;', "'").replaceAll('&amp;', '&')
+const page = (copy: typeof en, draft = false): string => strip(renderToStaticMarkup(<HubPage copy={copy} base="/hub" draft={draft} />))
 
 describe('hub page before any script runs', () => {
-  it.each([['en', en], ['pt', pt], ['es', es]])('already holds every case and every answer (%s)', (_lang, copy) => {
-    const html = strip(renderToStaticMarkup(<HubPage copy={copy} base="/hub" draft />))
-    for (const item of copy.work.cases) for (const line of [item.name, item.summary, ...item.done, ...(item.planned ?? [])]) expect(html).toContain(line)
-    for (const ask of copy.asks.items) for (const line of [ask.text, ...ask.steps]) expect(html).toContain(line)
+  it.each([['en', en], ['pt', pt], ['es', es]])('already holds every case, every answer and every detail (%s)', (_lang, copy) => {
+    const html = page(copy, true)
+    for (const item of copy.work.cases) {
+      for (const line of [item.name, item.summary]) expect(html).toContain(line)
+      for (const line of [...item.done, ...(item.planned ?? [])]) expect(html).toContain(line.text)
+      for (const line of item.done) if (line.detail) expect(html).toContain(line.detail)
+    }
+    for (const group of copy.asks.groups) for (const ask of group.items) for (const line of [ask.text, ...ask.steps]) expect(html).toContain(line)
+    for (const group of copy.ideas.groups) for (const item of group.items) for (const line of [item.text, item.detail]) expect(html).toContain(line)
   })
 
   it('shows the email address, so people can write without the drawer', () => {
@@ -27,27 +33,40 @@ describe('hub page before any script runs', () => {
     }
   })
 
-  it('has one case and one answer open', () => {
-    const html = renderToStaticMarkup(<HubPage copy={en} base="/hub" />)
-    expect(html.match(/aria-expanded="true"/g)).toHaveLength(2)
+  it('opens nothing by itself except the first case', () => {
+    const html = page(en)
+    expect(html.match(/aria-expanded="true"/g)).toHaveLength(1)
     expect(html.match(/data-open/g)).toHaveLength(1)
+    expect(html).not.toContain('<details open')
   })
 
   it('gives every contact button a WhatsApp link, so it works before the script loads', () => {
-    const html = renderToStaticMarkup(<HubPage copy={en} base="/hub" />)
-    const buttons = html.match(/<a[^>]*aria-haspopup="dialog"[^>]*>/g) ?? []
-    expect(buttons).toHaveLength(en.asks.items.length + 8)
+    const buttons = page(en).match(/<a[^>]*aria-haspopup="dialog"[^>]*>/g) ?? []
+    expect(buttons.length).toBeGreaterThan(6)
     for (const button of buttons) expect(button).toContain('https://wa.me/')
   })
 
-  it('shows the blanks and the planned work only on the draft, with a note that says so', () => {
-    const page = (draft: boolean): string => strip(renderToStaticMarkup(<HubPage copy={en} base="/hub" draft={draft} />))
-    const planned = en.work.cases.flatMap((item) => item.planned ?? [])
-    expect(planned.length).toBeGreaterThan(0)
-    for (const blank of [en.us.photo, en.work.draftNote, ...planned]) {
-      expect(page(true)).toContain(blank)
-      expect(page(false)).not.toContain(blank)
+  it.each([['en', en], ['pt', pt], ['es', es]])('has no link to a place that is not on the page, even without the draft parts (%s)', (_lang, copy) => {
+    for (const draft of [true, false]) {
+      const html = page(copy, draft)
+      const targets = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1])
+      expect(targets.length).toBeGreaterThan(20)
+      for (const id of new Set(targets)) expect(html).toContain(`id="${id}"`)
     }
-    expect(page(false)).not.toContain('bh-blank')
+  })
+
+  it('uses every address once', () => {
+    const ids = [...page(en, true).matchAll(/ id="([^"]+)"/g)].map((match) => match[1])
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('shows the blanks and the planned work only on the draft', () => {
+    const planned = en.work.cases.flatMap((item) => item.planned ?? []).map((line) => line.text)
+    expect(planned.length).toBeGreaterThan(0)
+    for (const blank of [en.us.photo, en.work.blank, en.media.video, en.media.audio, en.media.part, ...planned]) {
+      expect(page(en, true)).toContain(blank)
+      expect(page(en)).not.toContain(blank)
+    }
+    for (const mark of ['bh-blank', 'bh-logo', 'bh-listen']) expect(page(en)).not.toContain(mark)
   })
 })

@@ -18,6 +18,7 @@ import FinalCTA         from '@/components/clean/FinalCTA'
 import Footer           from '@/components/clean/Footer'
 import QuoteDrawer      from '@/components/clean/QuoteDrawer'
 import ScrollToTop      from '@/components/clean/ScrollToTop'
+import { serializeCleaningStructuredData } from '@/lib/copy/brazusa-cleaning/page-seo'
 
 const clientItems: ClientItem[] = [
   {
@@ -134,6 +135,8 @@ export default function CleanPage(): JSX.Element {
 
   return (
     <main>
+      {/* schema.org LocalBusiness for search engines (lib/copy/brazusa-cleaning/page-seo.ts) */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeCleaningStructuredData() }} />
       {/* 1. Nav */}
       <StickyNav
         heroRef={heroRef}

@@ -46,7 +46,7 @@ export default function FinalCTA({ onQuoteClick }: FinalCTAProps): JSX.Element {
         </p>
 
         {/* CTAs */}
-        <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
+        <div className="flex flex-col sm:flex-row gap-3 justify-center mb-4">
           <button
             onClick={onQuoteClick}
             className="text-sm font-medium px-7 py-3.5 min-h-[44px] transition-all duration-200 hover:opacity-90 text-navy"
@@ -62,6 +62,13 @@ export default function FinalCTA({ onQuoteClick }: FinalCTAProps): JSX.Element {
             Call / Text: 781-686-7189
           </a>
         </div>
+        {/* sms: opens the phone's messages app with the number filled in; tel: links only offer a call */}
+        <p className="text-sm mb-8" style={{ color: 'var(--color-warm-gray-dark)' }}>
+          Rather text?{' '}
+          <a href="sms:+17816867189" className="inline-block py-2 text-navy underline underline-offset-2 font-medium">
+            Send a text
+          </a>
+        </p>
 
         {/* Hairline divider */}
         <div className="mb-6" style={{ borderTop: '1px solid var(--color-light-gray)' }} />

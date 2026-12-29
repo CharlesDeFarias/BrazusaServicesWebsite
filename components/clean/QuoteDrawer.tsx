@@ -1,6 +1,7 @@
 'use client'
 
-import { type JSX, useState, useEffect } from 'react'
+import { type JSX, useState, useEffect, useRef } from 'react'
+import { findMissingQuoteDrawerField } from './helpers/quoteDrawerRequiredFields'
 
 type ContactMethod = 'phone' | 'sms' | 'email'
 type Outcome = 'contact' | 'quote' | 'schedule'
@@ -59,6 +60,20 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
     }
   }, [isOpen, defaultSpaceType])
 
+  // A modal dialog takes focus when it opens and gives it back when it closes;
+  // without this, inert (below) would drop focus to <body> on close.
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const focusBeforeOpenRef = useRef<HTMLElement | null>(null)
+  useEffect(() => {
+    if (isOpen) {
+      focusBeforeOpenRef.current = document.activeElement as HTMLElement | null
+      dialogRef.current?.focus()
+    } else if (focusBeforeOpenRef.current) {
+      focusBeforeOpenRef.current.focus()
+      focusBeforeOpenRef.current = null
+    }
+  }, [isOpen])
+
   // Lock body scroll when drawer is open
   useEffect(() => {
     if (isOpen) {
@@ -83,8 +98,9 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
     setPreferredDays((p) => p.includes(day) ? p.filter((d) => d !== day) : [...p, day])
 
   const handleSubmit = async (): Promise<void> => {
-    if (!name.trim() || !contact.trim()) {
-      setError('Please add your name and a way to reach you.')
+    const missingFieldMessage = findMissingQuoteDrawerField({ name, contact, spaceType })
+    if (missingFieldMessage) {
+      setError(missingFieldMessage)
       return
     }
     setError('')
@@ -167,9 +183,15 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
         onClick={handleClose}
       />
 
-      {/* Drawer */}
+      {/* Drawer: a modal dialog; inert while closed so its fields are not reachable by Tab off-screen */}
       <div
-        className="fixed bottom-0 left-0 right-0 z-50 rounded-t-2xl shadow-2xl max-h-[92vh] overflow-y-auto"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="quote-drawer-title"
+        inert={!isOpen}
+        ref={dialogRef}
+        tabIndex={-1}
+        className="fixed bottom-0 left-0 right-0 z-50 focus:outline-none rounded-t-2xl shadow-2xl max-h-[92vh] overflow-y-auto"
         style={{
           background: 'var(--color-navy)',
           transition: 'transform 0.3s cubic-bezier(0.32, 0.72, 0, 1)',
@@ -185,17 +207,19 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
           {/* Header */}
           <div className="flex justify-between items-center mb-6">
             <h3
+              id="quote-drawer-title"
               className="text-xl text-white"
             >
               {submitted ? 'Thanks!' : 'Get a Quote'}
             </h3>
             <button
               onClick={handleClose}
+              aria-label="Close"
               className="w-11 h-11 flex items-center justify-center text-xl leading-none transition-colors text-white-35"
               onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-white-70)')}
               onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-white-35)')}
             >
-              ×
+              <span aria-hidden="true">×</span>
             </button>
           </div>
 
@@ -219,10 +243,10 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
 
                 {/* Name */}
                 <div>
-                  <label className={`${labelCls} text-white-45`}>
+                  <label htmlFor="quote-name" className={`${labelCls} text-white-45`}>
                     Name <span className="text-brand-gold">*</span>
                   </label>
-                  <input type="text" value={name} onChange={(e) => setName(e.target.value)}
+                  <input type="text" id="quote-name" aria-required="true" value={name} onChange={(e) => setName(e.target.value)}
                     className={inputCls} placeholder="Your name"
                     style={getInputStyle('name')}
                     onFocus={() => setFocusedField('name')}
@@ -232,10 +256,10 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
 
                 {/* Contact info */}
                 <div>
-                  <label className={`${labelCls} text-white-45`}>
+                  <label htmlFor="quote-contact" className={`${labelCls} text-white-45`}>
                     Phone or Email <span className="text-brand-gold">*</span>
                   </label>
-                  <input type="text" value={contact} onChange={(e) => setContact(e.target.value)}
+                  <input type="text" id="quote-contact" aria-required="true" value={contact} onChange={(e) => setContact(e.target.value)}
                     className={inputCls} placeholder="Phone number or email address"
                     style={getInputStyle('contact')}
                     onFocus={() => setFocusedField('contact')}
@@ -312,20 +336,20 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
                   <div style={{ minHeight: 0, overflow: 'hidden' }}>
                     <div className="space-y-4 pt-1 pb-2">
                       <div>
-                        <label className={`${labelCls} text-white-45`}>Number of rooms</label>
-                        <input type="text" value={rooms} onChange={(e) => setRooms(e.target.value)}
+                        <label htmlFor="quote-rooms" className={`${labelCls} text-white-45`}>Number of rooms</label>
+                        <input type="text" id="quote-rooms" value={rooms} onChange={(e) => setRooms(e.target.value)}
                           className={inputCls} placeholder="e.g. 3 bedrooms"
                           style={getInputStyle('rooms')} onFocus={() => setFocusedField('rooms')} onBlur={() => setFocusedField(null)} />
                       </div>
                       <div>
-                        <label className={`${labelCls} text-white-45`}>Number of bathrooms</label>
-                        <input type="text" value={bathrooms} onChange={(e) => setBathrooms(e.target.value)}
+                        <label htmlFor="quote-bathrooms" className={`${labelCls} text-white-45`}>Number of bathrooms</label>
+                        <input type="text" id="quote-bathrooms" value={bathrooms} onChange={(e) => setBathrooms(e.target.value)}
                           className={inputCls} placeholder="e.g. 2"
                           style={getInputStyle('bathrooms')} onFocus={() => setFocusedField('bathrooms')} onBlur={() => setFocusedField(null)} />
                       </div>
                       <div>
-                        <label className={`${labelCls} text-white-45`}>Level of cleaning needed</label>
-                        <select value={cleanLevel} onChange={(e) => setCleanLevel(e.target.value)}
+                        <label htmlFor="quote-cleanLevel" className={`${labelCls} text-white-45`}>Level of cleaning needed</label>
+                        <select id="quote-cleanLevel" value={cleanLevel} onChange={(e) => setCleanLevel(e.target.value)}
                           className={inputCls} style={{ ...getInputStyle('cleanLevel'), appearance: 'none' }}
                           onFocus={() => setFocusedField('cleanLevel')} onBlur={() => setFocusedField(null)}>
                           <option value="" style={{ background: 'var(--color-navy)' }}>Select...</option>
@@ -335,8 +359,8 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
                         </select>
                       </div>
                       <div>
-                        <label className={`${labelCls} text-white-45`}>Frequency</label>
-                        <select value={frequency} onChange={(e) => setFrequency(e.target.value)}
+                        <label htmlFor="quote-frequency" className={`${labelCls} text-white-45`}>Frequency</label>
+                        <select id="quote-frequency" value={frequency} onChange={(e) => setFrequency(e.target.value)}
                           className={inputCls} style={{ ...getInputStyle('frequency'), appearance: 'none' }}
                           onFocus={() => setFocusedField('frequency')} onBlur={() => setFocusedField(null)}>
                           <option value="" style={{ background: 'var(--color-navy)' }}>Select...</option>
@@ -345,8 +369,8 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
                         </select>
                       </div>
                       <div>
-                        <label className={`${labelCls} text-white-45`}>Areas or tasks to focus on</label>
-                        <textarea value={focusAreas} onChange={(e) => setFocusAreas(e.target.value)}
+                        <label htmlFor="quote-focusAreas" className={`${labelCls} text-white-45`}>Areas or tasks to focus on</label>
+                        <textarea id="quote-focusAreas" value={focusAreas} onChange={(e) => setFocusAreas(e.target.value)}
                           className={`${inputCls} resize-none`} rows={3}
                           placeholder="e.g. kitchen and bathrooms only"
                           style={getInputStyle('focus')} onFocus={() => setFocusedField('focus')} onBlur={() => setFocusedField(null)} />
@@ -357,8 +381,10 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
 
                 {/* Space type */}
                 <div>
-                  <label className={`${labelCls} text-white-45`}>Type of space</label>
-                  <select value={spaceType} onChange={(e) => setSpaceType(e.target.value)}
+                  <label htmlFor="quote-spaceType" className={`${labelCls} text-white-45`}>
+                    Type of space <span className="text-brand-gold">*</span>
+                  </label>
+                  <select id="quote-spaceType" aria-required="true" value={spaceType} onChange={(e) => setSpaceType(e.target.value)}
                     className={inputCls}
                     style={{ ...getInputStyle('space'), appearance: 'none' }}
                     onFocus={() => setFocusedField('space')}
@@ -382,8 +408,8 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
 
                 {/* Notes */}
                 <div>
-                  <label className={`${labelCls} text-white-45`}>Notes or questions</label>
-                  <textarea value={notes} onChange={(e) => setNotes(e.target.value)}
+                  <label htmlFor="quote-notes" className={`${labelCls} text-white-45`}>Notes or questions</label>
+                  <textarea id="quote-notes" value={notes} onChange={(e) => setNotes(e.target.value)}
                     className={`${inputCls} resize-none`} rows={3}
                     placeholder={'Anything relevant \u2014 no detail too small'}
                     style={getInputStyle('notes')}
@@ -428,8 +454,8 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
                   <div className="rounded-none p-4 space-y-4" style={{ background: 'var(--color-white-5)', border: '1px solid var(--color-white-10)' }}>
                     <p className="text-xs font-medium uppercase tracking-wider text-brand-gold">Scheduling details</p>
                     <div>
-                      <label className="block text-xs mb-1.5 uppercase tracking-wider text-white-35">Address or neighborhood</label>
-                      <input type="text" value={address} onChange={(e) => setAddress(e.target.value)}
+                      <label htmlFor="quote-address" className="block text-xs mb-1.5 uppercase tracking-wider text-white-35">Address or neighborhood</label>
+                      <input type="text" id="quote-address" value={address} onChange={(e) => setAddress(e.target.value)}
                         className={inputCls} placeholder="e.g. South End, Boston"
                         style={getInputStyle('address')}
                         onFocus={() => setFocusedField('address')}
@@ -468,7 +494,7 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
                 )}
               </div>
 
-              {error && <p className="text-sm mt-4 text-error">{error}</p>}
+              {error && <p role="alert" className="text-sm mt-4 text-error">{error}</p>}
 
               <button
                 onClick={handleSubmit}

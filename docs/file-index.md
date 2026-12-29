@@ -48,6 +48,7 @@
 | `app/layout.tsx` | Root layout — fonts, metadata, global wrappers |
 | `app/globals.css` | Global styles and full CSS token system — all design tokens defined here under @theme |
 | `app/page.tsx` | Root `/` route — currently a stub/placeholder |
+| `app/clean/layout.tsx` | Metadata for `/clean` (title, canonical, OG), from `lib/copy/brazusa-cleaning/page-seo.ts` |
 | `app/clean/page.tsx` | Brazusa Cleaning page at `/clean` — assembles all clean/ components |
 | `app/construction/page.tsx` | Construction client stub — not live |
 | `app/painting/page.tsx` | Painting client stub — not live |
@@ -88,6 +89,7 @@ All components are Brazusa Cleaning-specific and live under `components/clean/`.
 | `components/clean/NewsletterCTA.tsx` | Newsletter signup block — submits to /api/newsletter |
 | `components/clean/ScrollToTop.tsx` | Scroll-to-top button — IntersectionObserver detects dark sections (Hero/Positioning/TrustStats/Services), swaps to off-white bg + navy icon when overlapping |
 | `components/clean/Footer.tsx` | Page footer — links, logo, contact info |
+| `components/clean/helpers/quoteDrawerRequiredFields.ts` | Required-field check for the quote drawer (name, contact, space type) so a missing space type is caught before /api/quote rejects it; colocated test |
 | `components/clean/helpers/testimonialToggle.ts` | Pure toggle function for Testimonials accordion — toggleCategory(current, clicked) |
 | `components/clean/helpers/testimonialToggle.test.ts` | Tests for testimonialToggle — open, close, switch, open-from-null |
 
@@ -129,6 +131,7 @@ Zyon Pro Services page (`/zyon`), `zy-` tokens only:
 
 | File | Purpose |
 |---|---|
+| `lib/copy/brazusa-cleaning/page-seo.ts` | Title, canonical (/clean) and schema.org LocalBusiness data for the cleaning page at / and /clean; colocated test |
 | `lib/copy/brazusa-cleaning/base.ts` | Shared/fallback copy for all segments — used when segment override not present |
 | `lib/copy/brazusa-cleaning/index.ts` | Copy resolver — merges base copy with segment overrides, main entry point |
 | `lib/copy/brazusa-cleaning/types.ts` | TypeScript types for all copy structures (HeroCopy, SegmentCopy, ServiceDefinition, etc.) |

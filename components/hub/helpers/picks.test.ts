@@ -34,4 +34,8 @@ describe('noteWithPicks', () => {
     expect(note.endsWith(typed)).toBe(true)
     expect(note).toMatch(/\n\+ \d+\n/)
   })
+  it('sends a very long note alone, whole, rather than cut it for the list', () => {
+    const typed = 'x'.repeat(NOTE_MAX - 4)
+    expect(noteWithPicks('I picked:', [trip, mail], typed)).toBe(typed)
+  })
 })

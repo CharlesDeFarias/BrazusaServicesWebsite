@@ -42,7 +42,7 @@ export const pt: HubCopy = {
     job: 'Como a gente ajuda no trabalho',
     creative: 'Como a gente ajuda na criação',
     ai: 'Como a gente usa IA',
-    other: 'Ver tudo',
+    other: 'Ver a lista completa',
   },
   picks: {
     title: 'Sua lista',
@@ -88,7 +88,7 @@ export const pt: HubCopy = {
   },
   doors: {
     title: 'Serviços como limpeza',
-    intro: 'Empresas com quem a gente trabalha. Toque numa para ver a página.',
+    intro: 'Empresas com quem a gente trabalha. Toque numa para ver a página (em inglês).',
     items: [
       { href: '/clean', name: 'Brazusa Cleaning', detail: 'Casas, imóveis de temporada, escritórios e prédios' },
       { href: '/zyon', name: 'Zyon Pro Services', detail: 'Espaços comerciais e eventos' },

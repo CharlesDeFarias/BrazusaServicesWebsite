@@ -9835,3 +9835,4 @@ proceed
 10. *instead of Brazusa, lets make it Brazusa Services for now ... "The paperwork... to us" needs reworking* (12/28: two-line headline, the new name, help for creative work, the plan before AI)
 11. *hand us the pile isn't a great replacement either. try again ... then go ahead and publish* (12/28: "Everybody's behind on something. We'll catch you up.")
 12. *there should be a navigation bar ... dark mode ... expandable pills ... one advanced form after MVP* (12/28: menu bar, dark look by default, one list across the page, merged "more than AI" section, blanks for video and audio, services with what is coming)
+13. *do a final review and make any final changes you think are wise ... publish when done* (12/28: work cases closed on a phone until tapped, clearer link under the top list, dark link preview, a very long note is never cut for the list, each page tested for noindex)

@@ -44,7 +44,7 @@ export const en: HubCopy = {
     job: 'How we help at work',
     creative: 'How we help with creative work',
     ai: 'How we use AI',
-    other: 'See everything',
+    other: 'See the long list',
   },
   picks: {
     title: 'Your list',

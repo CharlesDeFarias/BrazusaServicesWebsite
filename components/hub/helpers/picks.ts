@@ -13,6 +13,8 @@ export function noteWithPicks(title: string, picks: Pick[], note: string): strin
   if (picks.length === 0) return note
   const typed = note.trim() ? `\n\n${note.trim()}` : ''
   const room = NOTE_MAX - typed.length - '\n+ 999'.length
+  // What they typed fills the note by itself: it goes alone, whole.
+  if (room < title.length) return note.trim().slice(0, NOTE_MAX)
   let list = title
   let used = 0
   for (const { text } of picks) {

@@ -118,7 +118,7 @@
 .bh-contact { background: var(--end); }
 .bh-contact h2 { color: var(--end-title); font-size: clamp(3rem, 9vw, 7rem); font-weight: 900; letter-spacing: -0.035em; line-height: .92; }
 .bh-contact p { margin-top: 16px; font-size: 1.25rem; }
-.bh-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 18px var(--bh-side); background: var(--deep); color: var(--color-bh-sky); font-size: 1rem; }
+.bh-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 18px var(--bh-side); background: var(--deep); color: var(--color-bh-sky); font-size: 1rem; }
 .bh-footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .25em; }
 
 @media (max-width: 960px) {
@@ -136,6 +136,10 @@
   .bh-case h3 svg { display: block; }
   .bh-case-open { position: static; display: none; padding: 0 20px 18px; }
   .bh-case-open[data-open] { display: block; }
+  /* Until someone taps, every case is closed on a phone, also before the page's script has loaded. */
+  .bh-cases[data-rest] .bh-case-open { display: none; }
+  .bh-cases[data-rest] .bh-plus { transform: none; }
+  .bh-cases[data-rest] .bh-case h3 button { border-color: transparent; }
   .bh-case-open > p { padding-bottom: 12px; color: var(--soft); font: 400 1.125rem/1.45 var(--bh-body); }
   .bh-ways { grid-template-columns: 1fr; }
   .bh-ways li + li { border-top: 2px solid var(--edge); border-left: 0; }

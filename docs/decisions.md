@@ -340,6 +340,8 @@ When a decision is made, add it here before the session ends. Format:
 **Why:** With WhatsApp, people often open the app and never press send. So the same press emails the lead first (`/api/hub-lead`), with details of the visit, and WhatsApp opens with the note typed in.
 **Constraints:** The WhatsApp button just says "Send on WhatsApp" (Charles, 12/28/2026); the screen after it says we have the note. No IP address is kept. The email goes to the inbox that gets quote requests; nothing is written to Airtable or the Sheet. Resend returns a failed send instead of throwing, so `hub-lead-email.ts` checks for it. Before the page's script loads, the buttons are plain WhatsApp links.
 **Pitch links:** add `?ref=some-name` to the address and the lead email says which link brought the person. Do not put a person's name in it: they can see it.
+**Work cases on a phone (12/28/2026):** all closed until someone taps, and any of them can be closed again. A wide screen always has one open, so the first render has the first case open; `hub.css` keeps it hidden on a phone until the page's script takes over (`data-rest`, `helpers/use-narrow.ts`).
+
 **Draft blanks:** `draft` on `HubPage` shows dashed boxes for the logo, the video, the audio, the photo and case details not written yet. The home page must not pass it.
 
 **Decision:** The hub page has two looks, dark by default and the yellow one behind a small switch (Charles, 12/28/2026).

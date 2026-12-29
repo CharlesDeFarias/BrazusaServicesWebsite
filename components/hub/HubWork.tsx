@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties, type JSX } from 'react
 import { shownCases } from '@/lib/copy/brazusa-hub/helpers/shown-cases'
 import type { HubCase, HubCopy, HubLine } from '@/lib/copy/brazusa-hub/types'
 import { useHashOpen } from './helpers/use-hash-open'
+import { useNarrow } from './helpers/use-narrow'
 import { useOneOpen } from './helpers/use-one-open'
 import { CheckIcon, PlusIcon } from './HubIcons'
 import { HubListen } from './HubMedia'
@@ -46,9 +47,14 @@ function Case({ item, row, open, onToggle, onLink, blank }: CaseProps): JSX.Elem
 
 // One set of markup, two layouts (hub.css): on a phone each case opens under its
 // name; on a wide screen the names stay on the left, joined to the open case like a folder and its tab.
+// A wide screen always has one open. A phone starts with all of them closed, and any of them can be closed again.
 export default function HubWork({ work, draft, audio }: Props): JSX.Element {
   const cases = shownCases(work.cases, draft)
-  const { open, toggle, show } = useOneOpen(0, false)
+  const narrow = useNarrow()
+  const { open, toggle, show } = useOneOpen(0, narrow)
+  const [touched, setTouched] = useState(false)
+  const resting = narrow && !touched
+  const shown = resting ? null : open
   const list = useRef<HTMLDivElement>(null)
   const [seen, setSeen] = useState(false)
 
@@ -64,13 +70,19 @@ export default function HubWork({ work, draft, audio }: Props): JSX.Element {
     return () => watch.disconnect()
   }, [])
 
+  function tap(index: number, button: HTMLElement): void {
+    setTouched(true)
+    if (resting) show(index)
+    else toggle(index, button)
+  }
+
   return (
     <section id="work" className="bh-section bh-quiet" aria-labelledby="work-title">
       <h2 id="work-title">{work.title}</h2>
       <HubListen label={audio} />
-      <div ref={list} className="bh-cases" data-seen={seen || undefined} style={{ '--cases': cases.length } as CSSProperties}>
+      <div ref={list} className="bh-cases" data-rest={!touched || undefined} data-seen={seen || undefined} style={{ '--cases': cases.length } as CSSProperties}>
         {cases.map((item, i) => (
-          <Case key={item.id} item={item} row={i + 1} open={open === i} onToggle={(button) => toggle(i, button)} onLink={() => show(i)} blank={draft ? work.blank : undefined} />
+          <Case key={item.id} item={item} row={i + 1} open={shown === i} onToggle={(button) => tap(i, button)} onLink={() => { setTouched(true); show(i) }} blank={draft ? work.blank : undefined} />
         ))}
       </div>
     </section>

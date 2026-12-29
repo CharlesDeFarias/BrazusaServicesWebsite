@@ -68,6 +68,7 @@
 @media (max-width: 860px) {
   .bh-media-in, .bh-more-foot, .bh-us-photo, .bh-us-foot, .bh-offer-in, .bh-faq { grid-template-columns: minmax(0, 1fr); }
   .bh-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .bh-us-photo .bh-blank { order: 1; }
   .bh-soon { grid-template-columns: 1fr 1fr; }
   :is(.bh-offer, .bh-more-foot) .bh-btn { width: 100%; }
 }

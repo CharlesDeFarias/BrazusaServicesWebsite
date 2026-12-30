@@ -34,6 +34,8 @@ export const metadata: Metadata = {
   title: 'Nurse Aloane · Certified Nurse Injector · Greater Boston',
   description:
     'Nurse Aloane — Certified Nurse Injector serving the Greater Boston area. Botox, fillers, PRP, vitamins, peptides and medical weight loss.',
+  // A preview with sample reviews and unconfirmed wording: kept out of search until the owner has approved it.
+  robots: { index: false, follow: false },
 }
 
 export default function NurseAloaneLayout({ children }: { children: React.ReactNode }) {

@@ -354,3 +354,6 @@ When a decision is made, add it here before the session ends. Format:
 **Decision:** Fonts are files in `app/fonts/`, loaded with `next/font/local`, on every page (Charles, 12/28/2026).
 **Why:** A production build failed on 12/28 while fetching Google fonts, on a commit that only changed docs. Builds no longer need Google.
 **How to apply:** Do not add `next/font/google`. To add a font, put its Latin woff2 file in `app/fonts/` and its copyright line in the README there.
+
+**Decision:** `/nurse-aloane` is shown again, as it was before it was hidden in June (Charles, 12/29/2026), so he can look at it.
+**Constraints:** It is a preview: the reviews are samples and the wording is not confirmed by its owner. It is not linked from any page and it asks search engines to stay away (`robots` in its layout). Do not hand the address to the public until the samples are replaced. To hide it again, call `notFound()` in `app/nurse-aloane/page.tsx`.

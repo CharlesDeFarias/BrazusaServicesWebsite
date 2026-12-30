@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import nextConfig from './next.config'
 
@@ -31,6 +32,35 @@ describe('next.config rewrites', () => {
     expect(rewrites).toEqual([
       { source: '/phoenix', destination: '/phoenix/index.html' },
       { source: '/phoenix/:path*', destination: '/phoenix/:path*/index.html' },
+      { source: '/adriana', destination: '/adriana/index.html' },
     ])
+  })
+})
+
+describe('the locked page in public/adriana', () => {
+  const file = readFileSync('public/adriana/index.html', 'utf8')
+
+  it('is kept out of search and out of shared caches, at the address and under it', async () => {
+    const rules = (await nextConfig.headers?.()) ?? []
+    for (const source of ['/adriana', '/adriana/:path*']) {
+      const headers = Object.fromEntries((rules.find((rule) => rule.source === source)?.headers ?? []).map((h) => [h.key, h.value]))
+      expect(headers['X-Robots-Tag']).toContain('noindex')
+      expect(headers['Referrer-Policy']).toBe('no-referrer')
+      expect(headers['Cache-Control']).toContain('private')
+    }
+  })
+
+  it('holds its page only as encrypted data, with no key in the file', () => {
+    expect(file).toContain('type="application/octet-stream"')
+    expect(file).toContain('AES-GCM')
+    expect(file).toContain('noindex')
+    // The readable build has sections with this class; the locked file must not.
+    expect(file).not.toContain('class="screen')
+    // The key travels only in the link, after the # sign.
+    expect(file).not.toMatch(/[#?&]k=[A-Za-z0-9_-]{20,}/)
+  })
+
+  it('loads nothing from another site', () => {
+    expect(file.match(/(src|href)="https?:/g)).toBeNull()
   })
 })

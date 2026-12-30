@@ -13,9 +13,10 @@
 | `CODEX.md` | Codex project instructions — mirrors CLAUDE.md intent for Codex sessions |
 | `AGENTS.md` | Codex agent config — defines Codex agent behaviors for this project |
 | `README.md` | Project overview, setup instructions, app shape, documentation map |
-| `next.config.ts` | Next.js config — host-based domain-relay redirects (Zyon domains to /zyon) and the rewrites that serve the static draft in public/phoenix |
-| `next.config.test.ts` | Tests the Zyon domain redirect: hosts matched, others not, temporary; and the /phoenix rewrites |
+| `next.config.ts` | Next.js config — host-based domain-relay redirects (Zyon domains to /zyon) and the rewrites that serve the static draft in public/phoenix and the locked page in public/adriana, with that page's headers |
+| `next.config.test.ts` | Tests the Zyon domain redirect: hosts matched, others not, temporary; the /phoenix rewrites; that the page in public/adriana is still locked |
 | `public/phoenix/` | Built files of the Phoenix Nest Studio draft, a separate Astro project. Never edit here: change the source and publish again |
+| `public/adriana/index.html` | A private page, locked: encrypted data that opens only from its full link. Made by a separate private project; never edit here |
 | `app/hub/` | Candidate home page: `/hub`, `/hub/pt` and `/hub/es`, its layout, styles, link-preview images and unlisted test |
 | `components/hub/` | Sections of the candidate home page and the contact drawer |
 | `components/hub/helpers/` | `use-scenes.ts` turns the scenes at the top of the hub page; `use-one-open.ts` opens one item at a time without the page jumping; `use-hash-open.ts` opens what a link points at; `use-narrow.ts` tells a phone-width screen; `picks.ts` the list people build; `theme.ts` the two looks; `lead-message.ts` the drawer's rules and WhatsApp text; `send-lead.ts` how someone arrived, and the send |

@@ -20,6 +20,20 @@ const nextConfig: NextConfig = {
       // Next serves files in public by exact name only, so page addresses are mapped to their index.html.
       { source: "/phoenix", destination: "/phoenix/index.html" },
       { source: "/phoenix/:path*", destination: "/phoenix/:path*/index.html" },
+      // A private page, locked (docs/decisions.md): one encrypted file in public/adriana.
+      { source: "/adriana", destination: "/adriana/index.html" },
+    ];
+  },
+  async headers() {
+    // The locked page: never listed, never cached by a shared cache, and it tells other sites nothing about its visitors.
+    const locked = [
+      { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+      { key: "Referrer-Policy", value: "no-referrer" },
+      { key: "Cache-Control", value: "private, no-cache" },
+    ];
+    return [
+      { source: "/adriana", headers: locked },
+      { source: "/adriana/:path*", headers: locked },
     ];
   },
 };

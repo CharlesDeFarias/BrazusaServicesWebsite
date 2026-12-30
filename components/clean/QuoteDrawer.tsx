@@ -38,6 +38,8 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
   const [spaceType, setSpaceType]         = useState('')
   const [notes, setNotes]                 = useState('')
   const [outcome, setOutcome]             = useState<Outcome>('contact')
+  // Spam trap, as on the condo form: hidden from people, filled by bots; /api/quote drops a filled one before any write (approved by Charles 12/29)
+  const [website, setWebsite]             = useState('')
 
   const [rooms, setRooms]           = useState('')
   const [bathrooms, setBathrooms]   = useState('')
@@ -118,6 +120,7 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
           spaceType,
           notes,
           outcome,
+          website,
           ...(detailsOpen && { rooms, bathrooms, cleanLevel, frequency, focusAreas }),
           ...(outcome === 'schedule' && { address, preferredDays, timeOfDay }),
         }),
@@ -140,6 +143,7 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
     setSpaceType('')
     setNotes('')
     setOutcome('contact')
+    setWebsite('')
     setRooms('')
     setBathrooms('')
     setCleanLevel('')
@@ -240,6 +244,14 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
           ) : (
             <>
               <div className="space-y-5">
+
+                {/* Spam trap: off-screen, out of the tab order, no autofill name, so people never fill it */}
+                <div aria-hidden style={{ position: 'absolute', left: '-9999px', height: 0, overflow: 'hidden' }}>
+                  <label>
+                    Website
+                    <input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+                  </label>
+                </div>
 
                 {/* Name */}
                 <div>

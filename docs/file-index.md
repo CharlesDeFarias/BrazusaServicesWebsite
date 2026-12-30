@@ -89,6 +89,7 @@ All components are Brazusa Cleaning-specific and live under `components/clean/`.
 | `components/clean/NewsletterCTA.tsx` | Newsletter signup block — submits to /api/newsletter |
 | `components/clean/ScrollToTop.tsx` | Scroll-to-top button — IntersectionObserver detects dark sections (Hero/Positioning/TrustStats/Services), swaps to off-white bg + navy icon when overlapping |
 | `components/clean/Footer.tsx` | Page footer — links, logo, contact info |
+| `components/clean/CleaningFaq.tsx` | FAQ section on the cleaning page (native details/summary), between ServiceArea and FinalCTA |
 | `components/clean/helpers/quoteDrawerRequiredFields.ts` | Required-field check for the quote drawer (name, contact, space type) so a missing space type is caught before /api/quote rejects it; colocated test |
 | `components/clean/helpers/testimonialToggle.ts` | Pure toggle function for Testimonials accordion — toggleCategory(current, clicked) |
 | `components/clean/helpers/testimonialToggle.test.ts` | Tests for testimonialToggle — open, close, switch, open-from-null |
@@ -131,6 +132,7 @@ Zyon Pro Services page (`/zyon`), `zy-` tokens only:
 
 | File | Purpose |
 |---|---|
+| `lib/copy/brazusa-cleaning/faq.ts` | FAQ questions and answers; each restates a claim already on the page; colocated test (no em dash, no client names or prices) |
 | `lib/copy/brazusa-cleaning/page-seo.ts` | Title, canonical (/clean) and schema.org LocalBusiness data for the cleaning page at / and /clean; colocated test |
 | `lib/copy/brazusa-cleaning/base.ts` | Shared/fallback copy for all segments — used when segment override not present |
 | `lib/copy/brazusa-cleaning/index.ts` | Copy resolver — merges base copy with segment overrides, main entry point |

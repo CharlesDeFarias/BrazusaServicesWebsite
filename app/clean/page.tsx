@@ -15,6 +15,7 @@ import Testimonials     from '@/components/clean/Testimonials'
 import ServiceArea      from '@/components/clean/ServiceArea'
 import TrustStats       from '@/components/clean/TrustStats'
 import FinalCTA         from '@/components/clean/FinalCTA'
+import CleaningFaq      from '@/components/clean/CleaningFaq'
 import Footer           from '@/components/clean/Footer'
 import QuoteDrawer      from '@/components/clean/QuoteDrawer'
 import ScrollToTop      from '@/components/clean/ScrollToTop'
@@ -187,6 +188,8 @@ export default function CleanPage(): JSX.Element {
       <About />
       {/* 11. Service Area (off-white) */}
       <ServiceArea onQuoteClick={() => openDrawer()} />
+      {/* 11b. FAQ (linen) */}
+      <CleaningFaq />
       {/* 12. Final CTA + Contact (off-white) */}
       <FinalCTA onQuoteClick={() => openDrawer()} />
       {/* 14. Footer (navy) */}

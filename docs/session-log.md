@@ -9805,6 +9805,7 @@ proceed
 16. *Push both live* (copy pass 2 and the capability sheet live, main 3be9408; docs 9cadca7). Design v2 rebased and held for his read.
 17. *Capability sheet for Brazusa Cleaning too (note to bu cleaning); new design looks good; compare with the Brazusa Cleaning site before finishing tonight.* Handoff HO-FBUW502 to brazusa-ops. Found the preview stale (v2 fonts on v1 colors) and restarted it; he confirmed the real v2. He picked all four lessons (search data, price factors, owner reply, more towns); built test-first, design-reviewed, pushed with v2.
 18. *Fix Brazusa gaps* (branch c/brazusa-gaps). Integration-safety on the honeypot found a live bug: no space type picked meant a 400 and a lost lead. Fixed in the browser (no payload change); drawer made a real dialog; title, canonical /clean and schema.org data for / and /clean; / out of the sitemap; a text link in the contact block. Honeypot and an FAQ left for his yes.
+19. *(12/29) Push it live; yes to the spam trap; FAQ: "just draft it, use chatgpt for help, and then push it live dont wait for me to review".* No ChatGPT tool here, so Claude drafted the FAQ from on-page facts and the copy-review agent corrected four overreaches. Spam trap copied from the condo form. Design-reviewed, rebased on main, pushed.
 
 ## Session: 2026-12-27 (/phoenix, temporary client draft; Claude, BU WEBSITES seat)
 

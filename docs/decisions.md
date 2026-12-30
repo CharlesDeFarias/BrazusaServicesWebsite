@@ -91,10 +91,12 @@ When a decision is made, add it here before the session ends. Format:
 **Why:** Single contact field was ambiguous. Users should be able to provide both.
 **Constraints:** This change touches the API route, Airtable fields, and Resend template. Never implement without producing a change manifest and getting confirmation first.
 
-**Decision (12/28/2026):** The drawer checks space type in the browser before sending (`components/clean/helpers/quoteDrawerRequiredFields.ts`), because `/api/quote` requires it and a missing one used to end in a generic error and a lost request. The drawer is a real modal dialog (role, label, focus in and back, `inert` while closed). No payload change. A honeypot `website` field like the condo form's was reviewed by integration-safety and waits on Charles's yes.
+**Decision (12/28/2026):** The drawer checks space type in the browser before sending (`components/clean/helpers/quoteDrawerRequiredFields.ts`), because `/api/quote` requires it and a missing one used to end in a generic error and a lost request. The drawer is a real modal dialog (role, label, focus in and back, `inert` while closed). No payload change. A honeypot `website` field like the condo form's was reviewed by integration-safety (no destination change; the route drops a filled one before any write) and added on Charles's yes 12/29/2026, with the condo form's guards (off-screen, aria-hidden, tabIndex -1, autocomplete off, no name).
 
 **Decision (12/28/2026):** `/` and `/clean` share one title and one canonical, `https://www.brazusa.com/clean` (`lib/copy/brazusa-cleaning/page-seo.ts`), and `/` is out of the sitemap, because `/` becomes the hub. When the hub takes `/`, it gets its own metadata and goes back in the sitemap.
 **Constraints:** The cleaning page's schema.org data claims only what that page states: no languages, ratings, reviews, prices, address or client names.
+
+**Decision (12/29/2026):** The cleaning page has an FAQ (`components/clean/CleaningFaq.tsx`, copy in `lib/copy/brazusa-cleaning/faq.ts`) between Service Area and the final call to action. Charles said to draft and push it without his review; every answer restates something the page already says, checked by the copy-review agent. Keep it that way: a new FAQ claim needs the same claim elsewhere on the page or Charles's word.
 
 ---
 

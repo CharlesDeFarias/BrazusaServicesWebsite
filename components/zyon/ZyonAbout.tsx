@@ -1,12 +1,12 @@
 import type { JSX } from 'react'
 import Image from 'next/image'
-import { aboutCopy } from '@/lib/copy/zyon-pro/content'
+import { aboutCopy, zyonPageSwitches } from '@/lib/copy/zyon-pro/content'
 import { zyonPhotos } from '@/lib/copy/zyon-pro/photos'
 import ZyonBuildingIllustration from './ZyonBuildingIllustration'
 
 // Company first (Charles, 12/27): the owner is named once, in the body, as the
-// person who quotes and stays in touch. Brazusa sits here as extra capacity,
-// with no Brazusa Cleaning clients or addresses named.
+// person who quotes and stays in touch. While zyonPageSwitches allows it, Brazusa
+// sits here as extra capacity, with no Brazusa Cleaning clients or addresses named.
 export default function ZyonAbout(): JSX.Element {
   const crewPhoto = zyonPhotos.crew
 
@@ -37,17 +37,19 @@ export default function ZyonAbout(): JSX.Element {
             ))}
           </dl>
 
-          <div className="mt-10 bg-zy-ink border border-zy-steel p-6 sm:p-7">
-            <h3 className="font-zy-display font-extrabold uppercase text-2xl text-zy-chalk">{aboutCopy.backingTitle}</h3>
-            <p className="mt-3 leading-relaxed text-zy-fog">{aboutCopy.backingBody}</p>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {aboutCopy.trades.map((trade) => (
-                <li key={trade} className="px-3 py-1.5 text-sm border border-zy-steel text-zy-chalk">
-                  {trade}
-                </li>
-              ))}
-            </ul>
-          </div>
+          {zyonPageSwitches.showBrazusaCapacityOffer && (
+            <div className="mt-10 bg-zy-ink border border-zy-steel p-6 sm:p-7">
+              <h3 className="font-zy-display font-extrabold uppercase text-2xl text-zy-chalk">{aboutCopy.backingTitle}</h3>
+              <p className="mt-3 leading-relaxed text-zy-fog">{aboutCopy.backingBody}</p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {aboutCopy.trades.map((trade) => (
+                  <li key={trade} className="px-3 py-1.5 text-sm border border-zy-steel text-zy-chalk">
+                    {trade}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </section>

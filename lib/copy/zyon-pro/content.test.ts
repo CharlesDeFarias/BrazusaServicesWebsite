@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import * as content from './content'
-import { zyonFaqs } from './faq'
+import { buildZyonFaqs, zyonFaqs } from './faq'
+import { capabilitySheetCopy } from './capabilities'
 
 // Every string a visitor can read on /zyon, gathered from the copy modules.
 function collectVisibleStrings(value: unknown): string[] {
@@ -50,5 +51,36 @@ describe('Zyon page copy rules', () => {
   it('keeps the contact details Jean gave', () => {
     expect(zyonContact.phoneHref).toBe('tel:+16173084448')
     expect(zyonContact.email).toBe('jeanlfarias@hotmail.com')
+  })
+  it('answers "Where do you work?" with every approved town', () => {
+    const whereAnswer = zyonFaqs.find((faq) => faq.question === 'Where do you work?')?.answer ?? ''
+    for (const town of content.serviceAreaCopy.towns) expect(whereAnswer).toContain(town)
+  })
+
+  // One switch must take every such claim off the page, the FAQ and the sheet.
+  it('drops every Brazusa capacity claim when the switch is off', () => {
+    const capacityClaim = /Brazusa|more hands|add crews/i
+    expect(collectVisibleStrings(buildZyonFaqs(false)).filter((line) => capacityClaim.test(line))).toEqual([])
+    expect(collectVisibleStrings(buildZyonFaqs(true)).filter((line) => capacityClaim.test(line))).toHaveLength(1)
+    expect(capabilitySheetCopy.capacity).toMatch(capacityClaim)
+  })
+  // One value feeds the page and the sheet.
+  it('states the crew size from one value, never as a range', () => {
+    const allStrings = [...pageStrings, ...collectVisibleStrings(capabilitySheetCopy)]
+    expect(allStrings.filter((line) => /6 to 9|6\u20139|6-9/.test(line))).toEqual([])
+    expect(content.aboutCopy.stats[0].figure).toBe(content.zyonCrewSize)
+    expect(content.aboutCopy.body).toContain(`crew of ${content.zyonCrewSize} `)
+    expect(capabilitySheetCopy.overview).toContain(`crew of ${content.zyonCrewSize} `)
+  })
+
+  it('offers nights and after hours, never daytime shifts', () => {
+    const allStrings = [...pageStrings, ...collectVisibleStrings(capabilitySheetCopy)]
+    expect(allStrings.filter((line) => /\bdays\b/i.test(line) && !/\d+ days|\bdays a week\b/i.test(line))).toEqual([])
+  })
+
+  it('does not promise a big contract on the crew alone', () => {
+    const bigContract = buildZyonFaqs(false).find((faq) => faq.question === 'Can you take on a big contract?')?.answer ?? ''
+    expect(bigContract).not.toMatch(/^Yes\b/)
+    expect(bigContract).toContain(`crew of ${content.zyonCrewSize}`)
   })
 })

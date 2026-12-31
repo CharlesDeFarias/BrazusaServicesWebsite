@@ -32,7 +32,7 @@ export default function ZyonHero(): JSX.Element {
           </div>
           <p className="zy-rise-4 mt-5 text-sm text-zy-fog">
             {heroCopy.textPrompt}{' '}
-            <a href={zyonContact.smsHref} className="zy-focus font-semibold text-zy-chalk underline decoration-zy-signal decoration-2 underline-offset-4 hover:text-zy-signal">
+            <a href={zyonContact.smsHref} className="zy-focus inline-block py-3 -my-3 font-semibold text-zy-chalk underline decoration-zy-signal decoration-2 underline-offset-4 hover:text-zy-signal">
               {heroCopy.textCta}
             </a>
           </p>

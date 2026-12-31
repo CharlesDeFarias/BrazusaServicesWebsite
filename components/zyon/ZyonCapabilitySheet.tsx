@@ -1,5 +1,6 @@
 import type { JSX } from 'react'
 import { capabilitySheetCopy as sheet } from '@/lib/copy/zyon-pro/capabilities'
+import { zyonPageSwitches } from '@/lib/copy/zyon-pro/content'
 
 // A Letter-size sheet: on screen it sits on the paper texture like a page on a desk,
 // in print it is the whole page (zyon.css .zy-sheet print rules). Two columns
@@ -45,8 +46,12 @@ export default function ZyonCapabilitySheet(): JSX.Element {
             <h2 className="mt-6 font-zy-display font-extrabold uppercase text-xl">{sheet.termsTitle}</h2>
             <p className="mt-2 text-sm leading-relaxed">{sheet.terms}</p>
 
-            <h2 className="mt-6 font-zy-display font-extrabold uppercase text-xl">{sheet.capacityTitle}</h2>
-            <p className="mt-2 text-sm leading-relaxed">{sheet.capacity}</p>
+            {zyonPageSwitches.showBrazusaCapacityOffer && (
+              <>
+                <h2 className="mt-6 font-zy-display font-extrabold uppercase text-xl">{sheet.capacityTitle}</h2>
+                <p className="mt-2 text-sm leading-relaxed">{sheet.capacity}</p>
+              </>
+            )}
           </div>
 
           <aside className="sm:border-l print:border-l border-zy-steel sm:pl-6 print:pl-6">

@@ -1,8 +1,9 @@
 // Copy for the /zyon landing page (Zyon Pro Services, Inc.).
 // Every claim here traces to the record: the MA corporation filing (organized
 // 2021-02-24), Jean's own 11/29 answers (insurance, crew, nights, any job size,
-// bigger jobs get a better rate), Charles's 12/23 rulings (crew of 6 to 9,
-// Greater Boston incl. North Reading, short-term rentals in but not the focus)
+// bigger jobs get a better rate), Charles's 12/23 rulings (crew size, see zyonCrewSize;
+// Greater Boston incl. North Reading, short-term rentals in but not the focus;
+// Jean 11/29 again: extra hours are nights only, so no daytime offer)
 // and Charles's 12/27 answers (company first, Jean named once; English,
 // Portuguese and Spanish; daily, weekly, one-time, move-out and
 // post-construction; free on-site estimate; supplies can be ours, not by default).
@@ -21,6 +22,21 @@ export const zyonContact = {
   email: 'jeanlfarias@hotmail.com',
   emailHref: 'mailto:jeanlfarias@hotmail.com',
 } as const
+
+// Lines that can come off the page, each behind one switch, so it is a one-word
+// change and a redeploy instead of an edit across files.
+export type ZyonPageSwitches = {
+  // Off hides the About block "Need more than one crew?", the FAQ's Brazusa
+  // sentence and the sheet's "Room to grow".
+  showBrazusaCapacityOffer: boolean
+}
+
+export const zyonPageSwitches: ZyonPageSwitches = {
+  showBrazusaCapacityOffer: false,
+}
+
+// One crew figure for the page and the capability sheet. Change it here only.
+export const zyonCrewSize = '6'
 
 export type ZyonNavLink = { label: string; href: string }
 
@@ -48,7 +64,7 @@ export const heroCopy = {
   glanceTitle: 'At a glance',
   glance: [
     { label: 'We clean', value: 'Offices, buildings, events, move-outs' },
-    { label: 'Hours', value: 'Days, nights or after hours' },
+    { label: 'Hours', value: 'Nights and after hours' },
     { label: 'Schedule', value: 'Daily, weekly or one time' },
     { label: 'Estimate', value: 'Free, on site' },
     { label: 'Insurance', value: 'Liability and workers\u2019 comp' },
@@ -119,7 +135,7 @@ export const schedulesCopy = {
   oneTimeMark: 'Once',
   detailsTitle: 'The details',
   details: [
-    { label: 'Hours', body: 'Days, nights or after hours, set around when your space is in use.' },
+    { label: 'Hours', body: 'Nights and after hours, set around when your space is empty.' },
     { label: 'Supplies', body: 'We use the supplies you already have, or bring our own. We settle it at the estimate.' },
     { label: 'Pricing', body: 'A clear price after the free on-site estimate. Bigger jobs get a better rate.' },
     { label: 'Paperwork', body: 'A certificate of insurance (liability and workers\u2019 comp) and a W-9 before the first shift.' },
@@ -130,7 +146,7 @@ export const schedulesCopy = {
   priceFactors: [
     'How big the space is',
     'How often we clean',
-    'When we clean: days, nights or after hours',
+    'When we clean: nights or after hours',
     'How much cleaning it needs',
     'Whose supplies we use',
   ],
@@ -151,9 +167,9 @@ export const aboutCopy = {
   eyebrow: 'About',
   headline: 'A local crew with one number to call.',
   body:
-    'Zyon Pro Services is a Massachusetts cleaning company, incorporated in 2021, with a crew of 6 to 9 working out of Norwood and Boston. The owner, Jean Farias, quotes every job and stays your contact after it starts.',
+    `Zyon Pro Services is a Massachusetts cleaning company, incorporated in 2021, with a crew of ${zyonCrewSize} working out of Norwood and Boston. The owner, Jean Farias, quotes every job and stays your contact after it starts.`,
   stats: [
-    { figure: '6\u20139', label: 'people on the crew' },
+    { figure: zyonCrewSize, label: 'people on the crew' },
     { figure: '2021', label: 'incorporated in Massachusetts' },
     { figure: '3', label: 'languages: English, Portuguese, Spanish' },
   ],

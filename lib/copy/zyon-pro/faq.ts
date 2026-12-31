@@ -14,10 +14,6 @@ export const zyonFaqsCopy = {
 export function buildZyonFaqs(showBrazusaCapacityOffer: boolean): ZyonFaq[] {
   return [
     {
-      question: 'Are you insured?',
-      answer: 'Yes, for liability and workers\u2019 comp. You get a certificate of insurance and a W-9 before the first shift.',
-    },
-    {
       question: 'How do you price a job?',
       answer: 'We come out for a free on-site estimate, then give you a clear price. Bigger jobs get a better rate.',
     },

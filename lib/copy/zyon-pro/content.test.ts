@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import * as content from './content'
 import { buildZyonFaqs, zyonFaqs } from './faq'
@@ -82,5 +84,12 @@ describe('Zyon page copy rules', () => {
     const bigContract = buildZyonFaqs(false).find((faq) => faq.question === 'Can you take on a big contract?')?.answer ?? ''
     expect(bigContract).not.toMatch(/^Yes\b/)
     expect(bigContract).toContain(`crew of ${content.zyonCrewSize}`)
+  })
+
+  // Insurance is not described on the page or the sheet for now (12/31/2026).
+  // To bring the lines back, revert the commit that added this test.
+  it('says nothing about insurance', () => {
+    const allStrings = [...pageStrings, ...collectVisibleStrings(capabilitySheetCopy), readFileSync(join(process.cwd(), 'app/zyon/layout.tsx'), 'utf8')]
+    expect(allStrings.filter((line) => /insur|liability|workers\u2019 comp/i.test(line))).toEqual([])
   })
 })

@@ -37,11 +37,8 @@ export const capabilitySheetCopy = {
     { label: 'Area', value: 'Greater Boston; farther for the right contract' },
     { label: 'Languages', value: 'English, Portuguese, Spanish' },
   ],
-  complianceTitle: 'Insurance and paperwork',
+  complianceTitle: 'Paperwork',
   compliance: [
-    'Liability insurance',
-    'Workers\u2019 compensation insurance',
-    'Certificate of insurance on request, issued by our agent',
     'W-9 on request',
   ],
   termsTitle: 'Pricing',

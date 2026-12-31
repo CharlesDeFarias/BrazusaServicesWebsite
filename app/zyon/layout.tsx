@@ -27,7 +27,7 @@ const libreFranklin = localFont({
 
 const title = 'Zyon Pro Services | Commercial Cleaning in Greater Boston'
 const description =
-  'Office, facility, event and move-out cleaning across Greater Boston. Daily, weekly or one-time, nights available. Insured, free on-site estimate, crew speaks English, Portuguese and Spanish.'
+  'Office, facility, event and move-out cleaning across Greater Boston. Daily, weekly or one-time, nights available. Free on-site estimate, crew speaks English, Portuguese and Spanish.'
 
 export const metadata: Metadata = {
   title,

@@ -56,7 +56,7 @@ export const heroCopy = {
   eyebrow: 'Commercial cleaning \u00B7 Greater Boston',
   headline: 'Cleaned after hours. Ready by morning.',
   subline:
-    'Zyon Pro Services cleans offices, buildings and event spaces across Greater Boston, on a set schedule or one time. Insured, with a free on-site estimate and one number to call.',
+    'Zyon Pro Services cleans offices, buildings and event spaces across Greater Boston, on a set schedule or one time, with a free on-site estimate and one number to call.',
   primaryCta: 'Get a free estimate',
   callCtaPrefix: 'Call',
   textPrompt: 'Rather text?',
@@ -67,7 +67,6 @@ export const heroCopy = {
     { label: 'Hours', value: 'Nights and after hours' },
     { label: 'Schedule', value: 'Daily, weekly or one time' },
     { label: 'Estimate', value: 'Free, on site' },
-    { label: 'Insurance', value: 'Liability and workers\u2019 comp' },
     { label: 'Languages', value: 'English, Portugu\u00EAs, Espa\u00F1ol' },
   ],
 } as const
@@ -138,7 +137,7 @@ export const schedulesCopy = {
     { label: 'Hours', body: 'Nights and after hours, set around when your space is empty.' },
     { label: 'Supplies', body: 'We use the supplies you already have, or bring our own. We settle it at the estimate.' },
     { label: 'Pricing', body: 'A clear price after the free on-site estimate. Bigger jobs get a better rate.' },
-    { label: 'Paperwork', body: 'A certificate of insurance (liability and workers\u2019 comp) and a W-9 before the first shift.' },
+    { label: 'Paperwork', body: 'A W-9 before the first shift.' },
   ],
   // Charles 12/28, from the Brazusa comparison: say what moves the price,
   // never a number (prices come from the on-site estimate).
@@ -158,7 +157,7 @@ export const howItWorksCopy = {
   steps: [
     { title: 'Reach out', body: 'Call, text or send the form. Tell us what the space is, roughly how big, and when it needs cleaning.' },
     { title: 'Free on-site estimate', body: 'We come by, walk the space with you and agree on exactly what gets cleaned.' },
-    { title: 'Price and paperwork', body: 'You get a clear price, then a certificate of insurance and a W-9 before day one.' },
+    { title: 'Price and paperwork', body: 'You get a clear price, then a W-9 before day one.' },
     { title: 'Cleaning starts', body: 'On the schedule you picked. If anything needs fixing, you call the same number you called first.' },
   ],
 } as const

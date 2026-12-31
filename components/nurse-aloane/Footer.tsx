@@ -8,6 +8,8 @@ const NAV_IDS = ['about', 'services', 'whyme', 'reviews', 'contact'] as const
 export default function Footer() {
   const { t } = useLanguage()
 
+  // No reviews yet, no link to them.
+  const navIds = NAV_IDS.filter((id) => id !== 'reviews' || t.reviews.items.length > 0)
   const navLabels: Record<(typeof NAV_IDS)[number], string> = {
     about: t.nav.about,
     services: t.nav.services,
@@ -32,7 +34,7 @@ export default function Footer() {
           <div>
             <p className="text-xs uppercase tracking-na-eyebrow text-na-ivory/40">{t.footer.nav}</p>
             <ul className="mt-4 space-y-2">
-              {NAV_IDS.map((id) => (
+              {navIds.map((id) => (
                 <li key={id}>
                   <a href={`#${id}`} className="text-na-ivory/75 transition-colors hover:text-na-champagne">
                     {navLabels[id]}

@@ -20,6 +20,8 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // No reviews yet, no link to them.
+  const navIds = NAV_IDS.filter((id) => id !== 'reviews' || t.reviews.items.length > 0)
   const navLabels: Record<(typeof NAV_IDS)[number], string> = {
     about: t.nav.about,
     services: t.nav.services,
@@ -43,13 +45,13 @@ export default function Header() {
             Nurse Aloane
           </span>
           <span className="mt-0.5 text-[0.6rem] uppercase tracking-na-eyebrow text-na-gold">
-            Nurse Injector
+            Greater Boston
           </span>
         </a>
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-8 lg:flex">
-          {NAV_IDS.map((id) => (
+          {navIds.map((id) => (
             <a
               key={id}
               href={`#${id}`}
@@ -109,7 +111,7 @@ export default function Header() {
         }`}
       >
         <nav className="na-container flex flex-col gap-1 px-5 py-4 sm:px-8">
-          {NAV_IDS.map((id) => (
+          {navIds.map((id) => (
             <a
               key={id}
               href={`#${id}`}

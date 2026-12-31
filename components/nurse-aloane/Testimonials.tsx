@@ -4,21 +4,10 @@ import { useLanguage } from '@/components/nurse-aloane/LanguageProvider'
 import Reveal from '@/components/nurse-aloane/Reveal'
 import { site } from '@/lib/nurse-aloane/site'
 
-function Stars() {
-  return (
-    <div className="flex gap-0.5 text-na-gold" aria-label="5 stars">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <svg key={i} width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2l2.9 6.3 6.8.8-5 4.6 1.3 6.7L12 17.8 5.9 20.4l1.3-6.7-5-4.6 6.8-.8L12 2Z" />
-        </svg>
-      ))}
-    </div>
-  )
-}
-
 export default function Testimonials() {
   const { t } = useLanguage()
   const r = t.reviews
+  if (r.items.length === 0) return null
 
   return (
     <section id="reviews" className="relative bg-na-cream py-24 sm:py-32">
@@ -40,8 +29,7 @@ export default function Testimonials() {
               className="flex flex-col justify-between rounded-3xl border border-na-forest/10 bg-na-ivory p-8 shadow-sm shadow-na-forest/5"
             >
               <div>
-                <Stars />
-                <p className="mt-5 font-na-display text-xl italic leading-snug text-na-charcoal/85">
+                <p className="font-na-display text-xl italic leading-snug text-na-charcoal/85">
                   “{item.quote}”
                 </p>
               </div>

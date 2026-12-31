@@ -3,14 +3,19 @@ import { describe, it, expect } from 'vitest'
 import { en } from '@/lib/copy/brazusa-hub/en'
 import { es } from '@/lib/copy/brazusa-hub/es'
 import { pt } from '@/lib/copy/brazusa-hub/pt'
+import HubEnglishPage from '@/app/hub/page'
+import HubPortuguesePage from '@/app/hub/pt/page'
+import HubSpanishPage from '@/app/hub/es/page'
 import HubPage from './HubPage'
 
 const strip = (html: string): string => html.replaceAll('&#x27;', "'").replaceAll('&amp;', '&')
-const page = (copy: typeof en, draft = false): string => strip(renderToStaticMarkup(<HubPage copy={copy} base="/hub" draft={draft} />))
+const page = (copy: typeof en, draft = false, planned = false): string =>
+  strip(renderToStaticMarkup(<HubPage copy={copy} base="/hub" draft={draft} planned={planned} />))
+const plannedLines = (copy: typeof en): string[] => copy.work.cases.flatMap((item) => item.planned ?? []).map((line) => line.text)
 
 describe('hub page before any script runs', () => {
   it.each([['en', en], ['pt', pt], ['es', es]])('already holds every case, every answer and every detail (%s)', (_lang, copy) => {
-    const html = page(copy, true)
+    const html = page(copy, true, true)
     for (const item of copy.work.cases) {
       for (const line of [item.name, item.summary]) expect(html).toContain(line)
       for (const line of [...item.done, ...(item.planned ?? [])]) expect(html).toContain(line.text)
@@ -60,13 +65,19 @@ describe('hub page before any script runs', () => {
     expect(new Set(ids).size).toBe(ids.length)
   })
 
-  it('shows the blanks and the planned work only on the draft', () => {
-    const planned = en.work.cases.flatMap((item) => item.planned ?? []).map((line) => line.text)
-    expect(planned.length).toBeGreaterThan(0)
-    for (const blank of [en.us.photo, en.work.blank, en.media.video, en.media.audio, en.media.part, ...planned]) {
+  it('shows the blanks only on the draft', () => {
+    for (const blank of [en.us.photo, en.work.blank, en.media.video, en.media.audio, en.media.part]) {
       expect(page(en, true)).toContain(blank)
       expect(page(en)).not.toContain(blank)
     }
     for (const mark of ['bh-blank', 'bh-logo', 'bh-listen']) expect(page(en)).not.toContain(mark)
+  })
+
+  // 12/31/2026: work that has not happened yet stays off every public address.
+  it.each([['en', en, HubEnglishPage], ['pt', pt, HubPortuguesePage], ['es', es, HubSpanishPage]])('lists only finished work on the live page (%s)', (_lang, copy, LivePage) => {
+    const html = strip(renderToStaticMarkup(<LivePage />))
+    expect(plannedLines(copy).length).toBeGreaterThan(0)
+    for (const line of plannedLines(copy)) expect(html).not.toContain(line)
+    for (const item of copy.work.cases) if (item.done.length === 0) expect(html).not.toContain(item.name)
   })
 })

@@ -33,11 +33,8 @@ export interface Translation {
     stat1label: string
     stat2: string
     stat2label: string
-    stat3: string
-    stat3label: string
-    chipCertified: string
+    chipTitle: string
     chipRole: string
-    chipRated: string
     photoCaption: string
     photoHint: string
   }
@@ -108,35 +105,32 @@ export const translations: Record<Lang, Translation> = {
       book: 'Book on WhatsApp',
     },
     hero: {
-      eyebrow: 'Certified Nurse Injector · Greater Boston',
+      eyebrow: 'Nurse (title to be confirmed) · Greater Boston',
       title: 'Nurse Aloane',
       subtitle: 'Natural results, refined by a nurse who listens.',
       description:
-        'Personalized aesthetic and wellness treatments — Botox, fillers, PRP, vitamins, peptides and medical weight loss — delivered with a careful, clinical touch.',
+        'Personalized aesthetic and wellness treatments — Botox, fillers, PRP, vitamins, peptides and weight loss support — delivered with a careful, clinical touch.',
       primaryCta: 'Book on WhatsApp',
       secondaryCta: 'Explore treatments',
-      stat1: '5★',
-      stat1label: 'Client rated',
-      stat2: 'Certified',
-      stat2label: 'Nurse Injector',
-      stat3: 'Boston',
-      stat3label: 'Greater area',
-      chipCertified: 'Certified',
-      chipRole: 'Nurse Injector',
-      chipRated: 'Client rated',
+      stat1: 'WhatsApp',
+      stat1label: 'Questions and booking',
+      stat2: 'Boston',
+      stat2label: 'Greater area',
+      chipTitle: 'Title to be confirmed',
+      chipRole: 'Nurse',
       photoCaption: 'Photo of Aloane',
       photoHint: 'Replace with a real photo',
     },
     about: {
-      eyebrow: 'Meet your injector',
+      eyebrow: 'Meet your nurse',
       title: 'Care that begins with a conversation',
       paragraphs: [
-        'I’m Aloane, a certified nurse injector serving the Greater Boston area. My approach is simple: understand what you actually want, then create a plan that enhances your features without erasing what makes you, you.',
+        'I’m Aloane, a nurse serving the Greater Boston area. My approach is simple: understand what you actually want, then create a plan that enhances your features without erasing what makes you, you.',
         'Every treatment starts with a real consultation — your goals, your anatomy, your comfort. From subtle tweaks to full refreshes, the goal is always results that look like you on your best day.',
       ],
       signature: 'Aloane',
       credentials: [
-        'Certified Nurse Injector',
+        'Nurse (title to be confirmed)',
         'Botox · Fillers · Kybella',
         'PRP · Collagen biostimulators',
         'Vitamins · Peptides · Weight loss',
@@ -154,8 +148,8 @@ export const translations: Record<Lang, Translation> = {
         { name: 'PRP Therapy', description: 'Platelet-rich plasma to refresh skin and support natural collagen.' },
         { name: 'Collagen Biostimulators', description: 'Stimulate your own collagen for gradual, long-lasting firmness.' },
         { name: 'Vitamins & IV Wellness', description: 'Energy, hydration and immune support through tailored vitamin blends.' },
-        { name: 'Peptides', description: 'Science-backed peptide protocols for skin, recovery and overall wellness.' },
-        { name: 'Medical Weight Loss', description: 'Physician-aligned weight management, including modern GLP-1 options.' },
+        { name: 'Peptides', description: 'Peptide options for skin and wellness, discussed in your consultation.' },
+        { name: 'Weight Loss Support', description: 'We talk about your goals and what may fit, starting with a consultation.' },
       ],
       note: 'All treatments require a consultation. Eligibility is assessed individually.',
     },
@@ -163,7 +157,7 @@ export const translations: Record<Lang, Translation> = {
       eyebrow: 'Why Aloane',
       title: 'A different kind of aesthetics experience',
       items: [
-        { title: 'Nurse-led, clinical care', body: 'Treatments performed by a certified nurse injector — safety and technique first, always.' },
+        { title: 'Nurse-led, clinical care', body: 'Treatments performed by a nurse — safety and technique first, always.' },
         { title: 'Natural over noticeable', body: 'I tailor every plan to enhance, not overwhelm. You should look refreshed, never “done.”' },
         { title: 'Honest guidance', body: 'If a treatment isn’t right for you, I’ll tell you. No pressure, no upselling.' },
         { title: 'Easy to reach', body: 'Questions, scheduling and follow-ups happen simply over WhatsApp.' },
@@ -172,11 +166,7 @@ export const translations: Record<Lang, Translation> = {
     reviews: {
       eyebrow: 'Kind words',
       title: 'What clients say',
-      items: [
-        { quote: 'She actually listened to what I wanted. Results look completely natural and I feel like myself.', author: 'Sample Client', detail: 'Botox · Greater Boston' },
-        { quote: 'The most comfortable I’ve ever felt at an appointment. Gentle, thorough and honest.', author: 'Sample Client', detail: 'Fillers' },
-        { quote: 'Booking over WhatsApp was so easy and she answered all my questions before I came in.', author: 'Sample Client', detail: 'Vitamins & Wellness' },
-      ],
+      items: [], // Only real words, with the client's yes. Empty hides the section and its menu link.
     },
     contact: {
       eyebrow: 'Get started',
@@ -199,7 +189,7 @@ export const translations: Record<Lang, Translation> = {
       hours: 'By appointment · Greater Boston',
     },
     footer: {
-      tagline: 'Certified Nurse Injector · Greater Boston',
+      tagline: 'Nurse (title to be confirmed) · Greater Boston',
       nav: 'Explore',
       follow: 'Follow',
       disclaimer:
@@ -222,35 +212,32 @@ export const translations: Record<Lang, Translation> = {
       book: 'Agendar no WhatsApp',
     },
     hero: {
-      eyebrow: 'Enfermeira Injetora Certificada · Grande Boston',
+      eyebrow: 'Enfermeira (título a confirmar) · Grande Boston',
       title: 'Nurse Aloane',
       subtitle: 'Resultados naturais, no cuidado de uma enfermeira que escuta.',
       description:
-        'Tratamentos estéticos e de bem-estar personalizados — Botox, preenchimentos, PRP, vitaminas, peptídeos e emagrecimento médico — com um toque clínico e cuidadoso.',
+        'Tratamentos estéticos e de bem-estar personalizados — Botox, preenchimentos, PRP, vitaminas, peptídeos e apoio ao emagrecimento — com um toque clínico e cuidadoso.',
       primaryCta: 'Agendar no WhatsApp',
       secondaryCta: 'Ver tratamentos',
-      stat1: '5★',
-      stat1label: 'Avaliação',
-      stat2: 'Certificada',
-      stat2label: 'Enfermeira Injetora',
-      stat3: 'Boston',
-      stat3label: 'Região metropolitana',
-      chipCertified: 'Certificada',
-      chipRole: 'Enfermeira Injetora',
-      chipRated: 'Avaliação 5★',
+      stat1: 'WhatsApp',
+      stat1label: 'Dúvidas e agendamento',
+      stat2: 'Boston',
+      stat2label: 'Região metropolitana',
+      chipTitle: 'Título a confirmar',
+      chipRole: 'Enfermeira',
       photoCaption: 'Foto da Aloane',
       photoHint: 'Substituir por uma foto real',
     },
     about: {
-      eyebrow: 'Conheça sua injetora',
+      eyebrow: 'Conheça sua enfermeira',
       title: 'Um cuidado que começa por uma conversa',
       paragraphs: [
-        'Sou a Aloane, enfermeira injetora certificada atendendo a região da Grande Boston. Minha proposta é simples: entender o que você realmente deseja e criar um plano que valorize suas características sem apagar o que faz você ser você.',
+        'Sou a Aloane, enfermeira, atendendo a região da Grande Boston. Minha proposta é simples: entender o que você realmente deseja e criar um plano que valorize suas características sem apagar o que faz você ser você.',
         'Todo tratamento começa com uma consulta de verdade — seus objetivos, sua anatomia, seu conforto. De ajustes sutis a renovações completas, o objetivo é sempre um resultado que pareça você no seu melhor dia.',
       ],
       signature: 'Aloane',
       credentials: [
-        'Enfermeira Injetora Certificada',
+        'Enfermeira (título a confirmar)',
         'Botox · Preenchimentos · Kybella',
         'PRP · Bioestimuladores de colágeno',
         'Vitaminas · Peptídeos · Emagrecimento',
@@ -268,8 +255,8 @@ export const translations: Record<Lang, Translation> = {
         { name: 'Terapia com PRP', description: 'Plasma rico em plaquetas para renovar a pele e estimular o colágeno natural.' },
         { name: 'Bioestimuladores de Colágeno', description: 'Estimula seu próprio colágeno para firmeza gradual e duradoura.' },
         { name: 'Vitaminas & Soroterapia', description: 'Energia, hidratação e imunidade com combinações de vitaminas personalizadas.' },
-        { name: 'Peptídeos', description: 'Protocolos de peptídeos com base científica para pele, recuperação e bem-estar.' },
-        { name: 'Emagrecimento Médico', description: 'Acompanhamento de emagrecimento com respaldo médico, incluindo opções modernas (GLP-1).' },
+        { name: 'Peptídeos', description: 'Opções de peptídeos para pele e bem-estar, conversadas na consulta.' },
+        { name: 'Apoio ao Emagrecimento', description: 'Conversamos sobre seus objetivos e o que pode fazer sentido, começando por uma consulta.' },
       ],
       note: 'Todos os tratamentos exigem consulta. A elegibilidade é avaliada individualmente.',
     },
@@ -277,7 +264,7 @@ export const translations: Record<Lang, Translation> = {
       eyebrow: 'Por que a Aloane',
       title: 'Uma experiência estética diferente',
       items: [
-        { title: 'Cuidado clínico, de enfermeira', body: 'Tratamentos realizados por uma enfermeira injetora certificada — segurança e técnica sempre em primeiro lugar.' },
+        { title: 'Cuidado clínico, de enfermeira', body: 'Tratamentos realizados por uma enfermeira — segurança e técnica sempre em primeiro lugar.' },
         { title: 'Natural acima de tudo', body: 'Cada plano é feito para valorizar, não exagerar. Você sai renovada, nunca artificial.' },
         { title: 'Orientação honesta', body: 'Se um tratamento não for ideal para você, eu vou te dizer. Sem pressão, sem empurrar serviços.' },
         { title: 'Fácil de falar comigo', body: 'Dúvidas, agendamentos e retornos acontecem de forma simples pelo WhatsApp.' },
@@ -286,11 +273,7 @@ export const translations: Record<Lang, Translation> = {
     reviews: {
       eyebrow: 'Palavras carinhosas',
       title: 'O que as clientes dizem',
-      items: [
-        { quote: 'Ela realmente escutou o que eu queria. O resultado ficou super natural e me sinto eu mesma.', author: 'Cliente (exemplo)', detail: 'Botox · Grande Boston' },
-        { quote: 'A consulta mais confortável que já tive. Delicada, atenciosa e honesta.', author: 'Cliente (exemplo)', detail: 'Preenchimento' },
-        { quote: 'Agendar pelo WhatsApp foi muito fácil e ela tirou todas as minhas dúvidas antes.', author: 'Cliente (exemplo)', detail: 'Vitaminas & Bem-estar' },
-      ],
+      items: [], // Only real words, with the client's yes. Empty hides the section and its menu link.
     },
     contact: {
       eyebrow: 'Comece agora',
@@ -313,7 +296,7 @@ export const translations: Record<Lang, Translation> = {
       hours: 'Com hora marcada · Grande Boston',
     },
     footer: {
-      tagline: 'Enfermeira Injetora Certificada · Grande Boston',
+      tagline: 'Enfermeira (título a confirmar) · Grande Boston',
       nav: 'Navegar',
       follow: 'Seguir',
       disclaimer:

@@ -91,17 +91,8 @@ export default function Hero() {
 
             {/* Floating credential chip */}
             <div className="absolute -left-4 top-10 na-float rounded-2xl border border-na-forest/10 bg-na-ivory/90 px-4 py-3 shadow-lg shadow-na-forest/10 backdrop-blur sm:-left-8">
-              <p className="text-[0.6rem] uppercase tracking-na-eyebrow text-na-gold">{h.chipCertified}</p>
+              <p className="text-[0.6rem] uppercase tracking-na-eyebrow text-na-gold">{h.chipTitle}</p>
               <p className="font-na-display text-lg text-na-forest">{h.chipRole}</p>
-            </div>
-
-            {/* Floating stat chip */}
-            <div
-              className="absolute -right-3 bottom-10 na-float rounded-2xl border border-na-forest/10 bg-na-forest px-4 py-3 text-na-ivory shadow-lg shadow-na-forest/20 sm:-right-6"
-              style={{ animationDelay: '1.5s' }}
-            >
-              <p className="font-na-display text-2xl leading-none">5.0★</p>
-              <p className="text-[0.6rem] uppercase tracking-na-eyebrow text-na-champagne">{h.chipRated}</p>
             </div>
           </div>
         </div>
@@ -109,11 +100,10 @@ export default function Hero() {
 
       {/* Stat strip */}
       <div className="na-container relative mt-16 px-5 sm:px-8">
-        <div className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-na-forest/10 bg-na-forest/10 text-center">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-na-forest/10 bg-na-forest/10 text-center">
           {[
             { big: h.stat1, small: h.stat1label },
             { big: h.stat2, small: h.stat2label },
-            { big: h.stat3, small: h.stat3label },
           ].map((s, i) => (
             <div key={i} className="bg-na-ivory px-3 py-6">
               <p className="font-na-display text-2xl text-na-forest sm:text-3xl">{s.big}</p>

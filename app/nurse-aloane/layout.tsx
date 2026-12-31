@@ -31,10 +31,11 @@ const jost = localFont({
 })
 
 export const metadata: Metadata = {
-  title: 'Nurse Aloane · Certified Nurse Injector · Greater Boston',
-  description:
-    'Nurse Aloane — Certified Nurse Injector serving the Greater Boston area. Botox, fillers, PRP, vitamins, peptides and medical weight loss.',
-  // A preview with sample reviews and unconfirmed wording: kept out of search until the owner has approved it.
+  title: 'Nurse Aloane · Greater Boston',
+  description: 'A preview of the page for Nurse Aloane, Greater Boston.',
+  // Its own share preview: without this the link showed Brazusa Cleaning's title and picture.
+  openGraph: { title: 'Nurse Aloane, Greater Boston', description: 'A preview of the page for Nurse Aloane.', type: 'website' },
+  // A preview with wording its owner has not confirmed yet: kept out of search until the owner has approved it.
   robots: { index: false, follow: false },
 }
 

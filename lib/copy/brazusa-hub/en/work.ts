@@ -2,7 +2,7 @@ import type { HubCopy } from '../types'
 
 // People are never named. Every line was checked against Charles's records on
 // 12/28/2026. `done` is finished work only: no results, grades, hours or money.
-// `planned` is written as if finished, for planning (Charles, 12/28/2026). It shows only on the draft page. Once a line is true, move it to `done`.
+// `planned` is written as if finished, for planning (Charles, 12/28/2026). No public page shows it. Once a line is true, move it to `done`.
 export const work: HubCopy['work'] = {
   title: 'Work we’ve done',
   blank: 'More about this goes here.',
@@ -20,7 +20,7 @@ export const work: HubCopy['work'] = {
         { text: 'Job ads, interviews and trial days', detail: 'We write the ad, answer the people who apply and set up the interviews.' },
         { text: 'Hours added up for payroll every week', detail: 'Each person’s hours in one place, ready for the owner to pay.' },
         { text: 'The back and forth with the accountant, the insurance agent and the bank', detail: 'They ask for a document, we find it and send it.' },
-        { text: 'A website with a quote form', detail: 'People ask for a quote there, and it lands in an inbox we watch.' },
+        { text: 'A website with a quote form', detail: 'People ask for a quote there, and it lands in our email.' },
       ],
       link: { href: '/clean', label: 'See Brazusa Cleaning' },
     },

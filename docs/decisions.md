@@ -363,8 +363,11 @@ When a decision is made, add it here before the session ends. Format:
 **How to apply:** Do not add `next/font/google`. To add a font, put its Latin woff2 file in `app/fonts/` and its copyright line in the README there.
 
 **Decision:** `/nurse-aloane` is shown again, as it was before it was hidden in June (Charles, 12/29/2026), so he can look at it.
-**Constraints:** It is a preview: the reviews are samples and the wording is not confirmed by its owner. It is not linked from any page and it asks search engines to stay away (`robots` in its layout). Do not hand the address to the public until the samples are replaced. To hide it again, call `notFound()` in `app/nurse-aloane/page.tsx`.
+**Constraints:** It is a preview: the wording is not confirmed by its owner. The reviews section shows itself when `reviews.items` has some. It is not linked from any page and it asks search engines to stay away (`robots` in its layout). Do not hand the address to the public until the title and services are confirmed. To hide it again, call `notFound()` in `app/nurse-aloane/page.tsx`.
 
 **Decision:** `/adriana` is a private page for one person, hosted here for now (Charles, 12/29/2026). This repo is public, so it holds only a locked copy: `public/adriana/index.html` is a small shell plus the page as encrypted data (AES-256-GCM).
 **How it opens:** only from the full link. The key is the part after `#`, which a browser never sends to a server; it is not in this repo and must never be. Without it the address shows "Página privada." and nothing else.
 **Constraints:** Never edit the file here and never add a readable file to that folder: the source is a separate private project, which makes the locked file. No link to it from any page, no entry in the sitemap, no mention in `robots.ts` (a listing there would only advertise it). Headers in `next.config.ts` keep it out of search and shared caches; a test checks the file is still locked.
+
+**Decision:** `/condos` gives cleanings a year and the Google score without a review count. `/hub` lists finished work only: `planned` lines need the `planned` prop on `HubPage`, which no public page passes. `/nurse-aloane` has its own share title.
+**Constraints:** Change a count only with a new one (`app/condos/claims.test.ts`).

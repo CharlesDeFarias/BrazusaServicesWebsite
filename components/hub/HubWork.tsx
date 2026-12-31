@@ -2,7 +2,6 @@
 
 import Image from 'next/image'
 import { useEffect, useRef, useState, type CSSProperties, type JSX } from 'react'
-import { shownCases } from '@/lib/copy/brazusa-hub/helpers/shown-cases'
 import type { HubCase, HubCopy, HubLine } from '@/lib/copy/brazusa-hub/types'
 import { useHashOpen } from './helpers/use-hash-open'
 import { useNarrow } from './helpers/use-narrow'
@@ -49,7 +48,7 @@ function Case({ item, row, open, onToggle, onLink, blank }: CaseProps): JSX.Elem
 // name; on a wide screen the names stay on the left, joined to the open case like a folder and its tab.
 // A wide screen always has one open. A phone starts with all of them closed, and any of them can be closed again.
 export default function HubWork({ work, draft, audio }: Props): JSX.Element {
-  const cases = shownCases(work.cases, draft)
+  const { cases } = work
   const narrow = useNarrow()
   const { open, toggle, show } = useOneOpen(0, narrow)
   const [touched, setTouched] = useState(false)

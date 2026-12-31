@@ -59,7 +59,7 @@ export default function About(): JSX.Element {
           <div className="relative rounded-2xl overflow-hidden aspect-video lg:aspect-[4/5]">
             <Image
               src="/images/team.webp"
-              alt="Brazusa Cleaning team"
+              alt="Illustration of three cleaners outside a brick building"
               fill
               className="object-cover"
               style={{ objectPosition: 'center top' }}
@@ -67,6 +67,8 @@ export default function About(): JSX.Element {
               placeholder="blur"
               blurDataURL={blurDataURL}
             />
+            {/* Take this label off when a team photo goes in. */}
+            <span className="absolute bottom-3 left-3 rounded-full bg-navy px-3 py-1 text-xs text-white">Illustration</span>
           </div>
         </div>
       </div>

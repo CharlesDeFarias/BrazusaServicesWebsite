@@ -18,7 +18,7 @@ export const work: HubCopy['work'] = {
         { text: 'Anúncios de vaga, entrevistas e dias de teste', detail: 'A gente escreve o anúncio, responde quem se candidata e marca as entrevistas.' },
         { text: 'As horas da equipe somadas toda semana para o pagamento', detail: 'As horas de cada pessoa num lugar só, prontas para o dono pagar.' },
         { text: 'O vai e vem com o contador, o seguro e o banco', detail: 'Eles pedem um documento, a gente acha e manda.' },
-        { text: 'Um site com pedido de orçamento', detail: 'As pessoas pedem orçamento ali, e chega num e-mail que a gente acompanha.' },
+        { text: 'Um site com pedido de orçamento', detail: 'As pessoas pedem orçamento ali, e chega no nosso e-mail.' },
       ],
       link: { href: '/clean', label: 'Ver a Brazusa Cleaning (em inglês)' },
     },

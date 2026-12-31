@@ -29,7 +29,7 @@ export const pitch: Pick<HubCopy, 'more' | 'us' | 'job' | 'school' | 'creative'>
   },
   us: {
     title: 'Charles y Vitor',
-    body: 'Somos socios y trabajamos juntos desde enero de 2023. Ya creábamos software antes de la IA. Así que cuando la herramienta que necesitas no existe, o la que tienes se complicó demasiado, te podemos hacer una mejor.',
+    body: 'Somos un equipo y trabajamos juntos desde enero de 2023. Ya creábamos software antes de la IA. Así que cuando la herramienta que necesitas no existe, o la que tienes se complicó demasiado, te podemos hacer una mejor.',
     people: [
       { title: 'Charles va en persona', detail: 'Está en el área de Boston y no trabaja de nueve a cinco. Puede sentarse en tu cocina un martes, o pasar el día entero en un solo problema. Trabajó en ingeniería de software en Wayfair y después llevó las operaciones de una empresa de limpieza.' },
       { title: 'Vitor mantiene todo andando', detail: 'Trabaja en línea desde Brasil y está al tanto de lo de todos los días. Viene de la programación y los datos, e hizo la base de datos que usa esa empresa de limpieza.' },

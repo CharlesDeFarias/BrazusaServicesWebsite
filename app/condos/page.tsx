@@ -58,7 +58,7 @@ const howWeWork = [
 const cases = [
   {
     client: 'National short-term-rental operator',
-    result: '100+ Boston units, cleaned daily, for years.',
+    result: 'About 6,600 cleanings a year, for years.',
     detail: 'Schedules that change by the hour, same-day confirmations, consistent checklists. Nothing falls through between guests.',
   },
   {
@@ -240,8 +240,8 @@ export default function CondosPage(): JSX.Element {
           </p>
 
           <p className="mb-8" style={{ fontSize: 'clamp(15px, 2vw, 16.5px)', lineHeight: 1.6, color: 'var(--color-white-60)', maxWidth: '560px' }}>
-            Our crews clean 100+ Boston units every day for a national rental operator, where
-            paying guests rate every clean within hours. Your building gets those same crews
+            Our crews do about 7,500 cleanings a year, most of them for a national rental operator,
+            where paying guests rate every clean within hours. Your building gets those same crews
             and written proof it happened.
           </p>
 
@@ -266,7 +266,7 @@ export default function CondosPage(): JSX.Element {
       <section className="grain bg-navy" style={{ borderTop: '1px solid var(--color-white-10)', padding: '30px 24px' }}>
         <div className="mx-auto grid grid-cols-3" style={{ maxWidth: '860px', gap: '16px' }}>
           {[
-            { v: '100+', s: 'units cleaned daily' },
+            { v: '~7,500', s: 'cleanings a year' },
             { v: '30+ years', s: 'serving Greater Boston' },
             { v: '7 days', s: 'a week on the ground' },
           ].map((stat) => (
@@ -448,7 +448,7 @@ export default function CondosPage(): JSX.Element {
             style={{ color: 'var(--color-navy)', border: '1px solid var(--color-navy-25)', background: '#FFFFFF' }}
           >
             <span aria-hidden style={{ color: 'var(--color-brand-gold)', fontSize: '15px' }}>&#9733;</span>
-            <span style={{ fontFamily: 'var(--font-syne)', letterSpacing: '0.03em' }}>4.9 on Google &middot; 45 reviews</span>
+            <span style={{ fontFamily: 'var(--font-syne)', letterSpacing: '0.03em' }}>4.9 on Google</span>
             <span aria-hidden style={{ color: 'var(--color-brand-gold)' }}>&#8599;</span>
           </a>
         </div>

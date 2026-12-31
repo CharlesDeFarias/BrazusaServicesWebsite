@@ -78,6 +78,9 @@ describe('hub page before any script runs', () => {
     const html = strip(renderToStaticMarkup(<LivePage />))
     expect(plannedLines(copy).length).toBeGreaterThan(0)
     for (const line of plannedLines(copy)) expect(html).not.toContain(line)
-    for (const item of copy.work.cases) if (item.done.length === 0) expect(html).not.toContain(item.name)
+    // The names are checked inside the work section only: a service offered elsewhere on the page can share one.
+    const section = html.slice(html.indexOf('id="work"'), html.indexOf('</section>', html.indexOf('id="work"')))
+    expect(section).toContain(copy.work.cases[0].name)
+    for (const item of copy.work.cases) if (item.done.length === 0) expect(section).not.toContain(item.name)
   })
 })

@@ -27,7 +27,8 @@ async function appendRow(
   await sheets.spreadsheets.values.append({
     spreadsheetId,
     range: `${sheet}!A1`,
-    valueInputOption: 'USER_ENTERED',
+    // RAW keeps what people typed as text. USER_ENTERED would run a formula.
+    valueInputOption: 'RAW',
     requestBody: { values: [values] },
   })
 }

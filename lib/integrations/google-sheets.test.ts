@@ -60,6 +60,11 @@ describe('saveQuoteToSheets', () => {
     const call = mockAppend.mock.calls[0][0]
     expect(call.requestBody.values[0]).toContain('Jane Smith')
   })
+
+  it('stores what people typed as text, never as a formula', async () => {
+    await saveQuoteToSheets({ ...mockQuote, notes: '=1+1' }, mockConfig)
+    expect(mockAppend.mock.calls[0][0].valueInputOption).toBe('RAW')
+  })
 })
 
 describe('saveNewsletterToSheets', () => {

@@ -3,6 +3,8 @@ import { NextRequest } from 'next/server'
 
 const send = vi.hoisted(() => vi.fn())
 vi.mock('resend', () => ({ Resend: class { emails = { send } } }))
+const saveSpam = vi.hoisted(() => vi.fn())
+vi.mock('@/lib/integrations/spam-log', () => ({ saveSpam }))
 
 import { POST } from './route'
 
@@ -25,8 +27,10 @@ describe('POST /api/hub-lead', () => {
     expect((await post('not json')).status).toBe(400)
     expect(send).not.toHaveBeenCalled()
   })
-  it('tells a bot that filled the hidden field it worked, and sends nothing', async () => {
-    expect((await post({ ...lead, website: 'http://spam.example' })).status).toBe(200)
+  it('tells a bot that filled the hidden field it worked, saves it, and emails nobody', async () => {
+    const trapped = { ...lead, website: 'http://spam.example' }
+    expect((await post(trapped)).status).toBe(200)
+    expect(saveSpam).toHaveBeenCalledWith('hub', trapped, expect.any(Headers))
     expect(send).not.toHaveBeenCalled()
   })
   it('says so when the email did not go out, even though Resend does not throw', async () => {

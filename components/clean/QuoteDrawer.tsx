@@ -38,7 +38,7 @@ export default function QuoteDrawer({ isOpen, onClose, defaultSpaceType }: Quote
   const [spaceType, setSpaceType]         = useState('')
   const [notes, setNotes]                 = useState('')
   const [outcome, setOutcome]             = useState<Outcome>('contact')
-  // Spam trap, as on the condo form: hidden from people, filled by bots; /api/quote drops a filled one before any write (approved by Charles 12/29)
+  // Spam trap, as on the condo form: hidden from people, filled by bots; /api/quote saves a filled one as spam and emails nobody (approved by Charles 12/29)
   const [website, setWebsite]             = useState('')
 
   const [rooms, setRooms]           = useState('')

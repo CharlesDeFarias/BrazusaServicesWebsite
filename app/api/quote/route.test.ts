@@ -11,8 +11,11 @@ vi.mock('@/lib/integrations/google-sheets', () => ({
   saveQuoteToSheets: vi.fn().mockResolvedValue(undefined),
 }))
 
+vi.mock('@/lib/integrations/spam-log', () => ({ saveSpam: vi.fn().mockResolvedValue(undefined) }))
+
 import { POST } from '@/app/api/quote/route'
 import { sendQuoteNotification } from '@/lib/integrations/resend'
+import { saveSpam } from '@/lib/integrations/spam-log'
 
 const validQuote = {
   clientId: 'brazusa-cleaning',
@@ -72,5 +75,20 @@ describe('POST /api/quote', () => {
     expect(res.status).toBe(500)
     const body = await res.json()
     expect(body.success).toBe(false)
+  })
+
+  it('saves a request that filled the hidden field, emails nobody, and tells the bot it worked', async () => {
+    vi.mocked(sendQuoteNotification).mockClear()
+    const trapped = { ...validQuote, website: 'http://spam.example' }
+    const res = await POST(makeRequest(trapped))
+    expect(res.status).toBe(200)
+    expect(saveSpam).toHaveBeenCalledWith('quote', trapped, expect.any(Headers))
+    expect(sendQuoteNotification).not.toHaveBeenCalled()
+  })
+
+  it('does not save a real request as spam', async () => {
+    vi.mocked(saveSpam).mockClear()
+    await POST(makeRequest(validQuote))
+    expect(saveSpam).not.toHaveBeenCalled()
   })
 })
